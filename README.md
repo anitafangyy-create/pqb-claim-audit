@@ -15,12 +15,12 @@ Code and data behind a specification-driven audit of the post-quantum security c
 这是对 **PQB**（后量子比特币）后量子安全声明所做规范驱动审计的代码与数据，以及完成该审计的
 框架本身。
 
-Companion to *A Specification-Driven Framework for Auditing Post-Quantum Security Claims:
-Evidence and Limitations from a Bitcoin Case Study* (manuscript under review). The manuscript,
+Companion to *From Security Claims to Verifiable Evidence: A Specification-Driven Framework
+for Post-Quantum Security Assurance* (manuscript under review). The manuscript,
 the compiled PDFs and the submission package are **not** part of this repository.
 
-配套论文为 *A Specification-Driven Framework for Auditing Post-Quantum Security Claims:
-Evidence and Limitations from a Bitcoin Case Study*（审稿中）。**稿件正文、编译后的 PDF 与投稿包
+配套论文为 *From Security Claims to Verifiable Evidence: A Specification-Driven Framework
+for Post-Quantum Security Assurance*（审稿中）。**稿件正文、编译后的 PDF 与投稿包
 均不在本仓库内。**
 
 The point of the repository is narrow: every classification reported in the paper can be
