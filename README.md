@@ -5,6 +5,10 @@
 > English first, 中文 follows, in every section. Tables are merged so the two languages sit
 > side by side. 每节先英文后中文，表格左右对照。
 
+Archived release:
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25376253.svg)](https://doi.org/10.5281/zenodo.25376253)
+— 归档版本 v1.0.0 的 DOI 见左侧徽标，引用该 DOI 即指向本仓库的 v1.0.0 快照。
+
 Code and data behind a specification-driven audit of the post-quantum security claims made for
 **PQB** (post-quantum Bitcoin), and behind the audit framework that produced it.
 
