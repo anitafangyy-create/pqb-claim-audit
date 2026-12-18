@@ -28,7 +28,7 @@ abstract: >-
   redistributed; it is pinned by commit and fetched by script.
 preferred-citation:
   type: article
-  title: "A Specification-Driven Framework for Auditing Post-Quantum Security Claims: Evidence and Limitations from a Bitcoin Case Study"
+  title: "From Security Claims to Verifiable Evidence: A Specification-Driven Framework for Post-Quantum Security Assurance"
   authors:
     - family-names: Fang
       given-names: Yuanyuan
