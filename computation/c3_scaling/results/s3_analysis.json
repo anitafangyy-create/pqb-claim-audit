@@ -1,0 +1,105 @@
+{
+ "n_chains": 100,
+ "stages": [
+  {
+   "stage": 1,
+   "k": 16,
+   "m": 6,
+   "q_m": 9.154924198639947e-05,
+   "expected_batches_mean": 10923.08334075076,
+   "observed_mean_batches": 12053.44,
+   "observed_mean_hashes": 72318.1,
+   "dks_D": 0.0690320022578852,
+   "dks_p_mc": 0.70385,
+   "dks_D_null_median": 0.08124538777515222,
+   "dks_D_null_95pct": 0.13494325081970746,
+   "reject_at_0.05": false
+  },
+  {
+   "stage": 2,
+   "k": 24,
+   "m": 12,
+   "q_m": 7.152555028255847e-07,
+   "expected_batches_mean": 1398101.791666817,
+   "observed_mean_batches": 1216647.6,
+   "observed_mean_hashes": 14599765.74,
+   "dks_D": 0.13869200367144674,
+   "dks_p_mc": 0.0366,
+   "dks_D_null_median": 0.08110223223692109,
+   "dks_D_null_95pct": 0.1333383691004541,
+   "reject_at_0.05": true
+  },
+  {
+   "stage": 3,
+   "k": 32,
+   "m": 4,
+   "q_m": 9.313225746154785e-10,
+   "expected_batches_mean": 1073741824.0,
+   "observed_mean_batches": 962544405.8,
+   "observed_mean_hashes": 3850177621.55,
+   "dks_D": 0.06908352158436881,
+   "dks_p_mc": 0.69785,
+   "dks_D_null_median": 0.08115885429839859,
+   "dks_D_null_95pct": 0.13438371683895,
+   "reject_at_0.05": false
+  }
+ ],
+ "spearman": [
+  {
+   "pair": "stage1-stage2",
+   "rho": -0.18661866186618659,
+   "p_perm": 0.0642,
+   "bonferroni_alpha": 0.016666666666666666,
+   "significant_after_bonferroni": false
+  },
+  {
+   "pair": "stage1-stage3",
+   "rho": -0.001368136813681368,
+   "p_perm": 0.9906,
+   "bonferroni_alpha": 0.016666666666666666,
+   "significant_after_bonferroni": false
+  },
+  {
+   "pair": "stage2-stage3",
+   "rho": 0.04783678367836783,
+   "p_perm": 0.6355,
+   "bonferroni_alpha": 0.016666666666666666,
+   "significant_after_bonferroni": false
+  }
+ ],
+ "spearman_detection_floor_rho": 0.3,
+ "additivity": {
+  "expected_total_hashes": 4311810056.000047,
+  "observed_median_total": 2621474391.0,
+  "observed_mean_total": 3864849705.39,
+  "median_rel_error_pct": -39.20246121806504,
+  "mean_rel_error_pct": -10.365956403577764,
+  "criterion_10pct": false
+ },
+ "s3b": {
+  "buckets": [
+   98,
+   94,
+   106,
+   102,
+   93,
+   98,
+   97,
+   108
+  ],
+  "expected_per_bucket": 99.99996697902688,
+  "chi2_df7": 2.0599980386407797,
+  "p_mc": 0.957,
+  "reject_at_0.05": false,
+  "detection_floor_rel": 0.3,
+  "expected_hits_total": 799.999735832215,
+  "observed_hits_total": 796
+ },
+ "criteria": {
+  "c1_marginal_dks_all_not_rejected": false,
+  "c2_spearman_all_not_significant_bonferroni": true,
+  "c3_additivity_within_10pct": false,
+  "c4_s3b_chi2_not_rejected": true
+ },
+ "verdict": "S3_FAIL_MODEL_NOT_VALID_AT_THIS_SCALE"
+}

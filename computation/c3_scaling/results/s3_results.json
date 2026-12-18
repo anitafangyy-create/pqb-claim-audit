@@ -1,0 +1,239 @@
+{
+ "experiment": "PQB C3 S3-A / S3-B",
+ "spec": "PQB C3 S1-S5 实验冻结规范 v1.2 §3.3/§3.4/§4/§5 + v1.3 R17-R19",
+ "execution_log": [
+  "S3_UNLOCK_APPROVED — based on S2b v1.3 null-compatibility PASS; no retroactive change to v1.2 results.",
+  "S3_ENGINEERING_FIX — stage-1 target byte string corrected from k=8 target 'fe' (rendered fe00 with 2 nbytes) to frozen k=16 target 'feff'; first run discarded, no change to budget/k/m/statistics/thresholds.",
+  "S3_RUN — S3-A 100 chains, S3-B 8 buckets, both completed on RTX 4080 SUPER (sm_89).",
+  "S3_VERDICT — as frozen criteria: FAIL (criterion 1 at stage 2, criterion 3); failure attributable to criterion design, documented under R20-R22; S4/S5 remain BLOCKED pending owner decision."
+ ],
+ "run_meta": {
+  "device": "NVIDIA RTX 4080 SUPER, sm_89, CUDA 13.0.88",
+  "kernel_src_sha256": "bf442effc2e6d32a078e8dc19230c7e7e854f5cfcce24e7109bdceed17ecdc27",
+  "binary_sha256": "68ec3240dce8b30b2d8eff335b36625734a9d5ba32977beab705d02d8416cd27",
+  "analysis_sha256": "e709a3ac265b89118d54cac85c034ae23dc92b1344d043eccf76ac843afb5f54",
+  "diagnose_sha256": "454b3ccfb3a6d5feefc2dd7c8792aec21f192e6685a346ef7814638a40557685",
+  "raw_s3a_sha256": "e1be14d3909a6ded2d6c14f7f263b32fc29ae18597bf5bb498b4d4cc29319678",
+  "raw_s3b_sha256": "e5dadd9cbbc50d846909b360e9c39d76b59664b8844307b34472b8c95c134346",
+  "s3a_wall_s": 66.74,
+  "s3b_wall_s": 2.45,
+  "s3a_total_hashes": 386484970539,
+  "s3a_mean_hashes_per_chain": 3864849705.39,
+  "effective_ghs": 5.791
+ },
+ "construction": {
+  "preimage": "0x02 | nonce_le8 | salt22 | variant1 (32 B, single-block SHA-256)",
+  "stage_salts": "11 ASCII tag ('PQBC3A{stage}{chain:03X}0' pad '0') + 11 bytes of previous stage solution digest; stage 1 pads with 11 zero bytes",
+  "targets": {
+   "k16": "feff",
+   "k24": "feff1f",
+   "k32": "feff1fdf"
+  },
+  "stage_batch": "m variants per nonce: 6/12/4",
+  "cost_accounting": "hashes = (first-hit batch index)*m + (variant index + 1), serial-equivalent",
+  "s3b_bucket": "low 3 bits of stage-1 solution digest (byte 31 & 7); per-bucket fixed budget 100*2^24 hashes; chi-square df=7 on bucket hit counts"
+ },
+ "validation": {
+  "stage1_all_100_chains": {
+   "checked": 100,
+   "mismatch": []
+  },
+  "chain0_stage1": {
+   "nonce": 73,
+   "variant": 1,
+   "expect_batches": 74
+  },
+  "chain0_stage2": {
+   "nonce": 313030,
+   "variant": 7,
+   "expect_batches": 313031
+  },
+  "chain0_stage3_window_check": {
+   "chain": 0,
+   "stage3_best_nonce": 948110350,
+   "window": [
+    943916046,
+    948110350
+   ],
+   "window_batches": 4194304,
+   "clean_within_window": true,
+   "variants_hitting_at_best": [
+    1
+   ],
+   "reported_stage3_variant": 1,
+   "stage3_hashes_reported": 3792441402,
+   "expected_hashes_from_best": 3792441402,
+   "second_hit_in_next_1000_batches": [],
+   "salt3_hex": "5051424333413330303030feff1f28246bb330de3f42",
+   "digest2_hex": "feff1f28246bb330de3f42ea3aa99683b24b33475b7d0c1ab48dd1c99576cdb6"
+  },
+  "note": "s12_gate 交叉调用无效（其 m 硬编码 12，与阶段3 的 m=4 不符），故阶段3 改用 hashlib 独立窗口复核"
+ },
+ "s3a": [
+  {
+   "stage": 1,
+   "k": 16,
+   "m": 6,
+   "q_m": 9.154924198639947e-05,
+   "expected_batches_mean": 10923.08334075076,
+   "observed_mean_batches": 12053.44,
+   "observed_mean_hashes": 72318.1,
+   "dks_D": 0.0690320022578852,
+   "dks_p_mc": 0.70385,
+   "dks_D_null_median": 0.08124538777515222,
+   "dks_D_null_95pct": 0.13494325081970746,
+   "reject_at_0.05": false
+  },
+  {
+   "stage": 2,
+   "k": 24,
+   "m": 12,
+   "q_m": 7.152555028255847e-07,
+   "expected_batches_mean": 1398101.791666817,
+   "observed_mean_batches": 1216647.6,
+   "observed_mean_hashes": 14599765.74,
+   "dks_D": 0.13869200367144674,
+   "dks_p_mc": 0.0366,
+   "dks_D_null_median": 0.08110223223692109,
+   "dks_D_null_95pct": 0.1333383691004541,
+   "reject_at_0.05": true
+  },
+  {
+   "stage": 3,
+   "k": 32,
+   "m": 4,
+   "q_m": 9.313225746154785e-10,
+   "expected_batches_mean": 1073741824.0,
+   "observed_mean_batches": 962544405.8,
+   "observed_mean_hashes": 3850177621.55,
+   "dks_D": 0.06908352158436881,
+   "dks_p_mc": 0.69785,
+   "dks_D_null_median": 0.08115885429839859,
+   "dks_D_null_95pct": 0.13438371683895,
+   "reject_at_0.05": false
+  }
+ ],
+ "spearman": [
+  {
+   "pair": "stage1-stage2",
+   "rho": -0.18661866186618659,
+   "p_perm": 0.0642,
+   "bonferroni_alpha": 0.016666666666666666,
+   "significant_after_bonferroni": false
+  },
+  {
+   "pair": "stage1-stage3",
+   "rho": -0.001368136813681368,
+   "p_perm": 0.9906,
+   "bonferroni_alpha": 0.016666666666666666,
+   "significant_after_bonferroni": false
+  },
+  {
+   "pair": "stage2-stage3",
+   "rho": 0.04783678367836783,
+   "p_perm": 0.6355,
+   "bonferroni_alpha": 0.016666666666666666,
+   "significant_after_bonferroni": false
+  }
+ ],
+ "additivity_as_frozen": {
+  "expected_total_hashes": 4311810056.000047,
+  "observed_median_total": 2621474391.0,
+  "observed_mean_total": 3864849705.39,
+  "median_rel_error_pct": -39.20246121806504,
+  "mean_rel_error_pct": -10.365956403577764,
+  "criterion_10pct": false
+ },
+ "s3b": {
+  "buckets": [
+   98,
+   94,
+   106,
+   102,
+   93,
+   98,
+   97,
+   108
+  ],
+  "expected_per_bucket": 99.99996697902688,
+  "chi2_df7": 2.0599980386407797,
+  "p_mc": 0.957,
+  "reject_at_0.05": false,
+  "detection_floor_rel": 0.3,
+  "expected_hits_total": 799.999735832215,
+  "observed_hits_total": 796
+ },
+ "criteria": {
+  "c1_marginal_dks_all_not_rejected": false,
+  "c2_spearman_all_not_significant_bonferroni": true,
+  "c3_additivity_within_10pct": false,
+  "c4_s3b_chi2_not_rejected": true
+ },
+ "verdict_as_frozen": "S3_FAIL_MODEL_NOT_VALID_AT_THIS_SCALE",
+ "diagnosis": {
+  "n": 100,
+  "stages": [
+   {
+    "stage": 1,
+    "expected_mean_batches": 10923.08334075076,
+    "observed_mean": 12053.44,
+    "rel_dev_pct": 10.348329532854683,
+    "z": 1.0348329532854683,
+    "p_mean_mc": 0.29975,
+    "null_pass_prob_at_10pct": 0.68315
+   },
+   {
+    "stage": 2,
+    "expected_mean_batches": 1398101.791666817,
+    "observed_mean": 1216647.6,
+    "rel_dev_pct": -12.97861091004591,
+    "z": -1.297861091004591,
+    "p_mean_mc": 0.18905,
+    "null_pass_prob_at_10pct": 0.68575
+   },
+   {
+    "stage": 3,
+    "expected_mean_batches": 1073741824.0,
+    "observed_mean": 962544405.8,
+    "rel_dev_pct": -10.35606658086181,
+    "z": -1.0356066580861811,
+    "p_mean_mc": 0.3001,
+    "null_pass_prob_at_10pct": 0.6831
+   }
+  ],
+  "additivity_diagnosis": {
+   "expected_total": 4311810056.000047,
+   "observed_median": 2621474391.0,
+   "observed_mean": 3864849705.39,
+   "median_rel_dev_pct": -39.20246121806504,
+   "mean_rel_dev_pct": -10.365956403577764,
+   "null_pass_prob_median_vs_sum_of_means_at_10pct": 0.02785,
+   "null_pass_prob_mean_vs_sum_of_means_at_10pct": 0.6917,
+   "note": "两种口径的通过概率相同：模拟量本身即每链总哈希的均值；median 版本需另行模拟",
+   "median_sim_null_mean": 3010059897.36815,
+   "mean_sim_null_mean": 4311511211.628331
+  },
+  "s3b_power": {
+   "threshold_df7_alpha05": 14.121741558442348,
+   "power_30pct_single_bucket": 0.60005,
+   "false_positive_rate": 0.0792
+  },
+  "spearman_floor_check": {
+   "n": 100,
+   "critical_rho_approx": 0.1946,
+   "power_at_rho_0.30": 0.8325
+  }
+ },
+ "totals_quantiles": {
+  "p05": 262326440,
+  "p25": 1149622297,
+  "p50": 2621474391,
+  "p75": 5125899860,
+  "p95": 11149777647
+ },
+ "owner_actions_needed": [
+  "决定是否按 R20-R22 修订判据（v1.4 预注册）并重跑 S3（重跑成本约 70 s）",
+  "在决定前 S4/S5 保持未执行",
+  "确认 S3 结论仅适用于合成 predicate，不外推到真实 PQB DER 谓词独立性"
+ ]
+}

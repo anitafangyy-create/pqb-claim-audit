@@ -1,0 +1,12 @@
+rule_id,priority,equivalence,integrity,provenance,premises,summaries,final_state,reason_code,provenance_gap_essential,note
+R01,10,*,Fail,*,*,*,Inconsistent,integrity_fail,*,反面证据：参数矛盾、重复流、编号断裂、恒等式破裂
+R02,20,*,*,*,*,Conflict,Inconsistent,record_conflict,*,两份汇总记录互相矛盾
+R03,30,*,*,Missing,*,*,Insufficient evidence,provenance_missing,*,来源缺失：缺失证据
+R04,40,*,Unknown,*,*,*,Insufficient evidence,integrity_unknown,*,完整性无法判断
+R03b,45,*,*,Partial,*,*,Insufficient evidence,essential_evidence_missing,true,部分来源缺口落在该主张的必要环节上：缺失必要证据
+R07,50,NotEstablished,*,*,*,*,Insufficient evidence,statistical_nonestablishment,*,主张要求建立统计等效性，观测未建立；置于条件性判断之前
+R05,60,*,*,*,Unverified,*,Conditional,premise_unverified,*,前提未独立建立；不升级为无条件结论
+R06,70,*,*,Partial,*,*,Conditional,provenance_partial,*,部分来源缺口不涉及必要环节，结论限定在该范围内
+R08,80,Pass,Pass,Verified,Verified,Consistent,Verified within scope,all_dimensions_clean,*,四维全部干净
+R09,81,NotApplicable,Pass,Verified,Verified,Consistent,Verified within scope,all_dimensions_clean_nonstatistical,*,非统计主张且其余干净
+R99,99,*,*,*,*,*,Insufficient evidence,unclassified,*,兜底：不应触发

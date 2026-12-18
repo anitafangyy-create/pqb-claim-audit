@@ -1,0 +1,13 @@
+F01: Verified within scope    R09   all_dimensions_clean_nonstatistical
+F02: Verified within scope    R09   all_dimensions_clean_nonstatistical
+F03: Conditional              R05   premise_unverified
+F04: Conditional              R05   premise_unverified
+F05: Conditional              R05   premise_unverified
+F06: Conditional              R05   premise_unverified
+F07: Insufficient evidence    R04   integrity_unknown
+F08: Insufficient evidence    R03b  essential_evidence_missing
+F09: Conditional              R05   premise_unverified
+
+state distribution: Conditional=5, Insufficient evidence=2, Verified within scope=2
+
+9 claims, all states reproduced by the rule engine

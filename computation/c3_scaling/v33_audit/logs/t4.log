@@ -1,0 +1,20 @@
+PASS  E1 两事务绑定同一候选哈希 -> 读取端拒绝，exit 4
+PASS  E2 绑定候选被另一事务意图认领 -> exit 4
+PASS  E3 绑定后 SEAL 被替换 -> INCONSISTENT
+PASS  E4 锚定行已写、终态缺失 -> AFTER_ANCHOR，exit 0
+PASS  E5 锚定行 manifest 被改 -> INCONSISTENT
+PASS  E6 锚定行 lifecycle_verified_at_utc 被改 -> INCONSISTENT 且点名该字段
+PASS  E7 锚定行 superseded_sequence 被改 -> INCONSISTENT
+PASS  E8 COMMITTED 终态 candidate != sealed -> 构造期拒绝
+PASS  E9 手工终态 candidate != sealed -> check 拒绝
+PASS  E10 append_binding 拒绝被另一事务意图认领的候选，且零写入
+PASS  E11 append_binding 拒绝早于意图冻结时间的绑定
+PASS  E12 append_terminal 拒绝倒序终态，且日志仍只有 1 行
+PASS  E13 append_binding 拒绝与本事务意图候选不符的绑定，且零写入
+PASS  E14 append_anchor_line 拒绝冻结时间倒退，且仍只 1 行
+PASS  E15 历史锚定行倒序 -> 拒绝追加且不修复（仍 2 行）
+PASS  E16 anchor_integrity 报告锚定日志时间倒序
+PASS  E17 非规范编码的锚定行 -> 拒绝且未创建文件
+PASS  E18 哈希字段非十六进制的锚定行 -> 拒绝且未创建文件
+
+FAILED = 0

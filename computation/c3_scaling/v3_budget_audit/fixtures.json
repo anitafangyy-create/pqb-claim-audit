@@ -1,0 +1,35 @@
+{
+  "k": 8,
+  "m": 4,
+  "nbytes": 1,
+  "target_hex": "00",
+  "salt_hex": "50514243533542323830000000000000000000000000",
+  "n_batches": 256,
+  "seg_len": 64,
+  "wave": 64,
+  "cap": 64,
+  "expected_hits": [
+    [
+      46,
+      3
+    ],
+    [
+      88,
+      0
+    ],
+    [
+      128,
+      2
+    ],
+    [
+      181,
+      2
+    ],
+    [
+      227,
+      2
+    ]
+  ],
+  "expected_count": 5,
+  "verified_by": "s5_ref.py (CPU reference, same 32-byte message construction)"
+}

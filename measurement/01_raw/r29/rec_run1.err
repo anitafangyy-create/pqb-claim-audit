@@ -1,0 +1,6 @@
+[binding] SYNTHETIC_UNBOUND self_sha256=6517766e8772ab533dc0691ced13cefc8dd5ad106466e47ee9b64098a7605151 (not evidence)
+[phase0] lock acquired dir_created=0 lock_created=1
+[phase1] validation ok has_ckpt=0 tail_pending=0 rec_log_torn=0 hits_bytes=0
+[phase2] recovery writes done q_events=0 ignored=0 repairs=0
+[seg] 1/6 [0,51539607552) hits+=0 executed=618475290624 committed_records=0
+{"ev":"terminated","sig":15,"phase":"scan"}

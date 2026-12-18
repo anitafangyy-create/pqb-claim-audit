@@ -1,0 +1,22 @@
+PASS  C1 空目录 CLEAN / 全部 NONE / exit 0
+PASS  C2 仅意图 -> ACTIVE/INTENT_ONLY，产物 NONE
+PASS  C3 意图+manifest -> AFTER_MANIFEST，MANIFEST_OWNER=txn
+PASS  C4 加 SEAL -> AFTER_SEAL，SEAL_OWNER=txn
+PASS  C5 A 已放弃 + B 新写 manifest -> 只判 B，A 不被牵连
+PASS  C6 只有 .tmp 且内容自洽 -> ABANDON_PREPARE_INCOMPLETE，exit 0
+PASS  C7 .tmp 损坏 -> INCONSISTENT（不可解析）
+PASS  C8 .tmp 属于别的事务 -> INCONSISTENT（txn_id 不符）
+PASS  C9 .tmp + notes.txt -> INCONSISTENT（非预期条目）
+PASS  C10 link 已发布（同 inode/nlink 2）-> ABANDON_PUBLISH_LINKED，exit 0
+PASS  C11 两份独立副本 -> INCONSISTENT（inode 不同）
+PASS  C12 tmp 已删+manifest 仍在 -> PUBLISH_LINKED，且不报 PREPARED
+PASS  C13 证据齐全 -> ABANDON_PREPARED，exit 0
+PASS  C14 归档在途 + SEAL -> INCONSISTENT（放弃与封存互斥）
+PASS  C15 声明 other.sha256 实读 manifest.sha256 -> INCONSISTENT（archived_manifest_rel）
+PASS  C16a 完整 ABANDONED 终态 -> exit 0
+PASS  C16b 放弃后又出现 SEAL -> INCONSISTENT（ORPHAN 归属）
+PASS  C17 两个未结束事务 -> INCONSISTENT / AMBIGUOUS
+PASS  C18 终态没有意图 -> INCONSISTENT
+PASS  C19 prepared 非规范编码 -> INCONSISTENT（不是规范编码）
+
+FAILED = 0

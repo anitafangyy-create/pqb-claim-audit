@@ -1,0 +1,231 @@
+{
+  "spec": "PQB C3 S1-S2 execution report (frozen spec v1.2)",
+  "run": {
+    "date": "2026-12-02",
+    "device": "RTX 4080 SUPER",
+    "sm": "8.9",
+    "cuda": "13.0.88",
+    "binary": "c3_scaling/s12_gate (nvcc sm_89)",
+    "salt": "PQB-C3-S1S5-2026+6B0",
+    "target": "SHA256('PQB-C3-S1S5-target') prefix",
+    "seed_fixed": true
+  },
+  "S1": {
+    "k": 8,
+    "m": 12,
+    "n_batches": 1398101,
+    "tail_hashes": 4,
+    "hashes": 16777216,
+    "hits_digest": 65615,
+    "hits_batch": 64219,
+    "multi_hit_batches": 1375,
+    "cpu_recount": {
+      "hits_digest": 65615,
+      "hits_batch": 64219,
+      "multi_hit_batches": 1375
+    },
+    "cpu_gpu_mismatch": false,
+    "repeat_run_identical": true,
+    "repeat_stable_hash": "1904ccd7051f515c",
+    "per_variant_hist": [
+      5430,
+      5517,
+      5546,
+      5442,
+      5486,
+      5498,
+      5498,
+      5467,
+      5382,
+      5401,
+      5431,
+      5517
+    ],
+    "per_variant_chi2": 5.19,
+    "per_variant_df": 11,
+    "wall_s": 0.003046,
+    "ghs": 5.5072,
+    "verdict": "PASS"
+  },
+  "S2a": {
+    "statistic": "hits_batch",
+    "observed": 64219,
+    "expected_exact": 64146.173,
+    "expected_mp": 65536.0,
+    "p_exact_q": 0.7732,
+    "p_mp_model": 2.49e-07,
+    "ci99": [
+      63566.3,
+      64871.7
+    ],
+    "verdict": "PASS (exact q accepted, mp rejected at 2.5e-07)"
+  },
+  "S2b": {
+    "k": 16,
+    "m": 12,
+    "observed": 298,
+    "expected": 255.979,
+    "p_value": 0.0103,
+    "ci99": [
+      253.5,
+      342.5
+    ],
+    "ks": {
+      "D": 0.0715,
+      "mc_p": 0.08795,
+      "method": "exact discrete KS statistic on geometric null + parametric MC calibration",
+      "verdict": "pass"
+    },
+    "diagnostic_2e26": {
+      "hashes": 67108864,
+      "observed": 1101,
+      "expected": 1024.0,
+      "p_value": 0.0168,
+      "note": "非冻结预算的补充诊断，不计入 S2b 判定；与 2^24 样本嵌套，不可当作独立重复"
+    },
+    "throughput_ghs": {
+      "k16_2e24": 5.511,
+      "k16_2e26": 5.8972
+    },
+    "verdict": "FAIL at frozen budget (p=0.0103 > alpha=0.01)",
+    "record_wording_en": "S2b failed the original acceptance criterion in two preregistered runs. Subsequent implementation checks and higher-budget diagnostic experiments found no evidence of a persistent deviation from the theoretical hit rate. The original failures are retained, while the diagnostic evidence suggests that the original budget was insufficient for reliable fine-grained estimation.",
+    "acceptance_region_2e24": [
+      216,
+      298
+    ],
+    "boundary_note": "298 是 2^24 接受域上界（p_two=0.0103），300 在外（p_two=0.0072）；两次观测都贴着边界，通带为 -15.6%/+16.4%"
+  },
+  "summary": {
+    "S1": "PASS",
+    "S2a": "PASS（R2 的 mp 近似被否决，精确 q 成立）",
+    "S2b": "边缘通过（p=0.010），留作 S3 前关注项",
+    "authorized_next": "S3 待用户确认"
+  },
+  "replication": {
+    "prereg": "c3_scaling/s2b_replication_prereg.json",
+    "salt_hex": "5051422d43332d5245504c2d32363032000000000000",
+    "salt_ascii": "PQB-C3-REPL-2602",
+    "observed": 300,
+    "expected": 255.979,
+    "p_value": 0.0072,
+    "cpu_recount": 300,
+    "cpu_gpu_match": true,
+    "per_variant": [
+      25,
+      23,
+      19,
+      34,
+      19,
+      24,
+      37,
+      18,
+      25,
+      28,
+      18,
+      30
+    ],
+    "per_variant_chi2": 17.36,
+    "per_variant_df": 11,
+    "equivalence_check": "salt-parameterized binary with old salt reproduces S1 counts 65615/64219/1375",
+    "verdict": "FAIL, same direction (p=0.0072)"
+  },
+  "diagnostic_2e30": {
+    "hashes": 1073741824,
+    "expected": 16382.63,
+    "saltA": {
+      "observed": 16567,
+      "p": 0.1495,
+      "rate": 1.5429e-05
+    },
+    "saltB": {
+      "observed": 16327,
+      "p": 0.6674,
+      "rate": 1.5206e-05
+    },
+    "pooled_z": 0.71,
+    "conclusion": "命中率回到 2^-16；2^24 的两次偏高是检验功效不足下的 2.6-2.7 sigma 波动",
+    "note": "事后扩预算，仅作机制诊断，不用于改判 S2b"
+  },
+  "status": {
+    "S1": "PASS",
+    "S2a": "PASS",
+    "S2b": "FAIL twice, record retained verbatim",
+    "S2b_v13": "PASS (consistent with null), p_two=0.0791",
+    "S3": "LOCKED; unfreeze requires separate reviewer signature",
+    "S4": "two gates + power sim frozen; k=32 hits (200/400) pending",
+    "S5": "unchanged, 1491.6 s",
+    "S2b_v13_note": "PASS does not certify rate accuracy; no precision claim permitted"
+  },
+  "amendment_proposal": {
+    "S2b_budget": "2^24 -> 2^30 (+0.19 s)",
+    "S4_hits_per_band": "100 -> 1000/1000/1000/200 (+149 s)",
+    "S4_per_band_criterion": "15% relative -> 99% CI of the band",
+    "S3": "unchanged",
+    "S5": "unchanged (1491 s)",
+    "total_after": "~1730 s (29 min)",
+    "rationale": "v1.2 的 2^24 在 k=16 的 sigma/lambda=6.25%；100 命中下单档 99% 半宽 0.37 bit，四点斜率误差 0.065 > 0.05 容差"
+  },
+  "spec_convention_gap": {
+    "id": "R16",
+    "note": "v1.2 只写'精确 Poisson 双侧 alpha=0.01'，未固定构造方式与判定映射；298 在 pmf-ordering 下 p_two=0.0103（接受域内），在单侧上尾口径下 0.0056（在外）",
+    "pinned_in_v13": "pmf-ordering + PASS iff p_two >= alpha"
+  },
+  "amendment_v13": {
+    "spec": "PQB C3 S1-S5 实验冻结规范 v1.3.md",
+    "params": "c3_scaling/s1_s5_params_v1.3.json",
+    "s2b_budget": 4294967296,
+    "expected_hits": 65530.5,
+    "acceptance": [
+      64872,
+      66190
+    ],
+    "runtime_s": 0.728,
+    "s4_gate_a": "chi2 df=4 alpha=0.05 thr 9.4877",
+    "s4_gate_b": "WLS slope 99% CI inside [0.95,1.05], SE 0.003439",
+    "s4_power_sim": "c3_scaling/results/s4_power_sim.json",
+    "total_s": 1861.9,
+    "s2b_result": {
+      "observed": 65081,
+      "p_two": 0.0791,
+      "verdict": "PASS"
+    },
+    "s4_hits_per_band": [
+      1000,
+      1000,
+      1000,
+      400
+    ]
+  },
+  "s2b_v13_run": {
+    "stage": "S2b v1.3",
+    "prereg": "c3_scaling/s2b_v13_prereg.json",
+    "salt_hex": "5051422d43332d5332422d5631332d41000000000000",
+    "hash_budget": 4294967296,
+    "n_batches": 357913941,
+    "tail": 4,
+    "observed": {
+      "hits_digest": 65090,
+      "hits_batch": 65081,
+      "multi": 9
+    },
+    "cpu_recount": {
+      "hits_digest": 65090,
+      "hits_batch": 65081,
+      "multi": 9,
+      "mismatch": 0,
+      "wall_s": 645.3,
+      "note": "OpenMP 全量复算 4294967296 次哈希"
+    },
+    "lambda0": 65530.5,
+    "relative_deviation_pct": -0.686,
+    "acceptance_region": [
+      64872,
+      66190
+    ],
+    "p_two": 0.0791,
+    "verdict": "PASS (consistent with null)",
+    "wall_s": 0.770967,
+    "ghs": 5.5709,
+    "proposition": "零假设相容性检验；不得声称任何百分比精度"
+  }
+}

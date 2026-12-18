@@ -1,0 +1,21 @@
+[prepared ] results/_abandoned_seq3/e503421b088efc76ca512945d93169ece68205386d35e68dab638b4e4d5ef39c/_prepared.json
+[abandon  ] OK txn=e503421b088efc76ca512945d93169ece68205386d35e68dab638b4e4d5ef39c prev_state=INTENT_ONLY
+[note     ] 未完成事务仅有意图记录，已归档；序号 2 未受影响，未生成 manifest 与 SEAL
+PASS  E1 INTENT_ONLY abandon：exit 0、终态 CLEAN、归档仅 _prepared.json
+[prepared ] results/_abandoned_seq3/37d93ec2175baa273fc793ae1e077b8da4042371f207d392a0063c54332982b3/_prepared.json
+[archived ] s5_freeze_manifest_v3.sha256 → results/_abandoned_seq3/37d93ec2175baa273fc793ae1e077b8da4042371f207d392a0063c54332982b3/manifest.sha256
+[abandon  ] OK txn=37d93ec2175baa273fc793ae1e077b8da4042371f207d392a0063c54332982b3 prev_state=AFTER_MANIFEST
+[note     ] 未完成事务已归档（manifest 移入归档目录），序号 2 未受影响；未生成 SEAL
+PASS  E2 AFTER_MANIFEST abandon：manifest 已移入归档、results 无 manifest、CLEAN
+[prepared ] results/_abandoned_seq3/4b48a5e7ca7956d313b9ff0a12c39bb536b45b67ddb40dcd622b5d4f301596b0/_prepared.json（续做）
+[archived ] s5_freeze_manifest_v3.sha256 → results/_abandoned_seq3/4b48a5e7ca7956d313b9ff0a12c39bb536b45b67ddb40dcd622b5d4f301596b0/manifest.sha256
+[abandon  ] OK txn=4b48a5e7ca7956d313b9ff0a12c39bb536b45b67ddb40dcd622b5d4f301596b0 prev_state=AFTER_MANIFEST
+[note     ] 未完成事务已归档（manifest 移入归档目录），序号 2 未受影响；未生成 SEAL
+PASS  E3 PREPARE_INCOMPLETE 续做：.tmp 已删、manifest 归档、CLEAN
+[archived ] s5_freeze_manifest_v3.sha256 → results/_abandoned_seq3/51dd19103c270349066db50c83e5590e98a5881845f0ca7731446804d0209526/manifest.sha256
+[abandon  ] OK txn=51dd19103c270349066db50c83e5590e98a5881845f0ca7731446804d0209526 prev_state=AFTER_MANIFEST
+[note     ] 未完成事务已归档（manifest 移入归档目录），序号 2 未受影响；未生成 SEAL
+PASS  E4 PUBLISH_LINKED 续做：.tmp 已删、manifest 归档、CLEAN
+PASS  E5 AFTER_SEAL -> REFUSED_ABANDON_FORBIDDEN（exit 4），未写归档与终态
+
+FAILED = 0

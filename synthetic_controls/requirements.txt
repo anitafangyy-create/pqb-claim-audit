@@ -1,0 +1,2 @@
+# Python 3.12 (tested with 3.12 on macOS, numpy 2.4.4 / scipy 1.17.1)
+scipy>=1.10

@@ -1,0 +1,11 @@
+067bbe5789caed49ee047373d6a3f05d62baba0e77d5bb859ee4d2b04ded4921  ../figures_v2/fig1_framework.png
+e2285a180cfb866fe1a15b448a9a4b5f1bc363bac981eecf6ea73447542cc71a  ../figures_v2/fig2_dependencies.png
+4e0ab768136681f1b2dbe8ab2a331dc9a99a5677f2c7a41dad6f09efb083492f  ../figures_v2/fig3_sensitivity.png
+ae2fbe0d7e280107bb4e00cc261f24e42ef685e7fe8b909a2d4683066a576204  ../figures_v2/fig4_equivalence.png
+b50ba8021c4848423946fb9b40490ac9f62a15e3de8b17993214a62b1bbe5815  ../figures_v2/fig5_power.png
+24c25fe86002a2b60086e58706e0345f428e0c90f73505487d620ca2e109d676  ../figures_v2/fig6_compute.png
+606b266a6b985f4479bc77af3cd89ff130e82b5bf20d0e163205d2d017c2c6f0  ../figures_v2/ga_batch5_16x9.png
+0d6b3e1449d45910fb41946475e51f6f028f70b89b4f7ded157a33536d12da68  ../figures_v2/ga_batch5_1x1.png
+c2bf48368f56ad9f18372b741f3ca52beb30e0105c4eb9961216cae0f9080961  ../../../figures/v47_s5_budget_coverage.png
+6888e225d675318103b019aee8e5b4121253514e5a33bb4b705ef96e08a5e3fc  ../../../figures/v47_recovery_timeline.png
+451f019f4beb3d1969f199d23aba15f1ab366bdeed324e1e69ec2e67c103fadc  ../../../figures/v47_throughput_context.png

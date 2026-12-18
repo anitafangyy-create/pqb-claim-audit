@@ -1,0 +1,28 @@
+A. 接受域边界（k=40, m=12, n=B）
+   X=0   rc=0 decision=EQUIVALENCE_NOT_DECLARED 区域={'x_min': 27, 'x_max': 45}  OK
+   X=26  rc=0 decision=EQUIVALENCE_NOT_DECLARED 区域={'x_min': 27, 'x_max': 45}  OK
+   X=27  rc=0 decision=EQUIVALENCE_DECLARED     区域={'x_min': 27, 'x_max': 45}  OK
+   X=32  rc=0 decision=EQUIVALENCE_DECLARED     区域={'x_min': 27, 'x_max': 45}  OK
+   X=45  rc=0 decision=EQUIVALENCE_DECLARED     区域={'x_min': 27, 'x_max': 45}  OK
+   X=46  rc=0 decision=EQUIVALENCE_NOT_DECLARED 区域={'x_min': 27, 'x_max': 45}  OK
+B. 计数自洽性（任一不符即应 exit=3）
+   actual+1     rc=3 status=REFUSED_INPUT_INVALID  OK
+   actual-1     rc=3 status=REFUSED_INPUT_INVALID  OK
+   saved+1      rc=3 status=REFUSED_INPUT_INVALID  OK
+   nominal+12   rc=3 status=REFUSED_INPUT_INVALID  OK
+   variant 改动   rc=3 status=REFUSED_INPUT_INVALID  OK
+C. 截断与结构（应 exit=3）
+   dropped=5        rc=3 status=REFUSED_INPUT_INVALID  OK
+   indices 乱序       rc=3 status=REFUSED_INPUT_INVALID  OK
+   variant=12 越界    rc=3 status=REFUSED_INPUT_INVALID  OK
+D. 冻结链攻击（均应 exit=4）
+   prereg 追加一个换行      rc=4 REFUSED_SEAL_MISMATCH  OK
+   manifest 追加一条伪条目  rc=4 REFUSED_SEAL_MISMATCH  OK
+   SEAL.prereg_sha256 改零  rc=4 REFUSED_SEAL_MISMATCH  OK
+   SEAL.sequence 改值        rc=0 OK  -> 预期通过（见已知限制）
+E. 输出路径指向冻结材料（应 exit=3）
+   --out results/s5_SEAL.json rc=3  OK
+F. 真实 v2 输出 schema 兼容（k=8 探针，字段级）
+   problems=[] x=2992 actual=770142  OK
+
+SELFTEST PASS

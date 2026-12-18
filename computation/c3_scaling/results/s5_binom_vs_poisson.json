@@ -1,0 +1,139 @@
+{
+  "question": "正式抽样分布是 Binomial 还是 Poisson 近似？两者接受集合是否相同？",
+  "mechanism": {
+    "batches_B": 2932031007402,
+    "q_single_batch": 1.0913936421275139e-11,
+    "x_definition": "固定 B 个批次中，至少命中一个 variant 的批次数",
+    "exact_distribution": "X ~ Binomial(B, q)",
+    "poisson_model": "X ~ Poisson(lam), lam = B*q = 31.999999999993",
+    "why_poisson_was_used": "B 极大、q 极小，Poisson 是经典近似；但近似不等于精确，须核验"
+  },
+  "pmf_comparison": {
+    "k_range": [
+      0,
+      120
+    ],
+    "max_rel_diff": 1.3001227801672754e-09,
+    "max_at_k": 120,
+    "note": "相对偏差量级 ~1e-11，来自 O(lam^2/B) 的有限批次修正"
+  },
+  "threshold_checks": [
+    {
+      "test": "P(X>=27 | q0/2)  < alpha  -> 上侧拒绝成立",
+      "x": 27,
+      "lambda": 15.999999999996362,
+      "p_binom": 0.007458922829326808,
+      "p_poisson": 0.007458922829480241,
+      "abs_diff": 1.5343282200319663e-13,
+      "alpha": 0.01,
+      "distance_to_alpha": 0.002541077170673192,
+      "margin_in_units_of_diff": 16561496669.990538,
+      "decision_binom": true,
+      "decision_poisson": true
+    },
+    {
+      "test": "P(X>=26 | q0/2) >= alpha  -> 上侧拒绝不成立",
+      "x": 26,
+      "lambda": 15.999999999996362,
+      "p_binom": 0.013118562887324381,
+      "p_poisson": 0.013118562887549423,
+      "abs_diff": 2.2504220709151923e-13,
+      "alpha": 0.01,
+      "distance_to_alpha": 0.0031185628873243807,
+      "margin_in_units_of_diff": 13857679977.5881,
+      "decision_binom": true,
+      "decision_poisson": true
+    },
+    {
+      "test": "P(X<=45 | 2q0)  < alpha  -> 下侧拒绝成立",
+      "x": 45,
+      "lambda": 63.99999999998545,
+      "p_binom": 0.007804711912404968,
+      "p_poisson": 0.007804711912932311,
+      "abs_diff": 5.273429262708795e-13,
+      "alpha": 0.01,
+      "distance_to_alpha": 0.002195288087595032,
+      "margin_in_units_of_diff": 4162923172.4393725,
+      "decision_binom": true,
+      "decision_poisson": true
+    },
+    {
+      "test": "P(X<=46 | 2q0) >= alpha  -> 下侧拒绝不成立",
+      "x": 46,
+      "lambda": 63.99999999998545,
+      "p_binom": 0.01134356284049266,
+      "p_poisson": 0.01134356284118805,
+      "abs_diff": 6.953899261974428e-13,
+      "alpha": 0.01,
+      "distance_to_alpha": 0.0013435628404926594,
+      "margin_in_units_of_diff": 1932099948.3549898,
+      "decision_binom": true,
+      "decision_poisson": true
+    }
+  ],
+  "acceptance_sets": {
+    "binomial": [
+      27,
+      45
+    ],
+    "poisson": [
+      27,
+      45
+    ],
+    "identical": true,
+    "verdict": "两套模型接受集合完全相同，可只报告一套"
+  },
+  "power_comparison": [
+    {
+      "label": "model Delta=0",
+      "lambda_true": 31.999999999992724,
+      "pass_binom": 0.8228405472924075,
+      "pass_poisson": 0.8228405472906031,
+      "abs_diff": 1.804445481923267e-12
+    },
+    {
+      "label": "cost x1.5 (Delta=+0.585)",
+      "lambda_true": 21.333333333333332,
+      "pass_binom": 0.1329794738928397,
+      "pass_poisson": 0.13297947389366171,
+      "abs_diff": 8.220091274324659e-13
+    },
+    {
+      "label": "boundary Delta=+1 (cost x2)",
+      "lambda_true": 16.0,
+      "pass_binom": 0.007458922073059426,
+      "pass_poisson": 0.007458922073213969,
+      "abs_diff": 1.545430450278218e-13
+    },
+    {
+      "label": "out-of-band Delta=+1.5",
+      "lambda_true": 11.31370849898476,
+      "pass_binom": 5.194193437052519e-05,
+      "pass_poisson": 5.194193437263461e-05,
+      "abs_diff": 2.1094237467877974e-15
+    },
+    {
+      "label": "out-of-band Delta=+2 (cost x4)",
+      "lambda_true": 8.0,
+      "pass_binom": 1.0374494208154061e-07,
+      "pass_poisson": 1.0374494208154061e-07,
+      "abs_diff": 0.0
+    },
+    {
+      "label": "boundary Delta=-1 (cost x0.5)",
+      "lambda_true": 64.0,
+      "pass_binom": 0.00780465173299145,
+      "pass_poisson": 0.007804651733518775,
+      "abs_diff": 5.273255790361198e-13
+    }
+  ],
+  "conclusion": {
+    "exact_model": "Binomial(B, q)",
+    "poisson_status": "近似，仅用于闭式表达与快速计算",
+    "acceptance_identical": true,
+    "max_pmf_rel_diff": 1.3001227801672754e-09,
+    "min_threshold_margin_in_diff_units": 1932099948.3549898,
+    "can_decision_flip": false,
+    "statement": "Binomial 与 Poisson 的 pmf 相对偏差最大 1.30e-09；四个判定阈值点中，离 alpha 最近的余量是偏差的 1932099948 倍，因此模型选择不可能翻转任何判定。正式判据采用精确 Binomial，Poisson 仅作闭式对照与解析功效计算。"
+  }
+}

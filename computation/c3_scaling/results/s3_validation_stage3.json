@@ -1,0 +1,19 @@
+{
+ "chain": 0,
+ "stage3_best_nonce": 948110350,
+ "window": [
+  943916046,
+  948110350
+ ],
+ "window_batches": 4194304,
+ "clean_within_window": true,
+ "variants_hitting_at_best": [
+  1
+ ],
+ "reported_stage3_variant": 1,
+ "stage3_hashes_reported": 3792441402,
+ "expected_hashes_from_best": 3792441402,
+ "second_hit_in_next_1000_batches": [],
+ "salt3_hex": "5051424333413330303030feff1f28246bb330de3f42",
+ "digest2_hex": "feff1f28246bb330de3f42ea3aa99683b24b33475b7d0c1ab48dd1c99576cdb6"
+}

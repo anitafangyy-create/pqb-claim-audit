@@ -1,0 +1,18 @@
+Synthetic control audit - observed vs pre-registered (E9)
+
+  D0     Verified within scope                      rule=R08                    match=yes
+  D1     Inconsistent                               rule=R01                    match=yes
+  D2     Inconsistent                               rule=R01                    match=yes
+  D3     Insufficient evidence                      rule=R03                    match=yes
+  D4     Conditional                                rule=R05                    match=yes
+  D5     Inconsistent                               rule=R02                    match=yes
+  D6_A   Verified=168/200, Insufficient=32          rule=R07=32;R08=168         match=yes
+  D6_B   Verified=72/200, Insufficient=128          rule=R07=128;R08=72         match=yes
+
+determinism (D3 audited twice, identical JSON)      : OK
+label blindness (renamed copy, no scenario tokens)   : OK
+precedence (D3: equivalence=Pass + provenance=Missing): OK
+
+D6 detail:
+  arm A: n=200 states={'Verified within scope': 168, 'Insufficient evidence': 32} rules={'R08': 168, 'R07': 32}
+  arm B: n=200 states={'Insufficient evidence': 128, 'Verified within scope': 72} rules={'R07': 128, 'R08': 72}

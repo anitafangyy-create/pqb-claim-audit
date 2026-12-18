@@ -1,0 +1,24 @@
+salt=5335534d4f4b45303031000000000000000000000000  (len=44 hex chars, expect 44)
+target=feff1fdfa4 (frozen, from s1_s5_params_v1.3.json)
+--- T2: k=40, N=1048576  (lambda≈0.0114, 期望 0 命中) ---
+{"k":40,"m":12,"nbytes":5,"start":0,"n":1048576,"count":0,"cap":4096,"waves":1,"hashes":12582912,"wall_s":0.002,"waves_overflow":0,"q_m":1.091393642128e-11,"lambda_expected":0.000011,"target_hex":"feff1fdfa4","salt_hex":"5335534d4f4b45303031000000000000000000000000",
+"indices":[]}
+--- T3: k=40, N=104857600 (lambda≈1.14, 命中路径) ---
+{"k":40,"m":12,"nbytes":5,"start":0,"n":104857600,"count":0,"cap":4096,"waves":1,"hashes":1258291200,"wall_s":0.198,"waves_overflow":0,"q_m":1.091393642128e-11,"lambda_expected":0.001144,"target_hex":"feff1fdfa4","salt_hex":"5335534d4f4b45303031000000000000000000000000",
+"indices":[]}
+
+--- T4: nbytes*8 != k 必须被拒绝 ---
+OK: 已拒绝
+--- T5: 与 CPU 复算对拍 (k=40, N=104857600) ---
+gpu count 0 indices []
+cpu count 0 indices []
+match: True
+gpu wall_s 0.192 hashes 1258291200 -> GH/s 6.554
+--- T6: k=40, N=2^38=274877906944 (lambda=3, 命中路径, 约530s) ---
+{"k":40,"m":12,"nbytes":5,"start":0,"n":274877906944,"count":3,"cap":4096,"waves":64,"hashes":3298534883328,"wall_s":530.581,"waves_overflow":0,"q_m":1.091393642128e-11,"lambda_expected":3.000000,"target_hex":"feff1fdfa4","salt_hex":"5335534d4f4b45303031000000000000000000000000",
+"indices":[45662383991,139378579102,179521025349]}
+[first_hit] [45662383927, 45662384055)  gpu=1 cpu=1 match=True
+[last_hit] [179521025285, 179521025413)  gpu=1 cpu=1 match=True
+[salt_window_0] [267368071405, 267368071533)  gpu=0 cpu=0 match=True
+[salt_window_1] [173900827289, 173900827417)  gpu=0 cpu=0 match=True
+all_match = True -> results/s5_smoke_k40_frozenTgt_lambda3.windows.json

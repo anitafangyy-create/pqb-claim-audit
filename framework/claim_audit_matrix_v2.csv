@@ -1,0 +1,18 @@
+claim_id,claim_short,spec_locator,assumption_status,evidence_tier,evidence_refs,equivalence,integrity,provenance,premises,summaries,final_state,reason_code,scope_bound,provenance_gap_essential
+C01,"X=29 落入[27,45]，判定等效",§7.1; claim_map.csv,独立性前提未独立建立,recomputed,evidence/run_full1_hits.jsonl; statistics_review/,Pass,Pass,Verified,Unverified,Consistent,Conditional,premise_unverified,等效性推断以摘要独立均匀为前提；不外推至其他前缀或参数,false
+C01a,X=29 是记录中的计数事实,§6.4; 由 C01 派生,无,recomputed,evidence/run_full1_hits.jsonl,NotApplicable,Pass,Verified,Verified,Consistent,Verified within scope,all_dimensions_clean_nonstatistical,仅计数事实；不含等效性推断或安全结论,false
+C02,E[X]=N·q0=31.99999999983,§4.2,无（模型恒等式）,recomputed,statistics_review/c15_v2_recompute_output.txt §2,NotApplicable,Pass,Verified,Verified,Consistent,Verified within scope,all_dimensions_clean_nonstatistical,模型内恒等式；不外推为实际期望,false
+C03,"98% 区间 L∈[39.534,40.834]",§7.1,二项模型与独立性,recomputed,statistics_review/,NotApplicable,Pass,Verified,Unverified,Consistent,Conditional,premise_unverified,区间条件于二项模型；不是安全等级区间,false
+C04,复合 size 0.0078046517,§7.2,无（模型计算）,recomputed,theory_review/E6_peak_location_output_20261217.txt,NotApplicable,Pass,Verified,Verified,Consistent,Verified within scope,all_dimensions_clean_nonstatistical,模型内 size；边界值在 39/41 位处取得,false
+C05,143=Σ(11−v_i) 记账恒等式,§6.1,无,recomputed,evidence/run_full1_hits.jsonl,NotApplicable,Pass,Verified,Verified,Consistent,Verified within scope,all_dimensions_clean_nonstatistical,仅对 full1 记录成立,false
+C06,29 条记录 / 811 B,§6.1,无,recomputed,evidence/run_full1_hits.jsonl,NotApplicable,Pass,Verified,Verified,Consistent,Verified within scope,all_dimensions_clean_nonstatistical,计数与字节数已独立复算,false
+C07,精确多项诊断 p=0.1803,§7.3,事后选择,recomputed,statistics_review/,NotApplicable,Pass,Verified,Unverified,Consistent,Conditional,premise_unverified,事后诊断，不作确认性证据,false
+C08,吞吐 2.168351 GH/s,§6.3,设备与日志完整,archived_only,build logs; s3/s4/s5 timing,NotApplicable,Pass,Partial,Verified,Consistent,Conditional,provenance_partial,仅归档计时；未独立重测,false
+C09,r30 恢复前缀逐字节一致,§7.3,归档字节可读,recomputed,evidence/r30/,NotApplicable,Pass,Verified,Verified,Consistent,Verified within scope,all_dimensions_clean_nonstatistical,仅对 r30 该次恢复成立,false
+C10,"记账 2,473,901,162,479+1,236,950,581,244",§6.3,无,recomputed,evidence/r30/,NotApplicable,Pass,Verified,Verified,Consistent,Verified within scope,all_dimensions_clean_nonstatistical,算术恒等式,false
+C11,冻结先于执行,§6.2,时序不可独立验证,archived_only,prereg seals; manifest timestamps,NotApplicable,Pass,Partial,Verified,Consistent,Insufficient evidence,essential_evidence_missing,归档时序不足以建立先后关系；该主张的必要证据缺失,true
+C12,启动期摘要强制,§6.2,无运行期记录,archived_only,code inspection only,NotApplicable,Unknown,Verified,Verified,Consistent,Insufficient evidence,integrity_unknown,设计意图可读，运行期强制未见记录,false
+C13,分析器事后比对预注册字段,§6.2,无,recomputed,s5_analyze_v2r2_1.py,NotApplicable,Pass,Verified,Verified,Consistent,Verified within scope,all_dimensions_clean_nonstatistical,代码层面可核对；不等于运行期行为已验证,false
+C14,不同 nonce ⇒ 不同消息（独立性）,§3,独立性本身未建立,archived_only,construction §3,NotApplicable,Pass,Verified,Unverified,Consistent,Conditional,premise_unverified,编码单射不蕴含摘要独立；独立性未独立建立,false
+C15,64 位参考线已解耦；量子图为模型内查询数,§5.5,无（定义性）,document,FIPS 204; NIST IR 8214C,NotApplicable,Pass,Verified,Verified,Consistent,Verified within scope,all_dimensions_clean_nonstatistical,定义性结论；不构成资源等价,false
+C16,p=780555/2^65 由枚举确证,§4.2,无,recomputed,e1_der/der_reference.py,NotApplicable,Pass,Verified,Verified,Consistent,Verified within scope,all_dimensions_clean_nonstatistical,仅对该目标前缀,false

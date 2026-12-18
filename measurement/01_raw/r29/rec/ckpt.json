@@ -1,0 +1,13 @@
+{"schema":"pqb-s5-ckpt/v3","tool":"s5_budget_v3.5",
+"params":{"k":40,"m":12,"nbytes":5,"target_hex":"feff1fdfa4","salt_hex":"50514243533542323830000000000000000000000000","n_batches":309237645312,"seg_len":51539607552,"wave":4294967296,"cap":4096,"binary_sha256":"6517766e8772ab533dc0691ced13cefc8dd5ad106466e47ee9b64098a7605151","prereg_sha256":"synthetic","binding_mode":"synthetic_unbound","device_arch":"REDACTED","device_uuid":"REDACTED","visible_hip":"-","visible_rocr":"-","visible_cuda":"-"},
+"segments_planned":6,"seg_count":6,
+"seg_starts":[0,51539607552,103079215104,154618822656,206158430208,257698037760],
+"seg_ends":[51539607552,103079215104,154618822656,206158430208,257698037760,309237645312],
+"seg_spent":[618475290624,618475290620,618475290624,618475290624,618475290617,618475290614],
+"seg_rescanned":[0,51539607552,0,0,0,0],
+"batches_valid":309237645312,"hashes_spent":3710851743723,"spent_lower_bound":1,
+"rescanned_batches":51539607552,"quarantine_events":0,"ignored_uncommitted_records":0,
+"hits_prefix_bytes":80,"hits_prefix_records":3,"hits_prefix_sha256":"4651cf390a87679d216c36f5b04b6e8020c9d047df4a7255f18325209ace397f",
+"phase":"idle","phase_seg_start":257698037760,
+"updated_utc":"2026-12-15T06:52:00Z"
+,"self_sha256":"c46a536d66529134f6a38cba076025f7cab91ff3536bc60a32b1b7ad066c1814"}

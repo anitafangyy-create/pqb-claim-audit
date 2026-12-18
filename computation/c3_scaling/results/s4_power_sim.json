@@ -1,0 +1,197 @@
+{
+  "design": {
+    "k_bands": [
+      8.0,
+      16.0,
+      24.0,
+      32.0
+    ],
+    "m": 12,
+    "reps": 20000,
+    "seed": 20261202,
+    "fit_test": "chi2 df=4 at alpha=0.05, single global test",
+    "slope_test": "WLS, model-derived variances, 99% CI inside [0.95,1.05]",
+    "chi2_95_df4": 9.487729,
+    "z99": 2.5758293035489004
+  },
+  "precision": {
+    "v1.2_100_100_100_100": {
+      "slope_se": 0.008065,
+      "slope_ci99_halfwidth": 0.020774,
+      "per_band_rate_rel_se_pct": [
+        10.0,
+        10.0,
+        10.0,
+        10.0
+      ],
+      "expected_hashes": 431181032054.68225,
+      "est_runtime_s": 73.1
+    },
+    "v1.3_200_200_200_100": {
+      "slope_se": 0.006617,
+      "slope_ci99_halfwidth": 0.017043,
+      "per_band_rate_rel_se_pct": [
+        7.07,
+        7.07,
+        7.07,
+        10.0
+      ],
+      "expected_hashes": 432865334509.3645,
+      "est_runtime_s": 73.4
+    },
+    "v1.3_1000_1000_1000_200": {
+      "slope_se": 0.003439,
+      "slope_ci99_halfwidth": 0.008858,
+      "per_band_rate_rel_se_pct": [
+        3.16,
+        3.16,
+        3.16,
+        7.07
+      ],
+      "expected_hashes": 875836483746.8225,
+      "est_runtime_s": 148.5
+    }
+  },
+  "power_null": {
+    "v1.2": {
+      "config": "v1.2",
+      "H_per_band": [
+        100.0,
+        100.0,
+        100.0,
+        100.0
+      ],
+      "fit_pass_rate": 0.95125,
+      "slope_pass_rate": 0.99955,
+      "both_pass_rate": 0.95125,
+      "slope_se": 0.008064910455573901,
+      "slope_ci99_halfwidth": 0.020773832681965167,
+      "slope_mean": 0.9987610219046541,
+      "slope_sd": 0.00797402980063638
+    },
+    "v1.3": {
+      "config": "v1.3",
+      "H_per_band": [
+        1000.0,
+        1000.0,
+        1000.0,
+        200.0
+      ],
+      "fit_pass_rate": 0.94865,
+      "slope_pass_rate": 1.0,
+      "both_pass_rate": 0.94865,
+      "slope_se": 0.003438889372944417,
+      "slope_ci99_halfwidth": 0.008857992018493133,
+      "slope_mean": 0.9983466309745354,
+      "slope_sd": 0.0034223530544213203
+    }
+  },
+  "power_alt_slope": {
+    "v1.2_e0.02": {
+      "fit_pass_rate": 0.00035,
+      "slope_reject_rate": 0.09670000000000001,
+      "slope_mean": 1.01886,
+      "slope_sd": 0.00802
+    },
+    "v1.2_e0.03": {
+      "fit_pass_rate": 0.0,
+      "slope_reject_rate": 0.48305,
+      "slope_mean": 1.02892,
+      "slope_sd": 0.00798
+    },
+    "v1.2_e0.04": {
+      "fit_pass_rate": 0.0,
+      "slope_reject_rate": 0.88325,
+      "slope_mean": 1.03879,
+      "slope_sd": 0.00811
+    },
+    "v1.2_e0.05": {
+      "fit_pass_rate": 0.0,
+      "slope_reject_rate": 0.99265,
+      "slope_mean": 1.04883,
+      "slope_sd": 0.00808
+    },
+    "v1.2_e0.06": {
+      "fit_pass_rate": 0.0,
+      "slope_reject_rate": 1.0,
+      "slope_mean": 1.05887,
+      "slope_sd": 0.00805
+    },
+    "v1.2_e0.10": {
+      "fit_pass_rate": 0.0,
+      "slope_reject_rate": 1.0,
+      "slope_mean": 1.09884,
+      "slope_sd": 0.00801
+    },
+    "v1.3_e0.02": {
+      "fit_pass_rate": 0.0,
+      "slope_reject_rate": 0.0,
+      "slope_mean": 1.01834,
+      "slope_sd": 0.00341
+    },
+    "v1.3_e0.03": {
+      "fit_pass_rate": 0.0,
+      "slope_reject_rate": 4.999999999999449e-05,
+      "slope_mean": 1.02835,
+      "slope_sd": 0.00339
+    },
+    "v1.3_e0.04": {
+      "fit_pass_rate": 0.0,
+      "slope_reject_rate": 0.20479999999999998,
+      "slope_mean": 1.03836,
+      "slope_sd": 0.0034
+    },
+    "v1.3_e0.05": {
+      "fit_pass_rate": 0.0,
+      "slope_reject_rate": 0.98365,
+      "slope_mean": 1.04838,
+      "slope_sd": 0.00337
+    },
+    "v1.3_e0.06": {
+      "fit_pass_rate": 0.0,
+      "slope_reject_rate": 1.0,
+      "slope_mean": 1.05837,
+      "slope_sd": 0.0034
+    },
+    "v1.3_e0.10": {
+      "fit_pass_rate": 0.0,
+      "slope_reject_rate": 1.0,
+      "slope_mean": 1.09836,
+      "slope_sd": 0.00343
+    }
+  },
+  "power_alt_band": {
+    "v1.2_k32_x0.90": {
+      "fit_reject_rate": 0.14480000000000004,
+      "slope_reject_rate": 0.0013499999999999623
+    },
+    "v1.2_k32_x1.10": {
+      "fit_reject_rate": 0.07889999999999997,
+      "slope_reject_rate": 0.0023499999999999632
+    },
+    "v1.2_k32_x1.20": {
+      "fit_reject_rate": 0.18864999999999998,
+      "slope_reject_rate": 0.012249999999999983
+    },
+    "v1.2_k32_x1.50": {
+      "fit_reject_rate": 0.84465,
+      "slope_reject_rate": 0.22414999999999996
+    },
+    "v1.3_k32_x0.90": {
+      "fit_reject_rate": 0.22450000000000003,
+      "slope_reject_rate": 0.0
+    },
+    "v1.3_k32_x1.10": {
+      "fit_reject_rate": 0.13190000000000002,
+      "slope_reject_rate": 0.0
+    },
+    "v1.3_k32_x1.20": {
+      "fit_reject_rate": 0.4357,
+      "slope_reject_rate": 0.0
+    },
+    "v1.3_k32_x1.50": {
+      "fit_reject_rate": 0.9974,
+      "slope_reject_rate": 0.0
+    }
+  }
+}

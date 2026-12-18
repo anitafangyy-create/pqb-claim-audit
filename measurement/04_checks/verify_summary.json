@@ -1,0 +1,258 @@
+{
+ "package": "<repo>/measurement",
+ "python": "3.12.1",
+ "scipy": "1.17.1",
+ "checks": 23,
+ "passed": 23,
+ "failed": [],
+ "rows": [
+  {
+   "id": "A1",
+   "quantity": "hit records in run_full1_hits.jsonl",
+   "expected": 29,
+   "recomputed": 29,
+   "pass_": true,
+   "tier": "recomputed-raw",
+   "inputs": "01_raw/full1/run_full1_hits.jsonl",
+   "note": ""
+  },
+  {
+   "id": "A2",
+   "quantity": "hit file size (bytes)",
+   "expected": 811,
+   "recomputed": 811,
+   "pass_": true,
+   "tier": "recomputed-raw",
+   "inputs": "01_raw/full1/run_full1_hits.jsonl",
+   "note": ""
+  },
+  {
+   "id": "A3",
+   "quantity": "hit indices strictly increasing",
+   "expected": true,
+   "recomputed": true,
+   "pass_": true,
+   "tier": "recomputed-raw",
+   "inputs": "hits",
+   "note": ""
+  },
+  {
+   "id": "A4",
+   "quantity": "hit indices identical to the run record's index list",
+   "expected": true,
+   "recomputed": true,
+   "pass_": true,
+   "tier": "recomputed-raw",
+   "inputs": "hits + run.out",
+   "note": ""
+  },
+  {
+   "id": "A5",
+   "quantity": "sum of per-record v",
+   "expected": 176,
+   "recomputed": 176,
+   "pass_": true,
+   "tier": "recomputed-raw",
+   "inputs": "hits",
+   "note": ""
+  },
+  {
+   "id": "A6",
+   "quantity": "11*records - sum(v) == nominal - actual",
+   "expected": 143,
+   "recomputed": "143 / 143",
+   "pass_": true,
+   "tier": "recomputed-raw",
+   "inputs": "hits + run.out",
+   "note": ""
+  },
+  {
+   "id": "A7",
+   "quantity": "nominal == N*m",
+   "expected": 35184372088824,
+   "recomputed": 35184372088824,
+   "pass_": true,
+   "tier": "recomputed-raw",
+   "inputs": "run.out",
+   "note": ""
+  },
+  {
+   "id": "A8",
+   "quantity": "kernel throughput (GH/s)",
+   "expected": 2.168351,
+   "recomputed": 2.168351,
+   "pass_": true,
+   "tier": "recomputed-raw",
+   "inputs": "run.out",
+   "note": ""
+  },
+  {
+   "id": "A9",
+   "quantity": "range_complete and segments_done",
+   "expected": "1 / 57",
+   "recomputed": "1 / 57",
+   "pass_": true,
+   "tier": "recomputed-raw",
+   "inputs": "run.out",
+   "note": ""
+  },
+  {
+   "id": "A10",
+   "quantity": "kernel / wall elapsed (s)",
+   "expected": "16226.323298 / 16228.993163",
+   "recomputed": "16226.323298 / 16228.993163",
+   "pass_": true,
+   "tier": "recomputed-raw",
+   "inputs": "run.out",
+   "note": ""
+  },
+  {
+   "id": "A11",
+   "quantity": "binding mode recorded by the run",
+   "expected": "synthetic_unbound",
+   "recomputed": "synthetic_unbound",
+   "pass_": true,
+   "tier": "recomputed-raw",
+   "inputs": "run.out",
+   "note": "the run states it never verified the pre-registration bytes"
+  },
+  {
+   "id": "A12",
+   "quantity": "prereg_bytes_verified",
+   "expected": 0,
+   "recomputed": 0,
+   "pass_": true,
+   "tier": "recomputed-raw",
+   "inputs": "run.out",
+   "note": ""
+  },
+  {
+   "id": "B1",
+   "quantity": "model expectation E[X] = N*q_m",
+   "expected": 31.999999999832653,
+   "recomputed": 31.999999999832653,
+   "pass_": true,
+   "tier": "recomputed-param",
+   "inputs": "run.out (N, m) + k=40",
+   "note": "run.out prints lambda at 6 dp; the paper uses this double-precision value"
+  },
+  {
+   "id": "B2",
+   "quantity": "98% Clopper-Pearson interval for the work per hit (bit)",
+   "expected": [
+    39.53436146,
+    40.83354734
+   ],
+   "recomputed": [
+    39.534361,
+    40.833547
+   ],
+   "pass_": true,
+   "tier": "recomputed-param",
+   "inputs": "02_derived params + X=29",
+   "note": ""
+  },
+  {
+   "id": "B3",
+   "quantity": "point estimate log2(n_hashes / X)",
+   "expected": 40.1420196,
+   "recomputed": 40.142019,
+   "pass_": true,
+   "tier": "recomputed-param",
+   "inputs": "02_derived params + X=29",
+   "note": ""
+  },
+  {
+   "id": "B4",
+   "quantity": "membership of the acceptance region {26,27,45,46}",
+   "expected": "F,T,T,F",
+   "recomputed": "F,T,T,F",
+   "pass_": true,
+   "tier": "recomputed-param",
+   "inputs": "02_derived params",
+   "note": "the region [27,45] is exactly the set of counts whose 98% interval lies inside [39,41]"
+  },
+  {
+   "id": "C1",
+   "quantity": "recovered hit file byte-identical to the uninterrupted run",
+   "expected": true,
+   "recomputed": true,
+   "pass_": true,
+   "tier": "recomputed-raw",
+   "inputs": "01_raw/r30/{base,rec}/hits.jsonl",
+   "note": "sha256 4651cf390a87679d…"
+  },
+  {
+   "id": "C2",
+   "quantity": "committed prefix digest matches the checkpoint",
+   "expected": "590abd957a9ef7b8",
+   "recomputed": "590abd957a9ef7b8",
+   "pass_": true,
+   "tier": "recomputed-raw",
+   "inputs": "01_raw/r30/ckpt_after_run1.json + rec/hits.jsonl",
+   "note": ""
+  },
+  {
+   "id": "C3",
+   "quantity": "prefix bytes on disk equal the checkpoint's prefix length",
+   "expected": 26,
+   "recomputed": 26,
+   "pass_": true,
+   "tier": "recomputed-raw",
+   "inputs": "hits_after_run1.jsonl",
+   "note": ""
+  },
+  {
+   "id": "C4",
+   "quantity": "resumed run: actual(this run) + saved == nominal(this run)",
+   "expected": 2473901162496,
+   "recomputed": 2473901162496,
+   "pass_": true,
+   "tier": "recomputed-raw",
+   "inputs": "01_raw/r30/rec_run2.out",
+   "note": ""
+  },
+  {
+   "id": "C5",
+   "quantity": "cross-run nominal and spent agree",
+   "expected": "3710851743744 / 3710851743723",
+   "recomputed": "3710851743744 / 3710851743723",
+   "pass_": true,
+   "tier": "recomputed-raw",
+   "inputs": "01_raw/r30/{base,rec_run2}.out",
+   "note": ""
+  },
+  {
+   "id": "D1",
+   "quantity": "compound size from the pre-registered script",
+   "expected": 0.007804651733,
+   "recomputed": 0.007804711913,
+   "pass_": true,
+   "tier": "recomputed-script",
+   "inputs": "03_scripts/recompute_tost_20261216.py",
+   "note": "the script's own arithmetic differs from the frozen value by ~6e-8; both are reported"
+  },
+  {
+   "id": "D2",
+   "quantity": "five power values at the nominal and shifted rates",
+   "expected": [
+    0.822840547,
+    0.586638063,
+    0.341384558,
+    0.132979474,
+    0.49610717
+   ],
+   "recomputed": [
+    0.822840547,
+    0.586638063,
+    0.341384558,
+    0.132979474,
+    0.49610717
+   ],
+   "pass_": true,
+   "tier": "recomputed-script",
+   "inputs": "03_scripts/recompute_tost_20261216.py",
+   "note": ""
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{"schema":"pqb-s5-ckpt/v3","tool":"s5_budget_v3.5",
+"params":{"k":40,"m":12,"nbytes":5,"target_hex":"feff1fdfa4","salt_hex":"50514243533542323830000000000000000000000000","n_batches":309237645312,"seg_len":51539607552,"wave":4294967296,"cap":4096,"binary_sha256":"6517766e8772ab533dc0691ced13cefc8dd5ad106466e47ee9b64098a7605151","prereg_sha256":"synthetic","binding_mode":"synthetic_unbound","device_arch":"REDACTED","device_uuid":"REDACTED","visible_hip":"-","visible_rocr":"-","visible_cuda":"-"},
+"segments_planned":6,"seg_count":2,
+"seg_starts":[0,51539607552],
+"seg_ends":[51539607552,103079215104],
+"seg_spent":[618475290624,618475290620],
+"seg_rescanned":[0,0],
+"batches_valid":103079215104,"hashes_spent":1236950581244,"spent_lower_bound":0,
+"rescanned_batches":0,"quarantine_events":0,"ignored_uncommitted_records":0,
+"hits_prefix_bytes":26,"hits_prefix_records":1,"hits_prefix_sha256":"590abd957a9ef7b85765eb0a3bdff15e0ac41c33cd8ddafaa9233bd0332091ec",
+"phase":"scanning","phase_seg_start":103079215104,
+"updated_utc":"2026-12-15T08:29:54Z"
+,"self_sha256":"614c8c8fcdd37013d3a327f117fad0c2b054b12e7793467a8ca026cd7c1c3ae2"}

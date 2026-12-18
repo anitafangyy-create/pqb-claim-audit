@@ -1,0 +1,11 @@
+PASS  B1 AFTER_SEAL 未绑定 -> AFTER_SEAL，绑定 0 条
+PASS  B2 bind-seal 成功：写入 1 条绑定，状态仍为 AFTER_SEAL
+PASS  B3 候选哈希与磁盘 SEAL 不符 -> exit 4，未写绑定
+PASS  B4 同一事务重复绑定 -> exit 4 拒绝
+PASS  B5 绑定存在但 SEAL 不在 -> INCONSISTENT，exit 1
+PASS  B6 COMMITTED 终态 candidate 与绑定不一致 -> INCONSISTENT
+PASS  B7 已绑定后 abandon -> exit 4 REFUSED_ABANDON_FORBIDDEN，无归档目录
+PASS  B8 绑定记录缺 bound_at_utc -> 拒绝
+PASS  B9 绑定时间早于意图 -> INCONSISTENT，exit 1
+
+FAILED = 0

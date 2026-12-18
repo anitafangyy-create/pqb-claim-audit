@@ -1,0 +1,13 @@
+工具=<workspace>/c3_scaling/s5_freeze_v3_3.py
+selftest  rc=0  11.50s  通过 36 / 36，失败 0
+h         rc=0  10.63s  FAILED = 0
+e2e       rc=0   2.18s  FAILED = 0
+t2        rc=0   2.00s  FAILED = 0
+t3        rc=0   2.65s  FAILED = 0
+t4        rc=0   2.78s  FAILED = 0
+e2e_full  rc=1  10.66s    defect: 缺陷 P0-1：被拒的 freeze 改动了磁盘并破坏已完成事务的审计状态
+crash     rc=0   7.77s  CRASH ALL PASS
+t5        rc=0  12.00s  T5 ALL PASS
+
+套件 9，非零退出 1；日志在 <workspace>/c3_scaling/v33_audit/logs
+  e2e_full:   defect: 缺陷 P0-1：被拒的 freeze 改动了磁盘并破坏已完成事务的审计状态

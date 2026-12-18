@@ -1,0 +1,15 @@
+PASS  D1 INTENT_ONLY 准备完成（无归档 manifest）-> ABANDON_PREPARED，exit 0
+[abandon  ] OK txn=f011cd09526d5b9c8b85d44fad8c49b6e6a5f4d6e7b00d184e8778b3e41b1f42 prev_state=INTENT_ONLY
+[note     ] 未完成事务仅有意图记录，已归档；序号 2 未受影响，未生成 manifest 与 SEAL
+PASS  D2 INTENT_ONLY 续做后完整 status=CLEAN，终态 manifest 字段为 null
+PASS  D3 声明未归档但归档含 manifest -> INCONSISTENT
+PASS  D4 终态 manifest_sha256 与 prepared 不一致 -> INCONSISTENT
+PASS  D5 v1 终态 -> 拒绝（exit 4，字段集合不符）
+PASS  D6 COMMITTED 缺 manifest_sha256 -> 构造期拒绝
+PASS  D7 AFTER_MANIFEST 终态缺 archived_manifest_rel -> 拒绝
+PASS  D8 ABANDONED 终态带 candidate_seal_sha256 -> 拒绝
+PASS  D9 手工 ABANDONED 终态带 candidate -> exit 4 拒绝
+PASS  D10 终态 candidate 与意图不一致 -> INCONSISTENT
+PASS  D11 COMMITTED 终态 candidate=null -> check 拒绝
+
+FAILED = 0

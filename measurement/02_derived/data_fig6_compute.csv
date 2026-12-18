@@ -1,0 +1,7 @@
+panel,series,value,unit,note
+a,S3 implementation assessment,5.770,GH/s,"k=40, n_bytes=5"
+a,S4 scaling assessment,6.229,GH/s,"k=32, n_bytes=4"
+a,S5 fixed-budget experiment,2.168351,GH/s,"k=40, m=12"
+b,cap 2^45,35184372088832,hashes,frozen budget
+b,nominal N x m,35184372088824,hashes,cap minus 8 (floor)
+b,executed,35184372088681,hashes,nominal minus 143

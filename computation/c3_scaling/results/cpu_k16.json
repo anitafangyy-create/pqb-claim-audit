@@ -1,0 +1,22 @@
+{
+  "k": 16,
+  "n_batches": 1398101,
+  "tail": 4,
+  "hits_digest": 298,
+  "hits_batch": 298,
+  "multi_hit_batches": 0,
+  "per_variant": [
+    27,
+    29,
+    26,
+    25,
+    21,
+    23,
+    35,
+    22,
+    21,
+    21,
+    23,
+    25
+  ]
+}

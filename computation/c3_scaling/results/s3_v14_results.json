@@ -1,0 +1,308 @@
+{
+ "experiment": "PQB C3 S3 v1.4 (S3-A + S3-B)",
+ "prereg": "s3_v14_prereg.json (sha256 22064fdce8430c84737e8d0b2771ca611b531c4aed91eb9e8df7609f582e6194)",
+ "authorization": "S3_V1.4_EXECUTION_APPROVED — S3-A/S3-B only; no retrospective reclassification of v1.2/v1.3; no parameter/threshold/script/command changes; S4/S5 locked",
+ "execution_log": [
+  "S3_V14_BINDINGS_VERIFIED — all six bound sha256 matched before launch",
+  "S3_V14_RUN — s3a 80.06 s (100 chains, 4.616e+11 hashes), s3b 5.81 s (8 buckets x 3.774e9 hashes)",
+  "S3_V14_VALIDATION — hashlib recompute: stage1 100/100 chains clean, chain0 stage1/2/3 exact (variants & hash counts), 0 mismatch -> gate passed",
+  "S3_V14_ANALYSIS — frozen script, four criteria all pass",
+  "S3_V14_VERDICT — S3_V14_PASS; scope limited to synthetic predicate; S4/S5 remain locked"
+ ],
+ "run_meta": {
+  "s3a_wall_s": 80.06,
+  "s3b_wall_s": 5.81,
+  "s3a_total_hashes": 461555363452,
+  "s3a_mean_hashes_per_chain": 4615553634.52,
+  "s3b_per_bucket_budget_hashes": 3774873600,
+  "effective_ghs": 5.765,
+  "raw_sha256": {
+   "s3a": "724538ae4d35368e9557a81daa249f6d11215bbf0327687d0f088f70d54e630a",
+   "s3b": "cc2c5815f72baa7c752f426924636550855098802b3423a4c017772034364ea1",
+   "validation": "ea21d456250760a1bd9e7ad4ee6499e4f87a8d2e5dd6f0bc56857eb235f37356",
+   "analysis": "328f45eb5069a95173713aea450441f6819d7397bd5b25e93c8f784c1a793c5c"
+  }
+ },
+ "validation": {
+  "tag_prefix": "PQBC4A",
+  "raw": "results/s3a_v14_raw.jsonl",
+  "stage1_all_chains": {
+   "checked": 100,
+   "mismatch": []
+  },
+  "chain0": {
+   "stage1": {
+    "nonce": 4304,
+    "variant": 5,
+    "report_batches": 4305
+   },
+   "stage2": {
+    "nonce": 636209,
+    "variant": 4,
+    "report_batches": 636210
+   },
+   "stage1_hashes_recomputed": 25830,
+   "stage1_hashes_reported": 25830,
+   "stage2_hashes_recomputed": 7634513,
+   "stage2_hashes_reported": 7634513,
+   "stage3_window": {
+    "best_nonce": 113649710,
+    "window": [
+     109455406,
+     113649710
+    ],
+    "clean_within_window": true,
+    "variants_hitting": [
+     1
+    ],
+    "reported_variant": 1,
+    "hashes_recomputed": 454598842,
+    "hashes_reported": 454598842
+   }
+  }
+ },
+ "analysis": {
+  "n_chains": 100,
+  "theory_total_hashes": 4311810068.500001,
+  "theory_per_stage": [
+   65541.99999999942,
+   16777228.00000109,
+   4294967298.5
+  ],
+  "c1_marginal_ks": {
+   "stages": [
+    {
+     "stage": 1,
+     "k": 16,
+     "m": 6,
+     "q_m": 9.154924198639947e-05,
+     "D": 0.08526956294320731,
+     "D_crit_bonferroni": 0.15366371371215196,
+     "p_raw_mc": 0.43775,
+     "p_bonferroni": 1.0,
+     "reject_bonferroni": false,
+     "mean_batches_obs": 11486.57,
+     "mean_batches_exp": 10923.08334075076
+    },
+    {
+     "stage": 2,
+     "k": 24,
+     "m": 12,
+     "q_m": 7.152555028255847e-07,
+     "D": 0.09828922342272506,
+     "D_crit_bonferroni": 0.15099907990911818,
+     "p_raw_mc": 0.26745,
+     "p_bonferroni": 0.8023500000000001,
+     "reject_bonferroni": false,
+     "mean_batches_obs": 1633041.15,
+     "mean_batches_exp": 1398101.791666817
+    },
+    {
+     "stage": 3,
+     "k": 32,
+     "m": 4,
+     "q_m": 9.313225746154785e-10,
+     "D": 0.07532458240704465,
+     "D_crit_bonferroni": 0.15275187804381327,
+     "p_raw_mc": 0.59555,
+     "p_bonferroni": 1.0,
+     "reject_bonferroni": false,
+     "mean_batches_obs": 1148972057.67,
+     "mean_batches_exp": 1073741824.0
+    }
+   ],
+   "criterion_pass": true,
+   "alpha_per_stage": 0.016666666666666666,
+   "mc_reps": 20000,
+   "seed": 2026120202
+  },
+  "c2_spearman": {
+   "pairs": [
+    {
+     "pair": "stage1-stage2",
+     "rho": 0.17876987698769875,
+     "abs_rho_crit_bonferroni": 0.23963616361636159,
+     "p_perm_2000": 0.0795,
+     "exceeds_crit": false
+    },
+    {
+     "pair": "stage1-stage3",
+     "rho": -0.04162016201620161,
+     "abs_rho_crit_bonferroni": 0.23963616361636159,
+     "p_perm_2000": 0.6945,
+     "exceeds_crit": false
+    },
+    {
+     "pair": "stage2-stage3",
+     "rho": -0.018601860186018598,
+     "abs_rho_crit_bonferroni": 0.23963616361636159,
+     "p_perm_2000": 0.8455,
+     "exceeds_crit": false
+    }
+   ],
+   "criterion_pass": true,
+   "alpha_per_pair": 0.016666666666666666,
+   "detection_floor_rho": 0.3
+  },
+  "c3_additivity": {
+   "statistic": "mean_total_hashes",
+   "observed_mean_total": 4615553634.52,
+   "theory_total": 4311810068.500001,
+   "rel_dev": 0.07044456068206786,
+   "z": 0.7135532176695994,
+   "tolerance": 0.2,
+   "criterion_pass": true,
+   "median_total_report_only": 3276048308.0
+  },
+  "c4_s3b": {
+   "counts": [
+    236.0,
+    219.0,
+    210.0,
+    213.0,
+    231.0,
+    214.0,
+    207.0,
+    228.0
+   ],
+   "E_hat": 219.75,
+   "stat": 3.6200227531285547,
+   "df": 7,
+   "threshold_alpha05": 14.046505079464321,
+   "criterion_pass": true,
+   "ratio_O_over_Ehat": [
+    1.0739476678043232,
+    0.9965870307167235,
+    0.9556313993174061,
+    0.9692832764505119,
+    1.0511945392491469,
+    0.9738339021615472,
+    0.9419795221843004,
+    1.0375426621160408
+   ],
+   "ratio_ci95_normal_approx": [
+    [
+     235.8629802442246,
+     236.1370197557754
+    ],
+    [
+     218.86800750293324,
+     219.13199249706676
+    ],
+    [
+     209.87074813004537,
+     210.12925186995463
+    ],
+    [
+     212.8698281763009,
+     213.1301718236991
+    ],
+    [
+     230.86443949514904,
+     231.13556050485096
+    ],
+    [
+     213.86952296644768,
+     214.13047703355232
+    ],
+    [
+     206.8716746786936,
+     207.1283253213064
+    ],
+    [
+     227.86532263487481,
+     228.13467736512519
+    ]
+   ],
+   "max_ratio": 1.0739476678043232,
+   "min_ratio": 0.9419795221843004,
+   "declared_detection_floor_rel": 0.3,
+   "power_at_floor_from_prereg": 0.8447
+  },
+  "criteria": {
+   "c1": true,
+   "c2": true,
+   "c3": true,
+   "c4": true
+  },
+  "verdict": "S3_V14_PASS",
+  "verdict_scope": "仅适用于合成 predicate；不构成真实 PQB DER 谓词独立性的证据"
+ },
+ "reporting_erratum": {
+  "id": "R24",
+  "scope": "reporting_only",
+  "issue": "冻结分析脚本输出字段 ratio_ci95_normal_approx 实现错误：把计数 O 与比值 O/Ehat 混用，得到 [235.86,236.14] 之类的区间",
+  "impact": "不影响判据④（χ² 由 stat 字段给出，独立计算）；仅影响效应量区间这一报告项",
+  "corrected_ratio_ci95": [
+   [
+    0.9369,
+    1.211
+   ],
+   [
+    0.8646,
+    1.1286
+   ],
+   [
+    0.8264,
+    1.0849
+   ],
+   [
+    0.8391,
+    1.0995
+   ],
+   [
+    0.9156,
+    1.1868
+   ],
+   [
+    0.8434,
+    1.1043
+   ],
+   [
+    0.8137,
+    1.0703
+   ],
+   [
+    0.9029,
+    1.1722
+   ]
+  ],
+  "kernel_field_note": "raw 里 expected_hits=100 是 v1.3 遗留字面量；实际每桶预算 3,774,873,600 哈希对应期望 225，分析以预算为准"
+ },
+ "cross_round_diagnostic": {
+  "v13_mean_total": 3864849705.39,
+  "v14_mean_total": 4615553634.52,
+  "v13_rel_dev": -0.10365956663427207,
+  "v14_rel_dev": 0.07044456068206786,
+  "pooled_mean_total_200_chains": 4240201669.955,
+  "pooled_rel_dev": -0.01660750297610216,
+  "pooled_z": -0.23790208079868827,
+  "per_stage_v13": {
+   "stage1": 12053.44,
+   "stage2": 1216647.6,
+   "stage3": 962544405.8
+  },
+  "per_stage_v14": {
+   "stage1": 11486.57,
+   "stage2": 1633041.15,
+   "stage3": 1148972057.67
+  },
+  "per_stage_theory": {
+   "stage1": 65541.99999999942,
+   "stage2": 16777228.00000109,
+   "stage3": 4294967298.5
+  },
+  "note": "两轮独立重复合并仅作诊断（不作判据）；v1.3 与 v1.4 使用不同域标签，统计独立"
+ },
+ "joint_acceptance_context": {
+  "P_pass_given_H0": 0.8357,
+  "reading": "PASS 不构成强证据：真模型下整轮 FAIL 概率约 16.4%；FAIL 亦不等于模型被证伪"
+ },
+ "three_layers": {
+  "implementation_correctness": "CPU(hashlib) 与 GPU(kernel) 在指定范围内完全一致（0 mismatch）",
+  "synthetic_model_compatibility": "四条判据全部通过，与预注册随机搜索模型相容（缩比条件）",
+  "real_der_predicate_security": "本轮不提供直接证据；须由 E1.1/E1.2 真实谓词实验承担"
+ },
+ "verdict": "S3_V14_PASS",
+ "next_gate": "S4/S5 保持冻结，等待 owner 审核本轮结果后另行授权"
+}

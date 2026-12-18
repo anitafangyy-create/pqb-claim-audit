@@ -1,0 +1,18 @@
+{
+  "run_id": "SYN-D6-A-007",
+  "generator": "synthetic_controls/generate_data.py",
+  "generator_sha256": "3043b74f4f6364f23ee616b30cdeeee442c14858ff5644c588201e6d1beb0704",
+  "seed": 700014,
+  "executed_at": "2026-12-17T00:00:00+08:00",
+  "artifacts": [
+    {
+      "path": "records.jsonl",
+      "sha256": "e093d248f6bbbd22b804eb76494c494450c85a1faa58b2c9e4c97dbc4f0ded29"
+    },
+    {
+      "path": "ledger.json",
+      "sha256": "35eddcceaa1203af8cb4cb4ac62b38daad49f51a2fdc329d286ad3cda8f4a812"
+    }
+  ],
+  "notes": "Synthetic binomial model; no device, no real cryptographic system."
+}

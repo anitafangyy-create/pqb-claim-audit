@@ -1,0 +1,61 @@
+{
+  "raw": "s5_smoke_k40_frozenTgt_lambda3.json",
+  "raw_sha256": "f81b6881be352492af9eb773943c86a72d6dbf229fd7825a92b32c314cae09c3",
+  "k": 40,
+  "m": 12,
+  "nbytes": 5,
+  "n_batches": 274877906944,
+  "coverage": "window only — NOT a full recount",
+  "windows": [
+    {
+      "name": "first_hit",
+      "start": 45662383927,
+      "batches": 128,
+      "hashes": 1536,
+      "gpu_hits": [
+        45662383991
+      ],
+      "cpu_hits": [
+        45662383991
+      ],
+      "cpu_count": 1,
+      "match": true
+    },
+    {
+      "name": "last_hit",
+      "start": 179521025285,
+      "batches": 128,
+      "hashes": 1536,
+      "gpu_hits": [
+        179521025349
+      ],
+      "cpu_hits": [
+        179521025349
+      ],
+      "cpu_count": 1,
+      "match": true
+    },
+    {
+      "name": "salt_window_0",
+      "start": 267368071405,
+      "batches": 128,
+      "hashes": 1536,
+      "gpu_hits": [],
+      "cpu_hits": [],
+      "cpu_count": 0,
+      "match": true
+    },
+    {
+      "name": "salt_window_1",
+      "start": 173900827289,
+      "batches": 128,
+      "hashes": 1536,
+      "gpu_hits": [],
+      "cpu_hits": [],
+      "cpu_count": 0,
+      "match": true
+    }
+  ],
+  "all_match": true,
+  "wording": "窗口一致；不得表述为全量一致或实现正确性全范围证明"
+}

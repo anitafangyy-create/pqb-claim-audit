@@ -1,0 +1,221 @@
+{
+ "preregistration_id": "PQB-C3-S3-v1.4",
+ "version": "v1.4 (erratum R20-R22)",
+ "date": "2026-12-02",
+ "status": "approved_2026-12-02; execution_authorized",
+ "authorization": {
+  "owner_decision": "同意以 v1.4 勘误 R20-R22 重新预注册并重跑 S3-A/S3-B；不接受用现有数据更换判据后重判 PASS（2026-12-02）",
+  "gate": "完整参数 JSON、统计脚本、模拟验收结果三者冻结并经 owner 签字后方可启动第二轮；本文件落盘时 S3 v1.4 未执行",
+  "forbidden_actions": [
+   "用 v1.3（PQBC3A/PQBC3B 标签）数据按 v1.4 判据重新判定",
+   "运行中依据中途结果修改预算、分桶、检验、阈值或标签",
+   "把 S3 结论外推为真实 PQB DER 谓词独立性"
+  ]
+ },
+ "scope": {
+  "goal": "在同一缩比实验矩阵上，用修正后的判据重新做一次独立重复（新域标签），检验三阶段成本模型的可加性与独立性",
+  "not_scope": [
+   "真实 PQB DER 谓词安全性",
+   "Grover/量子成本",
+   "S4/S5（保持冻结）"
+  ]
+ },
+ "predicate": {
+  "preimage": "0x02 | nonce_le8 | salt22 | variant1 (32 B, single-block SHA-256)",
+  "targets": {
+   "k16": "feff",
+   "k24": "feff1f",
+   "k32": "feff1fdf"
+  },
+  "pi_k": "2^-k",
+  "batch": "m 个 variant 共享 nonce，批次命中概率 q_m(k)=1-(1-2^-k)^m"
+ },
+ "domain_separation": {
+  "s3a_tag": "PQBC4A{stage}{chain:03X}0 （11 B ASCII）+ 上一阶段解 digest 前 11 B；阶段1 补 11 B 零",
+  "s3b_tag": "PQBC4B{bucket}0000（阶段1）/ PQBC4B{bucket}0001（阶段2）+ 阶段1 解 digest 前 11 B",
+  "rationale": "kernel 为确定性实现；更换标签才能得到与 v1.3 统计独立的第二轮数据，避免重放同一随机流"
+ },
+ "s3a": {
+  "k": [
+   16,
+   24,
+   32
+  ],
+  "m": [
+   6,
+   12,
+   4
+  ],
+  "chains": 100,
+  "cost_accounting": "hashes = 首命中批次号(B, 0-based) * m + 命中变体序号 + 1，等价串行扫到首个命中",
+  "stage_hit_probability": [
+   9.154924198639947e-05,
+   7.152555028255847e-07,
+   9.313225746154785e-10
+  ],
+  "theory_expectation_per_stage": [
+   65542.0,
+   16777228.0,
+   4294967298.5
+  ],
+  "theory_total_hashes": 4311810068.5,
+  "note_expectation": "E[T_i]=m_i/q_i + sum_j (j+1)*p(1-p)^j/(1-(1-p)^m) 严格含变体位置项；尾批不适用于 S3（首命中即停）"
+ },
+ "s3b": {
+  "buckets": 8,
+  "bucket_definition": "阶段1 解 digest 第 31 字节的低 3 位",
+  "budget_factor": 2.25,
+  "per_bucket_hashes": 3774873600,
+  "per_bucket_batches": 314572800,
+  "expected_hits_per_bucket": 225.0,
+  "statistic": "Pearson chi2 = sum (O_i - Ehat)^2 / Ehat，Ehat = mean(O_1..O_8)，df=7（omnibus，双侧，不预设方向）",
+  "threshold_alpha05": 14.046505079464321,
+  "multiplicity": "8 桶之间不设多重比较（单一 omnibus 检验）；S3 整体 α 结构见 joint_acceptance",
+  "effect_reporting": "每桶 O/Ehat 比值 + 95% 正态近似 CI；另报 max/min 比值"
+ },
+ "criteria": {
+  "c1_marginal_ks": {
+   "test": "三阶段批次数 vs 几何分布 q_m 的双侧离散 KS（逐点 CDF 精确构造）",
+   "calibration": "参数化 MC，20,000 次，seed 2026120202",
+   "multiplicity": "Bonferroni α/3 = 0.016667；单阶段临界 D = stage1 0.15366 / stage2 0.15100 / stage3 0.15275",
+   "report": "三个原始 p 与校正 p=min(3p,1)",
+   "pass": "三个校正 p 均 > 0.05"
+  },
+  "c2_spearman": {
+   "test": "三对阶段批次数 Spearman 秩相关",
+   "critical": "|rho| 临界 0.23964（Bonferroni α/3，n=100 零分布校准）",
+   "detection_floor": "|rho|>=0.30，n=100 时功效 0.833",
+   "pass": "三对 |rho| 均 <= 0.23964"
+  },
+  "c3_additivity": {
+   "statistic": "100 条链的平均总哈希",
+   "benchmark": "sum_i m_i/q_i + 变体位置项 = 4,311,810,068.5（与实际批次定义一致）",
+   "tolerance": 0.2,
+   "z": "rel_dev / 0.098724（真模型下均值的相对标准差，由模拟冻结）",
+   "pass": "|rel_dev| <= 0.20"
+  },
+  "c4_s3b": {
+   "statistic": "Pearson chi2，df=7，Ehat 由 8 桶计数估计",
+   "pass": "stat < 14.0465（等价 p > 0.05）"
+  },
+  "verdict": "四条全部通过 -> S3_V14_PASS；任一失败 -> S3_V14_FAIL（不做调参挽救）"
+ },
+ "simulation": {
+  "script": "s3_v14_sim.py",
+  "script_sha256": "7f291aa517b715177351d46cbfc08d16ab2dd3dd7d4cf2a42cf8be3f5894d842",
+  "output": "results/s3_v14_sim.json",
+  "output_sha256": "a887e0152de43812ce2eb3f8fe9cc7e35710564ca2cc9d07d6f309aab84a4f9b",
+  "R20": {
+   "design": "20,000 次整轮实验（100 链 x 3 阶段，成本 = m*Geom(q_m)+V+1，V 按条件变体分布抽样），seed 2026120201",
+   "pass_prob_by_tolerance": {
+    "10%": 0.69015,
+    "15%": 0.8741,
+    "20%": 0.958,
+    "25%": 0.9884,
+    "30%": 0.99745
+   },
+   "chosen": 0.2,
+   "justification": "按'真模型下验收概率 >= 95%'选取，20% 为满足该要求的最小整档；未依据 v1.3 实测 -10.37% 反向选择",
+   "detection_vs_stage3_inflation": {
+    "10%": 0.8252,
+    "20%": 0.5162,
+    "30%": 0.2278
+   },
+   "detection_note": "数值为'仍判通过'的概率；对阶段3 真实膨胀 30% 的检出功效 = 0.772"
+  },
+  "R21": {
+   "design": "零分布 D 20,000 次；2,000 次整轮实验评估族错误率，seed 2026120202",
+   "fwer_bonferroni": 0.056,
+   "fwer_uncorrected": 0.151,
+   "fwer_nominal": 0.05,
+   "spearman_abs_rho_crit": 0.23963616361636159
+  },
+  "R22": {
+   "design": "10,000 次，Poisson 计数，Ehat 估计，seed 2026120203",
+   "factor_1_00": {
+    "expected_hits_per_bucket": 100.0,
+    "false_positive_rate": 0.0507,
+    "power_single_bucket_30pct": 0.4645
+   },
+   "factor_2_25": {
+    "expected_hits_per_bucket": 225.0,
+    "false_positive_rate": 0.0493,
+    "power_single_bucket_30pct": 0.8447
+   },
+   "note": "v1.3 报告的 0.60 是用固定理论 E 的统计量测得；改用预注册的 Ehat 版本后，1.00x 的功效为 0.4645，故 2.25x 是达到 >=0.80 的必要扩样",
+   "direction": "效应量 = 单桶 hits 相对 +30%，omnibus 双侧；不作单侧声明",
+   "multiplicity_adjustment": "S3-B 为单一 omnibus 检验，桶间无需校正；声明为'整体 S3 判据④对 30% 单桶偏移的检出功效 0.845'"
+  },
+  "joint_acceptance": {
+   "experiments": 2000,
+   "seed": 2026120204,
+   "pass_prob_criteria_1_2_3": 0.879,
+   "pass_prob_criterion_4": 0.9507,
+   "overall_pass_prob_true_model": 0.8357,
+   "note": "真模型下整轮 S3 通过概率约 83.6%（四条判据各自 5% 层面控制所致）；论文需写明，避免把 FAIL 误读为模型被证伪、或把 PASS 误读为强证据"
+  }
+ },
+ "bindings": {
+  "kernel_source": "s3_stages.cu",
+  "kernel_source_sha256": "ab97b20bf099fa014ae18d45ea47d61936524bb2b620aa199b8c0c631afba0e8",
+  "binary": "s3_stages",
+  "binary_sha256": "991a2037493d97d44451f4388fa127e2ec22b0e51236867167a4b48cdb5d441f",
+  "analysis_script": "s3_v14_analyze.py",
+  "analysis_script_sha256": "51f7135fdd1f3850ceb8643ac4f0acc0dd097e22346686cb8246e6d4891bf125",
+  "validation_script": "s3_v14_validate.py",
+  "validation_script_sha256": "07bf71dca72305004bee1729713257cb13e462bcfd9d4a2a233b15eda8493a7e",
+  "compile_command": "nvcc -O3 -std=c++17 -gencode arch=compute_89,code=sm_89 -o s3_stages s3_stages.cu",
+  "run_commands": {
+   "s3a": "./s3_stages 0 PQBC4A > results/s3a_v14_raw.jsonl",
+   "s3b": "./s3_stages 1 PQBC4B 225 > results/s3b_v14_raw.jsonl",
+   "analysis": "python s3_v14_analyze.py results/s3a_v14_raw.jsonl results/s3b_v14_raw.jsonl > results/s3_v14_analysis.json",
+   "validation": "python s3_v14_validate.py PQBC4A results/s3a_v14_raw.jsonl > results/s3_v14_validation.json"
+  }
+ },
+ "outputs": {
+  "raw": [
+   "results/s3a_v14_raw.jsonl",
+   "results/s3b_v14_raw.jsonl"
+  ],
+  "analysis": "results/s3_v14_analysis.json",
+  "validation": "results/s3_v14_validation.json"
+ },
+ "runtime_estimate": {
+  "s3a_s": "67-80 s（3.9e11 hashes @ ~5.8 GH/s）",
+  "s3b_s": "6-8 s（3.0e10 hashes）"
+ },
+ "three_layer_reporting": [
+  "① 实现正确性：hashlib 独立复算（阶段1 全 100 链 + 链0 全链 + 阶段3 窗口），0 mismatch 才进入判定",
+  "② 合成 predicate 下的统计相容性：v1.4 四条判据",
+  "③ 真实 PQB DER 谓词安全性：S3 不能替代，需 E1.1/E1.2 真实谓词实验"
+ ],
+ "signature": {
+  "required": true,
+  "signer": "owner",
+  "status": "approved_2026-12-02",
+  "authorization_record": "S3_V1.4_EXECUTION_APPROVED  Scope: S3-A and S3-B only. Basis: Frozen v1.4 preregistration and simulation validation. No retrospective reclassification of v1.2 or v1.3 results. No changes to frozen parameters, thresholds, scripts, or commands. S4 and S5 remain locked.",
+  "conditions": [
+   "按冻结 run_commands 原样执行，不作临时修改",
+   "先完成指定范围 hashlib 独立复算；出现任何 mismatch 立即停止判定并保留全部原始文件",
+   "复算通过后才运行冻结分析脚本",
+   "核对所有绑定文件 SHA-256",
+   "输出四项判据、三个诊断结果与完整统计报告；不得只报最终 PASS/FAIL",
+   "R21 表述：Bonferroni 在边际校准有效时提供名义 0.05 的族错误控制；2,000 次零模拟经验值为 0.056（MC 标准误约 0.0049），不得写成'模拟证明 FWER≤0.05'",
+   "R22 表述：限定为'预先定义的单桶 30% 偏移备择下，8 桶同质性 omnibus 检验功效 0.8447'；不得泛化为可检出所有 30% 差异，也不得解释为已识别具体偏移桶",
+   "整轮通过概率 P(S3 pass | H0)=0.836 必须写入论文方法与结果解释正文，不能只放补充材料",
+   "首次废弃运行原始输出丢失的审计缺口必须在论文披露，不得声称其具备完整可复现记录"
+  ],
+  "binding_check": {
+   "checked_at": "2026-12-02",
+   "result": "all_match",
+   "values": {
+    "s3_stages.cu": "ab97b20bf099fa014ae18d45ea47d61936524bb2b620aa199b8c0c631afba0e8",
+    "s3_stages": "991a2037493d97d44451f4388fa127e2ec22b0e51236867167a4b48cdb5d441f",
+    "s3_v14_analyze.py": "51f7135fdd1f3850ceb8643ac4f0acc0dd097e22346686cb8246e6d4891bf125",
+    "s3_v14_validate.py": "07bf71dca72305004bee1729713257cb13e462bcfd9d4a2a233b15eda8493a7e",
+    "s3_v14_sim.py": "7f291aa517b715177351d46cbfc08d16ab2dd3dd7d4cf2a42cf8be3f5894d842",
+    "results/s3_v14_sim.json": "a887e0152de43812ce2eb3f8fe9cc7e35710564ca2cc9d07d6f309aab84a4f9b"
+   }
+  }
+ }
+}

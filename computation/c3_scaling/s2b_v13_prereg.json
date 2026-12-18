@@ -1,0 +1,55 @@
+{
+  "registered_at": "2026-12-02",
+  "stage": "S2b v1.3",
+  "status": "registered before execution",
+  "salt_ascii": "PQB-C3-S2B-V13-A",
+  "salt_hex": "5051422d43332d5332422d5631332d41000000000000",
+  "salt_note": "全新独立生成，此前未用于任何 k=16 运行",
+  "k": 16,
+  "m": 12,
+  "target_hex": "feff",
+  "hash_budget": 4294967296,
+  "n_batches": 357913941,
+  "tail": 4,
+  "lambda0": 65530.5,
+  "sigma_over_lambda_pct": 0.391,
+  "expected_runtime_s": 0.728,
+  "kernel": {
+    "name": "s12_gate",
+    "sha256": "fd6ee8fe321e16e56054e4f95d258b395f05b8178f91d0f5fd77f3b4212372b8"
+  },
+  "analysis_script": {
+    "name": "s2b_v13_analyze.py",
+    "sha256": "0203cf6f703dfb83ebad305067722aba2a517f9af17301ab2584f42676665bd3"
+  },
+  "verification_tool": {
+    "name": "recount_mt.c",
+    "sha256": "3baee5dd664040a45a918deb8417d38a4fcdaf028cb67eb7c88f94ca5a37f39b",
+    "note": "OpenMP 全量 CPU 复算；已用 k=8 主 salt 校验，三项计数 65615/64219/1375 与 GPU 完全一致"
+  },
+  "test": {
+    "type": "exact two-sided Poisson",
+    "convention": "pmf-ordering",
+    "alpha": 0.01,
+    "acceptance_region": [
+      64872,
+      66190
+    ],
+    "acceptance_band_pct": [
+      -1.0,
+      1.01
+    ]
+  },
+  "proposition": "观测批次命中数与精确批次模型的零假设相容",
+  "proposition_forbidden": "不得表述为'证明真实命中率误差不超过 1%'或以任何百分比形式声称精度",
+  "decision_rules": [
+    "p_two >= 0.01 -> PASS (consistent with null)",
+    "p_two <  0.01 -> FAIL (inconsistent with null)",
+    "PASS 不解冻 S3，解冻需审阅者另行签字",
+    "运行一次，不因结果改动检验口径、接受域或分析脚本"
+  ],
+  "verification": {
+    "cpu_full_recount": true,
+    "require": "hits_digest / hits_batch / multi 三项与 GPU 完全一致，0 mismatch"
+  }
+}

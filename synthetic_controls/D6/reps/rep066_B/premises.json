@@ -1,0 +1,6 @@
+{
+  "block_independence": {
+    "status": "verified",
+    "basis": "Generator draws each block from an independent PRNG stream seeded per block; the seed and generator digest are recorded in provenance.json."
+  }
+}

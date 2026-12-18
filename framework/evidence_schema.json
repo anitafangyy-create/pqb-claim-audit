@@ -1,0 +1,202 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pqb-audit.local/schema/evidence_schema.json",
+  "title": "Specification-driven audit: evidence schema (E7)",
+  "description": "Machine-readable form of the claim tuple C_i=(S_i,A_i,M_i,E_i,B_i), the five judgement dimensions, and the audit result. Missing-value semantics: absent field = Missing, \"UNKNOWN\" = measured-but-undecidable, null = not applicable. See framework_definitions.md section 5.",
+  "definitions": {
+    "locator": {
+      "type": "object",
+      "required": ["document", "locator"],
+      "properties": {
+        "document": {"type": "string", "description": "Document identifier, e.g. FIPS 205 or manuscript v2"},
+        "locator": {"type": "string", "description": "Section/page/anchor within the document"},
+        "quote": {"type": "string", "description": "Verbatim source text; must not be paraphrased"},
+        "retrieved": {"type": "string", "description": "ISO-8601 date of retrieval"}
+      },
+      "additionalProperties": false
+    },
+    "assumption": {
+      "type": "object",
+      "required": ["id", "statement", "explicitness", "status"],
+      "properties": {
+        "id": {"type": "string"},
+        "statement": {"type": "string"},
+        "explicitness": {"enum": ["stated", "implied"]},
+        "status": {"enum": ["verified", "unverified", "not_applicable", "UNKNOWN"]},
+        "basis": {"type": "string", "description": "How the status was established, or why it could not be"}
+      },
+      "additionalProperties": false
+    },
+    "evidence_item": {
+      "type": "object",
+      "required": ["id", "kind", "tier", "covers"],
+      "properties": {
+        "id": {"type": "string"},
+        "kind": {"enum": ["raw", "derived", "archived", "document"]},
+        "tier": {"enum": ["recomputed", "regenerated", "archived_only"]},
+        "path": {"type": ["string", "null"]},
+        "digest": {"type": ["string", "null"], "description": "sha256:<hex> or null when not applicable"},
+        "covers": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Assumption ids this item actually supports; uncovered ids stay Unverified"
+        },
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "bound": {
+      "type": "object",
+      "required": ["scope_conditions", "excluded_inferences"],
+      "properties": {
+        "scope_conditions": {"type": "array", "items": {"type": "string"}},
+        "excluded_inferences": {"type": "array", "items": {"type": "string"}},
+        "tolerance": {
+          "type": ["object", "null"],
+          "properties": {
+            "value": {"type": "number"},
+            "unit": {"type": "string"},
+            "meaning": {"type": "string", "description": "e.g. pre-specified measurement tolerance for model agreement; never a security margin"}
+          },
+          "required": ["value", "unit", "meaning"],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "claim": {
+      "type": "object",
+      "required": ["claim_id", "S", "A", "M", "E", "B"],
+      "properties": {
+        "claim_id": {"type": "string"},
+        "S": {"$ref": "#/definitions/locator"},
+        "A": {"type": "array", "items": {"$ref": "#/definitions/assumption"}},
+        "M": {
+          "type": "object",
+          "required": ["quantity", "definition"],
+          "properties": {
+            "quantity": {"type": "string"},
+            "definition": {"type": "string"},
+            "parameterisation": {"type": "string"},
+            "estimator": {"type": "string"},
+            "value_kind": {"enum": ["theoretical", "estimator", "observed", "definitional"]},
+            "formalised": {"type": "boolean", "description": "false caps the state at Conditional"}
+          },
+          "additionalProperties": false
+        },
+        "E": {"type": "array", "items": {"$ref": "#/definitions/evidence_item"}},
+        "B": {"$ref": "#/definitions/bound"}
+      },
+      "additionalProperties": false
+    },
+    "dimensions": {
+      "type": "object",
+      "required": ["equivalence", "integrity", "provenance", "premises", "summaries"],
+      "properties": {
+        "equivalence": {"enum": ["Pass", "NotEstablished", "NotApplicable"]},
+        "integrity": {"enum": ["Pass", "Fail", "Unknown"]},
+        "provenance": {"enum": ["Verified", "Partial", "Missing"]},
+        "premises": {"enum": ["Verified", "Unverified"]},
+        "summaries": {"enum": ["Consistent", "Conflict"]}
+      },
+      "additionalProperties": false
+    },
+    "audit_result": {
+      "type": "object",
+      "required": ["claim_id", "dimensions", "state", "rule", "reason_code", "basis"],
+      "properties": {
+        "claim_id": {"type": "string"},
+        "dimensions": {"$ref": "#/definitions/dimensions"},
+        "state": {"enum": ["Verified within scope", "Conditional", "Insufficient evidence", "Inconsistent"]},
+        "rule": {"type": "string"},
+        "reason_code": {"type": "string"},
+        "basis": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["rule", "state", "reason_code"],
+            "properties": {
+              "rule": {"type": "string"},
+              "state": {"type": "string"},
+              "reason_code": {"type": "string"},
+              "priority": {"type": "integer"}
+            }
+          }
+        },
+        "evidence_refs": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "declared": {
+      "type": "object",
+      "description": "Pre-registered parameters of a synthetic control run.",
+      "required": ["run_id", "nominal_exponent", "trials_total", "blocks", "tolerance_bits", "alpha_one_side", "required_premises"],
+      "properties": {
+        "run_id": {"type": "string"},
+        "nominal_exponent": {"type": "number"},
+        "trials_total": {"type": "integer"},
+        "blocks": {"type": "integer"},
+        "tolerance_bits": {"type": "number"},
+        "alpha_one_side": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 0.5},
+        "required_premises": {"type": "array", "items": {"type": "string"}},
+        "claim_statement": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "record": {
+      "type": "object",
+      "required": ["block", "trials", "hits", "digest"],
+      "properties": {
+        "block": {"type": "integer", "minimum": 1},
+        "trials": {"type": "integer", "minimum": 1},
+        "hits": {"type": "integer", "minimum": 0},
+        "digest": {"type": "string", "description": "sha256 over the canonical payload of this record"}
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["run_id", "generator", "seed", "artifacts"],
+      "properties": {
+        "run_id": {"type": "string"},
+        "generator": {"type": "string"},
+        "generator_sha256": {"type": "string"},
+        "seed": {"type": ["integer", "string"]},
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["path", "sha256"],
+            "properties": {"path": {"type": "string"}, "sha256": {"type": "string"}},
+            "additionalProperties": false
+          }
+        },
+        "executed_at": {"type": "string"},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "premises": {
+      "type": "object",
+      "description": "Status of the premises named in declared.required_premises.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": {"enum": ["verified", "unverified", "UNKNOWN"]},
+          "basis": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "type": "object",
+  "oneOf": [
+    {"properties": {"record_kind": {"const": "claim"}, "payload": {"$ref": "#/definitions/claim"}}, "required": ["record_kind", "payload"]},
+    {"properties": {"record_kind": {"const": "audit_result"}, "payload": {"$ref": "#/definitions/audit_result"}}, "required": ["record_kind", "payload"]},
+    {"properties": {"record_kind": {"const": "declared"}, "payload": {"$ref": "#/definitions/declared"}}, "required": ["record_kind", "payload"]},
+    {"properties": {"record_kind": {"const": "provenance"}, "payload": {"$ref": "#/definitions/provenance"}}, "required": ["record_kind", "payload"]},
+    {"properties": {"record_kind": {"const": "premises"}, "payload": {"$ref": "#/definitions/premises"}}, "required": ["record_kind", "payload"]},
+    {"properties": {"record_kind": {"const": "record"}, "payload": {"$ref": "#/definitions/record"}}, "required": ["record_kind", "payload"]}
+  ]
+}

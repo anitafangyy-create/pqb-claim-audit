@@ -1,0 +1,314 @@
+{
+  "status": "DRAFT_NOT_APPROVED",
+  "note": "本文件是待审草案，不是执行授权。S5_EXECUTION_APPROVED 未签发，禁止据此启动正式运行。",
+  "prepared_at": "2026-12-03",
+  "authority": {
+    "S5_PREPARATION": "APPROVED (user, 2026-12-03)",
+    "S5_EXECUTION_APPROVED": "NOT ISSUED"
+  },
+  "integrity_constraint": "S4 的历史数据、参数与判定不因本方案回溯修改",
+  "objective": {
+    "claim": "在 k=40、固定预算下，命中率仍等于 12/2^k，即每命中成本相对模型的偏离落入预注册区间",
+    "non_claims": [
+      "不验证真实 PQB DER 谓词（需 E1.1/E1.2）",
+      "不把 S5 PASS 外推为真实 ECDSA/DER 的安全成本结论",
+      "不声称精度优于本方案的样本量所能支撑的区间"
+    ]
+  },
+  "design": {
+    "k": 40,
+    "m": 12,
+    "nbytes": 5,
+    "target_hex": "feff1fdfa4",
+    "target_derivation": "SHA256(\"PQB-C3-S1S5-target\") 前缀 k/8 字节（已复算校验）",
+    "salt_label_ascii": "PQBCS5B280",
+    "salt_hex22": "50514243533542323830000000000000000000000000",
+    "salt_construction": "10 字节 ASCII 标签 + 12 个 0x00 = 22 字节",
+    "stream_independence": "标签与 S4 四档（PQBCS4B080/100/180/200）及 S3（PQBC4A/PQBC4B 225）均不同",
+    "nonce_start": 0,
+    "variant_rule": "每批 nonce 固定，variant=0..11 落在 msg[31]",
+    "q_per_batch": 1.0913936421275139e-11,
+    "expected_batches_per_hit": 91625968981.33333
+  },
+  "budget_options": {
+    "43": {
+      "hash_budget": 8796093022208,
+      "batches": 733007751850,
+      "hashes_actual": 8796093022200,
+      "hash_remainder": 8,
+      "lambda_expected": 7.999999999992724,
+      "expected_hits": 7.999999999992724
+    },
+    "44": {
+      "hash_budget": 17592186044416,
+      "batches": 1466015503701,
+      "hashes_actual": 17592186044412,
+      "hash_remainder": 4,
+      "lambda_expected": 15.999999999996362,
+      "expected_hits": 15.999999999996362
+    },
+    "45": {
+      "hash_budget": 35184372088832,
+      "batches": 2932031007402,
+      "hashes_actual": 35184372088824,
+      "hash_remainder": 8,
+      "lambda_expected": 31.999999999992724,
+      "expected_hits": 31.999999999992724
+    }
+  },
+  "frozen_budget_v13": 8796093022208,
+  "proposed_budget": {
+    "hash_budget": 35184372088832,
+    "batches": 2932031007402,
+    "hashes_actual": 35184372088824,
+    "hash_remainder": 8,
+    "lambda_expected": 31.999999999992724,
+    "expected_hits": 31.999999999992724
+  },
+  "budget_decision": "PENDING_USER",
+  "budget_recommendation": "建议 2^45。理由：2^43 下即便模型完全正确，等价检验也几乎无法通过（δ=1.0 bit 的通过率 0），只能改做相容性检验，而该检验对 2 倍成本偏差的误判率高达 76%；2^45 可证明 δ=1.0 bit （通过率 0.909），成本仅增加约 70 分钟 GPU 时间。若坚持 v1.3 的 2^43，则 S5-A 必须降级为相容性检验，并在论文中明确“不能宣称精度”。",
+  "s5a_primary": {
+    "option_2^45": {
+      "form": "equivalence (TOST on exact Poisson CI)",
+      "alpha": 0.05,
+      "delta_bits": 1.0,
+      "lambda0": 31.999999999992724,
+      "acceptance_interval": [
+        15.999999999996362,
+        63.99999999998545
+      ],
+      "pass_rule": "精确 95% CI(X) 完全落在接受区间内",
+      "pass_prob_at_true_model": 0.9087880220118069,
+      "type_I_at_boundary": 0.02231547795475461,
+      "power_cost_x1.3": 0.49579919847356196,
+      "power_cost_x1.5": 0.2403972487020348,
+      "power_cost_x2": 0.02231547795475461,
+      "reporting": "必须同时给出点估计（中位数口径）、精确 95% CI、精确双侧 p 值；不得只报单点"
+    },
+    "fallback_2^43": {
+      "form": "compatibility (S2b 先例)",
+      "alpha": 0.05,
+      "lambda0": 7.999999999992724,
+      "acceptance_region": [
+        3,
+        13
+      ],
+      "pass_rule": "X 落在预声明区间内即判相容，并报精确双侧 p 值",
+      "pass_prob_at_true_model": 0.9520653304621762,
+      "false_pass_if_cost_2x": 0.7618203660311123,
+      "wording_constraint": "只能写“与模型相容”，不得写“验证了精度”或“等价”"
+    }
+  },
+  "s5a_demonstrable_margin": {
+    "43": {
+      "min_delta_with_pass_prob_ge_0.90": null,
+      "note": "该 delta 是模型为真时能以 90% 概率宣称等价的最紧裕度；更紧则即便模型正确也无法通过"
+    },
+    "44": {
+      "min_delta_with_pass_prob_ge_0.90": 1.55,
+      "note": "该 delta 是模型为真时能以 90% 概率宣称等价的最紧裕度；更紧则即便模型正确也无法通过"
+    },
+    "45": {
+      "min_delta_with_pass_prob_ge_0.90": 1.0,
+      "note": "该 delta 是模型为真时能以 90% 概率宣称等价的最紧裕度；更紧则即便模型正确也无法通过"
+    }
+  },
+  "s5b_secondary_descriptive": {
+    "is_a_gate": false,
+    "content": "把 S5 作为第 5 个点并入 k=8..40 的 WLS 斜率描述性拟合",
+    "why_not_a_gate": [
+      "S5 权重占比仅 0.23%-0.93%",
+      "杠杆占比 1.8%-6.6%",
+      "小 lambda 下 log 计数的 Jensen 偏倚在 2^43 达 -0.10 bit，与斜率 SE 同量级"
+    ],
+    "bias_bits_by_budget": {
+      "43": -0.10226462332970687,
+      "44": -0.047758688270922445,
+      "45": -0.023165445720934486
+    },
+    "s5_weight_share_by_budget": {
+      "43": 0.002347417840375587,
+      "44": 0.00468384074941452,
+      "45": 0.009324009324009324
+    },
+    "s5_leverage_share_by_budget": {
+      "43": 0.01752550361426818,
+      "44": 0.034287527225134784,
+      "45": 0.06569512821107615
+    },
+    "constraint": "不得用 S5-B 改写或复核 S4 Gate B"
+  },
+  "s5c_secondary_diagnostic": {
+    "is_a_gate": false,
+    "content": "归一化命中间隔 U_i=(x_i-x_{i-1})*12/2^k 的指数性 KS 检验",
+    "power_note": "命中数 8-32 时功效很低，仅作描述与图示，不作判据"
+  },
+  "stopping_rule": {
+    "type": "fixed_budget",
+    "rule": "跑满 N 批即停；不因命中数停止、不看结果延长、不中途 peeking 决定是否继续",
+    "n_batches": 2932031007402,
+    "hashes_actual": 35184372088824,
+    "hashes_remainder": 8,
+    "remainder_note": "2^45 不被 12 整除，实际哈希数比预算少 remainder 次，必须在报告中写明",
+    "invalid_run_rule": "仅技术故障（编译/运行错误、CUDA error、输出不完整、哈希不匹配）可判无效；无效判定必须在查看命中数之前书面记录，原文件保留，换盐后缀重跑"
+  },
+  "implementation_validation_plan": {
+    "cpu_full_recount": {
+      "feasible": false,
+      "reason": "2^45 次哈希在 CPU 约 7.23 MH/s 下需约 4.8e6 s（≈56 天），不可行"
+    },
+    "cpu_window_recount": {
+      "feasible": true,
+      "windows": [
+        "首命中邻域 [x1-64, x1+64)",
+        "末命中邻域 [xk-64, xk+64)",
+        "两个由盐确定性推导的窗口（避免事后挑选）"
+      ],
+      "wording": "窗口一致，不得表述为全量一致或实现正确性全范围证明"
+    },
+    "counter_integrity": {
+      "max_batch_index": 2932031007402,
+      "uint64_headroom": "2.93e12 << 2^64，无回绕风险",
+      "assertion": "各波批数之和必须等于 N，哈希数必须等于 12N"
+    }
+  },
+  "acceptance_checklist": [
+    "实际哈希数 == 12 × N，且各波批数之和 == N",
+    "raw JSON 含全部命中索引，SHA-256 入库；kernel 源、二进制、参数文件哈希入库",
+    "S5-A 按预注册判据执行，PASS/FAIL 原样报告，不修饰",
+    "CPU 窗口复核 0 mismatch；若 mismatch 则 S5 实现验证失败，不得事后改窗口",
+    "报告必须给出 lambda0、观测 X、精确 CI、p 值、每命中成本点估计与区间",
+    "报告必须声明：结论仅限合成 32 字节 preimage + 前缀谓词，不涉及真实 DER"
+  ],
+  "code_binding": {
+    "kernel_source": {
+      "file": "s5_budget.cu",
+      "sha256": "5b7ec9f69ea4231c6c20056335800e6921d2fad80adb4b236f9544144445f6e6"
+    },
+    "cpu_verifier_source": {
+      "file": "s4_cpu_verify.c",
+      "sha256": "4a274ce08a615abc69de93151b94a1e3ab5b00db5d8035cce9df0899e3198990"
+    },
+    "power_sim_source": {
+      "file": "s5_power_sim.py",
+      "sha256": "751a411fe7fef9f439d9f9e9518cfa9d34b7814fe5e21b9ed038681b21c66fb9"
+    },
+    "power_sim_output": {
+      "file": "results/s5_power_sim.json",
+      "sha256": "c679ec55a2f82104d0a556a38f6ac00961f0d06050ec5c06d9fd725eb846010e"
+    },
+    "smoke_script": {
+      "file": "s5_smoke.sh",
+      "sha256": "f1c72655977fe7203dc59e6a7a8e7143af6c0bc72a886b787b7543f17ac1eeb6"
+    },
+    "window_verifier": {
+      "file": "s5_verify_windows.py",
+      "sha256": "252a000405d6435ae1b1534d6afb6d767f611168f03e1a53efc9665e28031c3a"
+    },
+    "frozen_params": {
+      "file": "s1_s5_params_v1.3.json",
+      "sha256": "0510ba981b394c13262b4e55c8cffbae2bb5daf00810a523073adbe247e25758"
+    },
+    "binaries": {
+      "collected_on": "autodl RTX 4080 SUPER container",
+      "files": {
+        "kernel_source": {
+          "file": "s5_budget.cu",
+          "sha256": "5b7ec9f69ea4231c6c20056335800e6921d2fad80adb4b236f9544144445f6e6",
+          "bytes": 8183
+        },
+        "kernel_binary": {
+          "file": "s5_budget",
+          "sha256": "3c134a01c4f88a565a53da2f0203738ff1e68cbce3bd122e93ce064915f51a54",
+          "bytes": 1004488
+        },
+        "cpu_verifier_source": {
+          "file": "s4_cpu_verify.c",
+          "sha256": "4a274ce08a615abc69de93151b94a1e3ab5b00db5d8035cce9df0899e3198990",
+          "bytes": 4768
+        },
+        "cpu_verifier_binary": {
+          "file": "s4_cpu_verify",
+          "sha256": "b87eabe3697dd25237c231d25e2cff4a179225aaf9fb6e1cf49fb8474cbc3195",
+          "bytes": 21152
+        },
+        "power_sim_source": {
+          "file": "s5_power_sim.py",
+          "sha256": "751a411fe7fef9f439d9f9e9518cfa9d34b7814fe5e21b9ed038681b21c66fb9",
+          "bytes": 8493
+        },
+        "power_sim_output": {
+          "file": "results/s5_power_sim.json",
+          "sha256": "c679ec55a2f82104d0a556a38f6ac00961f0d06050ec5c06d9fd725eb846010e",
+          "bytes": 33186
+        },
+        "prereg_builder": {
+          "file": "s5_prereg_build.py",
+          "sha256": "c4ff0ecf64c9fa39cfaf2ee1cecc6a163d69228658407d31d5e05ca37ca8d170",
+          "bytes": 11647
+        },
+        "window_verifier": {
+          "file": "s5_verify_windows.py",
+          "sha256": "252a000405d6435ae1b1534d6afb6d767f611168f03e1a53efc9665e28031c3a",
+          "bytes": 3818
+        },
+        "smoke_script": {
+          "file": "s5_smoke.sh",
+          "sha256": "f1c72655977fe7203dc59e6a7a8e7143af6c0bc72a886b787b7543f17ac1eeb6",
+          "bytes": 2282
+        },
+        "frozen_params": {
+          "file": "s1_s5_params_v1.3.json",
+          "sha256": "0510ba981b394c13262b4e55c8cffbae2bb5daf00810a523073adbe247e25758",
+          "bytes": 11781
+        }
+      },
+      "compile_command": "/usr/local/cuda/bin/nvcc -O3 -std=c++17 -gencode arch=compute_89,code=sm_89 -o s5_budget s5_budget.cu",
+      "cpu_compile_command": "gcc -O3 -fopenmp -o s4_cpu_verify s4_cpu_verify.c"
+    }
+  },
+  "smoke_evidence": {
+    "t1_run": {
+      "file": "results/s5_smoke_k16.json",
+      "sha256": "3f2accea71836d4e5010c2932e1f91cb916f6e778852556ba590a069f248c1e9"
+    },
+    "t1_cpu": {
+      "file": "results/s5_smoke_k16.cpu.json",
+      "sha256": "306d955a049fcd7a80d15a173fde8eed37e2b75dd06754f221b976b7b7bcbe54"
+    },
+    "t6_run": {
+      "file": "results/s5_smoke_k40_frozenTgt_lambda3.json",
+      "sha256": "f81b6881be352492af9eb773943c86a72d6dbf229fd7825a92b32c314cae09c3"
+    },
+    "t6_windows": {
+      "file": "results/s5_smoke_k40_frozenTgt_lambda3.windows.json",
+      "sha256": "111eb1dab2b1a3e6cf79a6b75e356baf5707b1404260f8ecd8e21c14b50bb355"
+    },
+    "t1_t6_transcript": {
+      "file": "results/s5_smoke_full.log",
+      "sha256": "1c07a11d6181674ad48b4b20bd246c424a797aff98b2ea8092c9ae9e0c98e2f9"
+    },
+    "t1_summary": {
+      "k": 16,
+      "n_batches": 1048576,
+      "count": 172,
+      "gpu_cpu_indices_identical": true,
+      "note": "k=16 命中路径与 CPU 逐项对拍"
+    },
+    "t6_summary": {
+      "n_batches": 274877906944,
+      "hashes": 3298534883328,
+      "count": 3,
+      "lambda_expected": 3.0,
+      "wall_s": 530.581,
+      "ghs": 6.217,
+      "windows_all_match": true,
+      "note": "固定预算 kernel 在冻结目标上的命中路径代码验证证据；只用于实现正确性，不构成任何统计判据"
+    }
+  },
+  "decision_required": [
+    "预算取 2^43（维持 v1.3）还是 2^45（推荐）",
+    "S5-A 采用等价检验还是相容性检验（与预算绑定）",
+    "S5-B 描述性五点拟合是否进论文正文（建议放附录）"
+  ]
+}

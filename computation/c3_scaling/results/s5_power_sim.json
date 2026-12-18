@@ -1,0 +1,976 @@
+{
+  "experiment": "S5 sample-size and criteria analysis (pre-registration only)",
+  "k": 40,
+  "m": 12,
+  "q_per_batch": 1.0913936421275139e-11,
+  "method_note": "功效数值由泊松精确区间反演求和得到，非蒙特卡洛，无 MC 误差",
+  "budget_options": {
+    "43": {
+      "hash_budget": 8796093022208,
+      "batches": 733007751850,
+      "lambda0": 8.0,
+      "expected_sd_log2_cost": 0.5100697232983947,
+      "typ_ci95": [
+        3.4538321767485076,
+        15.763189220193315
+      ],
+      "typ_ratio": [
+        0.43172902209356345,
+        1.9703986525241644
+      ],
+      "typ_log2_bounds": [
+        -1.211802016627918,
+        0.9784875463491408
+      ],
+      "runtime_s_at_5.8972ghs": 1491.5710883483687,
+      "runtime_s_at_6.229ghs": 1412.1196054275165
+    },
+    "44": {
+      "hash_budget": 17592186044416,
+      "batches": 1466015503701,
+      "lambda0": 16.0,
+      "expected_sd_log2_cost": 0.36067376022224085,
+      "typ_ci95": [
+        9.145382453641645,
+        25.98299759756096
+      ],
+      "typ_ratio": [
+        0.5715864033526028,
+        1.62393734984756
+      ],
+      "typ_log2_bounds": [
+        -0.8069564962441805,
+        0.6994959756217936
+      ],
+      "runtime_s_at_5.8972ghs": 2983.1421766967374,
+      "runtime_s_at_6.229ghs": 2824.239210855033
+    },
+    "45": {
+      "hash_budget": 35184372088832,
+      "batches": 2932031007402,
+      "lambda0": 32.0,
+      "expected_sd_log2_cost": 0.25503486164919736,
+      "typ_ci95": [
+        21.887976311284483,
+        45.17445207942049
+      ],
+      "typ_ratio": [
+        0.6839992597276401,
+        1.4117016274818903
+      ],
+      "typ_log2_bounds": [
+        -0.5479333311619209,
+        0.49743519764637467
+      ],
+      "runtime_s_at_5.8972ghs": 5966.284353393475,
+      "runtime_s_at_6.229ghs": 5648.478421710066
+    },
+    "46": {
+      "hash_budget": 70368744177664,
+      "batches": 5864062014805,
+      "lambda0": 64.0,
+      "expected_sd_log2_cost": 0.18033688011112042,
+      "typ_ci95": [
+        49.28779854623566,
+        81.7265712088849
+      ],
+      "typ_ratio": [
+        0.7701218522849322,
+        1.2769776751388267
+      ],
+      "typ_log2_bounds": [
+        -0.3768413610553417,
+        0.3527333032332438
+      ],
+      "runtime_s_at_5.8972ghs": 11932.56870678695,
+      "runtime_s_at_6.229ghs": 11296.956843420132
+    }
+  },
+  "s5a_equivalence_grid": {
+    "43": [
+      {
+        "delta_bits": 0.3,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.35,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.4,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.45,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.5,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.55,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.6,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.65,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.7,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.75,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.8,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.85,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.9,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.95,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 1.0,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 1.05,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 1.1,
+        "pass_prob_at_exact_model": 0.12407691728941941,
+        "type_I_at_lower_boundary": 0.009268417196902332,
+        "power_cost_x1.15": 0.10013531822502407,
+        "power_cost_x1.3": 0.07412679997311677,
+        "power_cost_x1.5": 0.046450274169729314,
+        "power_cost_x2": 0.013231191691050328
+      },
+      {
+        "delta_bits": 1.15,
+        "pass_prob_at_exact_model": 0.12407691728941941,
+        "type_I_at_lower_boundary": 0.007704668969555662,
+        "power_cost_x1.15": 0.10013531822502407,
+        "power_cost_x1.3": 0.07412679997311677,
+        "power_cost_x1.5": 0.046450274169729314,
+        "power_cost_x2": 0.013231191691050328
+      },
+      {
+        "delta_bits": 1.2,
+        "pass_prob_at_exact_model": 0.12407691728941941,
+        "type_I_at_lower_boundary": 0.006377077184194237,
+        "power_cost_x1.15": 0.10013531822502407,
+        "power_cost_x1.3": 0.07412679997311677,
+        "power_cost_x1.5": 0.046450274169729314,
+        "power_cost_x2": 0.013231191691050328
+      },
+      {
+        "delta_bits": 1.25,
+        "pass_prob_at_exact_model": 0.3629249830715517,
+        "type_I_at_lower_boundary": 0.02108830643748664,
+        "power_cost_x1.15": 0.2993447379873606,
+        "power_cost_x1.3": 0.22815373722494864,
+        "power_cost_x1.5": 0.1496085913883363,
+        "power_cost_x2": 0.0482938496723336
+      },
+      {
+        "delta_bits": 1.3,
+        "pass_prob_at_exact_model": 0.43511518949448647,
+        "type_I_at_lower_boundary": 0.01808341378014862,
+        "power_cost_x1.15": 0.34339808300472796,
+        "power_cost_x1.3": 0.25367345319202483,
+        "power_cost_x1.5": 0.16161997541606427,
+        "power_cost_x2": 0.050218386645577276
+      },
+      {
+        "delta_bits": 1.35,
+        "pass_prob_at_exact_model": 0.43511518949448647,
+        "type_I_at_lower_boundary": 0.015070001761803639,
+        "power_cost_x1.15": 0.34339808300472796,
+        "power_cost_x1.3": 0.25367345319202483,
+        "power_cost_x1.5": 0.16161997541606427,
+        "power_cost_x2": 0.050218386645577276
+      },
+      {
+        "delta_bits": 1.4,
+        "pass_prob_at_exact_model": 0.483241993776443,
+        "type_I_at_lower_boundary": 0.012579958902275139,
+        "power_cost_x1.15": 0.3689362540292888,
+        "power_cost_x1.3": 0.2667604870212947,
+        "power_cost_x1.5": 0.1669583683172767,
+        "power_cost_x2": 0.05085989896999184
+      },
+      {
+        "delta_bits": 1.45,
+        "pass_prob_at_exact_model": 0.483241993776443,
+        "type_I_at_lower_boundary": 0.010413101825317891,
+        "power_cost_x1.15": 0.3689362540292888,
+        "power_cost_x1.3": 0.2667604870212947,
+        "power_cost_x1.5": 0.1669583683172767,
+        "power_cost_x2": 0.05085989896999184
+      },
+      {
+        "delta_bits": 1.5,
+        "pass_prob_at_exact_model": 0.5128584887191856,
+        "type_I_at_lower_boundary": 0.008601736846552941,
+        "power_cost_x1.15": 0.38260216494544175,
+        "power_cost_x1.3": 0.27295553262094907,
+        "power_cost_x1.5": 0.16914847822546641,
+        "power_cost_x2": 0.05105728737750401
+      },
+      {
+        "delta_bits": 1.55,
+        "pass_prob_at_exact_model": 0.652445020669782,
+        "type_I_at_lower_boundary": 0.0217512577863143,
+        "power_cost_x1.15": 0.5315847430921097,
+        "power_cost_x1.3": 0.41388911106983717,
+        "power_cost_x1.5": 0.2867257347175935,
+        "power_cost_x2": 0.11059764998723032
+      },
+      {
+        "delta_bits": 1.6,
+        "pass_prob_at_exact_model": 0.6693687320656349,
+        "type_I_at_lower_boundary": 0.018445254024490758,
+        "power_cost_x1.15": 0.5383752578330553,
+        "power_cost_x1.3": 0.4166122080367182,
+        "power_cost_x1.5": 0.28756006230166575,
+        "power_cost_x2": 0.11065404667509093
+      },
+      {
+        "delta_bits": 1.65,
+        "pass_prob_at_exact_model": 0.6783947114767563,
+        "type_I_at_lower_boundary": 0.015602083785160937,
+        "power_cost_x1.15": 0.5415244820607402,
+        "power_cost_x1.3": 0.417729376023131,
+        "power_cost_x1.5": 0.2878567121093359,
+        "power_cost_x2": 0.11066908579185376
+      },
+      {
+        "delta_bits": 1.7,
+        "pass_prob_at_exact_model": 0.6829077011823171,
+        "type_I_at_lower_boundary": 0.013165126561222458,
+        "power_cost_x1.15": 0.5428937099858206,
+        "power_cost_x1.3": 0.4181590560179051,
+        "power_cost_x1.5": 0.28795559537855925,
+        "power_cost_x2": 0.11067284557104447
+      }
+    ],
+    "44": [
+      {
+        "delta_bits": 0.3,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.35,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.4,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.45,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.5,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.55,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.6,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.65,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.7,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.75,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.8,
+        "pass_prob_at_exact_model": 0.09338120623261696,
+        "type_I_at_lower_boundary": 0.006823016057926951,
+        "power_cost_x1.15": 0.06994390812192774,
+        "power_cost_x1.3": 0.043328269760623886,
+        "power_cost_x1.5": 0.019631130605284517,
+        "power_cost_x2": 0.002123759861440349
+      },
+      {
+        "delta_bits": 0.85,
+        "pass_prob_at_exact_model": 0.2756042545059881,
+        "type_I_at_lower_boundary": 0.01764356232200418,
+        "power_cost_x1.15": 0.20946954501062348,
+        "power_cost_x1.3": 0.13280160972517746,
+        "power_cost_x1.5": 0.0625515075883663,
+        "power_cost_x2": 0.007580642838752378
+      },
+      {
+        "delta_bits": 0.9,
+        "pass_prob_at_exact_model": 0.3455036369491167,
+        "type_I_at_lower_boundary": 0.014276738307856763,
+        "power_cost_x1.15": 0.24905795628913296,
+        "power_cost_x1.3": 0.1519926493091073,
+        "power_cost_x1.5": 0.06908246201975403,
+        "power_cost_x2": 0.007978071584752913
+      },
+      {
+        "delta_bits": 0.95,
+        "pass_prob_at_exact_model": 0.5006406745257753,
+        "type_I_at_lower_boundary": 0.02240873401188634,
+        "power_cost_x1.15": 0.3748798403037448,
+        "power_cost_x1.3": 0.24160384421121567,
+        "power_cost_x1.5": 0.11949630931975287,
+        "power_cost_x2": 0.017163022494274666
+      },
+      {
+        "delta_bits": 1.0,
+        "pass_prob_at_exact_model": 0.5006406745257753,
+        "type_I_at_lower_boundary": 0.017163022494274666,
+        "power_cost_x1.15": 0.3748798403037448,
+        "power_cost_x1.3": 0.24160384421121567,
+        "power_cost_x1.5": 0.11949630931975287,
+        "power_cost_x2": 0.017163022494274666
+      },
+      {
+        "delta_bits": 1.05,
+        "pass_prob_at_exact_model": 0.5432460123958729,
+        "type_I_at_lower_boundary": 0.013076635809711485,
+        "power_cost_x1.15": 0.39312564692413987,
+        "power_cost_x1.3": 0.24852538004312047,
+        "power_cost_x1.5": 0.12126554141968436,
+        "power_cost_x2": 0.017223583065093796
+      },
+      {
+        "delta_bits": 1.1,
+        "pass_prob_at_exact_model": 0.6672481485608056,
+        "type_I_at_lower_boundary": 0.020816579440795995,
+        "power_cost_x1.15": 0.5106249072051242,
+        "power_cost_x1.3": 0.3472179320201062,
+        "power_cost_x1.5": 0.18811960786476345,
+        "power_cost_x2": 0.034169316486699006
+      },
+      {
+        "delta_bits": 1.15,
+        "pass_prob_at_exact_model": 0.688803418313266,
+        "type_I_at_lower_boundary": 0.016068824426675135,
+        "power_cost_x1.15": 0.5176049299115822,
+        "power_cost_x1.3": 0.3492900058009697,
+        "power_cost_x1.5": 0.1885174325618056,
+        "power_cost_x2": 0.034176976321743324
+      },
+      {
+        "delta_bits": 1.2,
+        "pass_prob_at_exact_model": 0.7031735981482394,
+        "type_I_at_lower_boundary": 0.012313907107150739,
+        "power_cost_x1.15": 0.5216513198863406,
+        "power_cost_x1.3": 0.3503526077398741,
+        "power_cost_x1.5": 0.18869424353826875,
+        "power_cost_x2": 0.03417952960009143
+      },
+      {
+        "delta_bits": 1.25,
+        "pass_prob_at_exact_model": 0.7937598946514223,
+        "type_I_at_lower_boundary": 0.020487088048584234,
+        "power_cost_x1.15": 0.6305258866806918,
+        "power_cost_x1.3": 0.45873389901086675,
+        "power_cost_x1.5": 0.27538977012470955,
+        "power_cost_x2": 0.06379684159190538
+      },
+      {
+        "delta_bits": 1.3,
+        "pass_prob_at_exact_model": 0.8027733954846638,
+        "type_I_at_lower_boundary": 0.015991307855611463,
+        "power_cost_x1.15": 0.6323518695011777,
+        "power_cost_x1.3": 0.45909441480160373,
+        "power_cost_x1.5": 0.2754329465554545,
+        "power_cost_x2": 0.06379716748042388
+      },
+      {
+        "delta_bits": 1.35,
+        "pass_prob_at_exact_model": 0.8046898873561835,
+        "type_I_at_lower_boundary": 0.012401963909748393,
+        "power_cost_x1.15": 0.6326604163768051,
+        "power_cost_x1.3": 0.4591440331121931,
+        "power_cost_x1.5": 0.2754376044426314,
+        "power_cost_x2": 0.06379718876293938
+      },
+      {
+        "delta_bits": 1.4,
+        "pass_prob_at_exact_model": 0.8718761345764993,
+        "type_I_at_lower_boundary": 0.02154573592902999,
+        "power_cost_x1.15": 0.7324339954244607,
+        "power_cost_x1.3": 0.5730902771778992,
+        "power_cost_x1.5": 0.381007549007953,
+        "power_cost_x2": 0.11192399891593467
+      },
+      {
+        "delta_bits": 1.45,
+        "pass_prob_at_exact_model": 0.8724400678168546,
+        "type_I_at_lower_boundary": 0.017044880604138328,
+        "power_cost_x1.15": 0.7325026463165457,
+        "power_cost_x1.3": 0.5730989164266993,
+        "power_cost_x1.5": 0.38100815816203587,
+        "power_cost_x2": 0.11192400048154501
+      },
+      {
+        "delta_bits": 1.5,
+        "pass_prob_at_exact_model": 0.8728766612932586,
+        "type_I_at_lower_boundary": 0.013406678890369105,
+        "power_cost_x1.15": 0.7325468534889596,
+        "power_cost_x1.3": 0.5731036656224512,
+        "power_cost_x1.5": 0.3810084376305757,
+        "power_cost_x2": 0.1119240009865806
+      },
+      {
+        "delta_bits": 1.55,
+        "pass_prob_at_exact_model": 0.922543876151089,
+        "type_I_at_lower_boundary": 0.024243814803280615,
+        "power_cost_x1.15": 0.8184795387483539,
+        "power_cost_x1.3": 0.6841812138889599,
+        "power_cost_x1.5": 0.4997727204482881,
+        "power_cost_x2": 0.18411420743400195
+      },
+      {
+        "delta_bits": 1.6,
+        "pass_prob_at_exact_model": 0.9225770811213682,
+        "type_I_at_lower_boundary": 0.01947630057971376,
+        "power_cost_x1.15": 0.8184818499094861,
+        "power_cost_x1.3": 0.6841813919947235,
+        "power_cost_x1.5": 0.4997727275332501,
+        "power_cost_x2": 0.1841142074397635
+      },
+      {
+        "delta_bits": 1.65,
+        "pass_prob_at_exact_model": 0.9225990069430128,
+        "type_I_at_lower_boundary": 0.015565900396631976,
+        "power_cost_x1.15": 0.8184831236937354,
+        "power_cost_x1.3": 0.684181476037492,
+        "power_cost_x1.5": 0.4997727303322474,
+        "power_cost_x2": 0.18411420744137308
+      },
+      {
+        "delta_bits": 1.7,
+        "pass_prob_at_exact_model": 0.9226019243080549,
+        "type_I_at_lower_boundary": 0.01237844677004423,
+        "power_cost_x1.15": 0.8184832572069901,
+        "power_cost_x1.3": 0.6841814831600435,
+        "power_cost_x1.5": 0.4997727305166858,
+        "power_cost_x2": 0.18411420744143636
+      }
+    ],
+    "45": [
+      {
+        "delta_bits": 0.3,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.35,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.4,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.45,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.5,
+        "pass_prob_at_exact_model": 0.0,
+        "type_I_at_lower_boundary": 0.0,
+        "power_cost_x1.15": 0.0,
+        "power_cost_x1.3": 0.0,
+        "power_cost_x1.5": 0.0,
+        "power_cost_x2": 0.0
+      },
+      {
+        "delta_bits": 0.55,
+        "pass_prob_at_exact_model": 0.13854905087735508,
+        "type_I_at_lower_boundary": 0.014962184382760835,
+        "power_cost_x1.15": 0.09619590576988776,
+        "power_cost_x1.3": 0.04468266857044793,
+        "power_cost_x1.5": 0.011516240659114985,
+        "power_cost_x2": 0.00021609172064443672
+      },
+      {
+        "delta_bits": 0.6,
+        "pass_prob_at_exact_model": 0.2027455341798037,
+        "type_I_at_lower_boundary": 0.012734046653237902,
+        "power_cost_x1.15": 0.13221162306461726,
+        "power_cost_x1.3": 0.05850352552486028,
+        "power_cost_x1.5": 0.01435339461916157,
+        "power_cost_x2": 0.00024929669092353364
+      },
+      {
+        "delta_bits": 0.65,
+        "pass_prob_at_exact_model": 0.3839521292198374,
+        "type_I_at_lower_boundary": 0.0164921932490277,
+        "power_cost_x1.15": 0.24299508003054343,
+        "power_cost_x1.3": 0.10814034692038015,
+        "power_cost_x1.5": 0.027599275320880037,
+        "power_cost_x2": 0.0005622848301708561
+      },
+      {
+        "delta_bits": 0.7,
+        "pass_prob_at_exact_model": 0.49721634105626533,
+        "type_I_at_lower_boundary": 0.0181289611894891,
+        "power_cost_x1.15": 0.32650312604078613,
+        "power_cost_x1.3": 0.15446187980482717,
+        "power_cost_x1.5": 0.04343602037436478,
+        "power_cost_x2": 0.0011291354355682192
+      },
+      {
+        "delta_bits": 0.75,
+        "pass_prob_at_exact_model": 0.6302745874517257,
+        "type_I_at_lower_boundary": 0.019840387507228736,
+        "power_cost_x1.15": 0.4194747618231214,
+        "power_cost_x1.3": 0.21019938768962174,
+        "power_cost_x1.5": 0.06538870418181995,
+        "power_cost_x2": 0.0021882425697613565
+      },
+      {
+        "delta_bits": 0.8,
+        "pass_prob_at_exact_model": 0.7325776620935599,
+        "type_I_at_lower_boundary": 0.021864138005507426,
+        "power_cost_x1.15": 0.5047582895236042,
+        "power_cost_x1.3": 0.2721413288821679,
+        "power_cost_x1.5": 0.09468018053297225,
+        "power_cost_x2": 0.004105014683476553
+      },
+      {
+        "delta_bits": 0.85,
+        "pass_prob_at_exact_model": 0.7980670205968252,
+        "type_I_at_lower_boundary": 0.024407923457401497,
+        "power_cost_x1.15": 0.5830762145023559,
+        "power_cost_x1.3": 0.3409665372428559,
+        "power_cost_x1.5": 0.1329577159367743,
+        "power_cost_x2": 0.007458905426055581
+      },
+      {
+        "delta_bits": 0.9,
+        "pass_prob_at_exact_model": 0.8171321559014252,
+        "type_I_at_lower_boundary": 0.01672805136269926,
+        "power_cost_x1.15": 0.5859496984411049,
+        "power_cost_x1.3": 0.34131598428187526,
+        "power_cost_x1.5": 0.13297655726218524,
+        "power_cost_x2": 0.007458920631511509
+      },
+      {
+        "delta_bits": 0.95,
+        "pass_prob_at_exact_model": 0.8695538136329968,
+        "type_I_at_lower_boundary": 0.019192386302860773,
+        "power_cost_x1.15": 0.6604079141397604,
+        "power_cost_x1.3": 0.41648453427845056,
+        "power_cost_x1.5": 0.18139346217602834,
+        "power_cost_x2": 0.013118562632757576
+      },
+      {
+        "delta_bits": 1.0,
+        "pass_prob_at_exact_model": 0.9087880220118069,
+        "type_I_at_lower_boundary": 0.02231547795475461,
+        "power_cost_x1.15": 0.729336986966571,
+        "power_cost_x1.3": 0.49579919847356196,
+        "power_cost_x1.5": 0.2403972487020348,
+        "power_cost_x2": 0.02231547795475461
+      },
+      {
+        "delta_bits": 1.05,
+        "pass_prob_at_exact_model": 0.9107184984114686,
+        "type_I_at_lower_boundary": 0.01548999029596308,
+        "power_cost_x1.15": 0.729463311896107,
+        "power_cost_x1.3": 0.4958065869088816,
+        "power_cost_x1.5": 0.24039741819276192,
+        "power_cost_x2": 0.02231547797928116
+      },
+      {
+        "delta_bits": 1.1,
+        "pass_prob_at_exact_model": 0.9386133681888955,
+        "type_I_at_lower_boundary": 0.01853339036950006,
+        "power_cost_x1.15": 0.7910797155019899,
+        "power_cost_x1.3": 0.5763327477218673,
+        "power_cost_x1.5": 0.30954147116688635,
+        "power_cost_x2": 0.03668565781669401
+      },
+      {
+        "delta_bits": 1.15,
+        "pass_prob_at_exact_model": 0.9592415417444139,
+        "type_I_at_lower_boundary": 0.022451338944549048,
+        "power_cost_x1.15": 0.8442017261029435,
+        "power_cost_x1.3": 0.6548444410667466,
+        "power_cost_x1.5": 0.38732850200777746,
+        "power_cost_x2": 0.05824092756937896
+      },
+      {
+        "delta_bits": 1.2,
+        "pass_prob_at_exact_model": 0.9593366984330777,
+        "type_I_at_lower_boundary": 0.015865926064196748,
+        "power_cost_x1.15": 0.8442044279578644,
+        "power_cost_x1.3": 0.654844517027264,
+        "power_cost_x1.5": 0.3873285027487099,
+        "power_cost_x2": 0.05824092756939816
+      },
+      {
+        "delta_bits": 1.25,
+        "pass_prob_at_exact_model": 0.9739981142993458,
+        "type_I_at_lower_boundary": 0.01978561090731193,
+        "power_cost_x1.15": 0.888105165256933,
+        "power_cost_x1.3": 0.7282035447045118,
+        "power_cost_x1.5": 0.4711926402226067,
+        "power_cost_x2": 0.08922662783856122
+      },
+      {
+        "delta_bits": 1.3,
+        "pass_prob_at_exact_model": 0.9840578441285421,
+        "type_I_at_lower_boundary": 0.02494193463235836,
+        "power_cost_x1.15": 0.9228136620204577,
+        "power_cost_x1.3": 0.7937681623757824,
+        "power_cost_x1.5": 0.5576775318790472,
+        "power_cost_x2": 0.1318319657086588
+      },
+      {
+        "delta_bits": 1.35,
+        "pass_prob_at_exact_model": 0.9840591099192898,
+        "type_I_at_lower_boundary": 0.018028287976332963,
+        "power_cost_x1.15": 0.9228136755814108,
+        "power_cost_x1.3": 0.7937681625378994,
+        "power_cost_x1.5": 0.55767753187963,
+        "power_cost_x2": 0.1318319657086588
+      },
+      {
+        "delta_bits": 1.4,
+        "pass_prob_at_exact_model": 0.9906580747800741,
+        "type_I_at_lower_boundary": 0.02338419598105002,
+        "power_cost_x1.15": 0.9490076966471571,
+        "power_cost_x1.3": 0.8497029761441002,
+        "power_cost_x1.5": 0.6428110970992016,
+        "power_cost_x2": 0.18775147166316175
+      },
+      {
+        "delta_bits": 1.45,
+        "pass_prob_at_exact_model": 0.9906581158252951,
+        "type_I_at_lower_boundary": 0.01701865762276161,
+        "power_cost_x1.15": 0.9490076968603127,
+        "power_cost_x1.3": 0.8497029761454556,
+        "power_cost_x1.5": 0.6428110970992033,
+        "power_cost_x2": 0.18775147166316175
+      },
+      {
+        "delta_bits": 1.5,
+        "pass_prob_at_exact_model": 0.9947822417401962,
+        "type_I_at_lower_boundary": 0.022709811298340033,
+        "power_cost_x1.15": 0.9678346474252281,
+        "power_cost_x1.3": 0.8951500121789159,
+        "power_cost_x1.5": 0.7226238144924854,
+        "power_cost_x2": 0.25765085410629046
+      },
+      {
+        "delta_bits": 1.55,
+        "pass_prob_at_exact_model": 0.994782242530895,
+        "type_I_at_lower_boundary": 0.0166703795244346,
+        "power_cost_x1.15": 0.9678346474272791,
+        "power_cost_x1.3": 0.8951500121789224,
+        "power_cost_x1.5": 0.7226238144924854,
+        "power_cost_x2": 0.25765085410629046
+      },
+      {
+        "delta_bits": 1.6,
+        "pass_prob_at_exact_model": 0.997230940266979,
+        "type_I_at_lower_boundary": 0.02287410072924772,
+        "power_cost_x1.15": 0.9806899246015507,
+        "power_cost_x1.3": 0.9302294431172068,
+        "power_cost_x1.5": 0.7937070159208774,
+        "power_cost_x2": 0.3406563707575058
+      },
+      {
+        "delta_bits": 1.65,
+        "pass_prob_at_exact_model": 0.9972309402713984,
+        "type_I_at_lower_boundary": 0.016963194566680665,
+        "power_cost_x1.15": 0.9806899246015552,
+        "power_cost_x1.3": 0.9302294431172068,
+        "power_cost_x1.5": 0.7937070159208774,
+        "power_cost_x2": 0.3406563707575058
+      },
+      {
+        "delta_bits": 1.7,
+        "pass_prob_at_exact_model": 0.998608332712956,
+        "type_I_at_lower_boundary": 0.023914082733859702,
+        "power_cost_x1.15": 0.9890056820235928,
+        "power_cost_x1.3": 0.955881276990827,
+        "power_cost_x1.5": 0.8536834671260833,
+        "power_cost_x2": 0.43403757699012274
+      }
+    ]
+  },
+  "s5a_demonstrable_margin": {
+    "43": {
+      "min_delta_with_pass_prob_ge_0.90": null,
+      "note": "该 delta 是模型为真时能以 90% 概率宣称等价的最紧裕度；更紧则即便模型正确也无法通过"
+    },
+    "44": {
+      "min_delta_with_pass_prob_ge_0.90": 1.55,
+      "note": "该 delta 是模型为真时能以 90% 概率宣称等价的最紧裕度；更紧则即便模型正确也无法通过"
+    },
+    "45": {
+      "min_delta_with_pass_prob_ge_0.90": 1.0,
+      "note": "该 delta 是模型为真时能以 90% 概率宣称等价的最紧裕度；更紧则即便模型正确也无法通过"
+    }
+  },
+  "s5a_compatibility_option": {
+    "43": {
+      "lambda0": 8.0,
+      "region": [
+        3,
+        13
+      ],
+      "coverage_at_model": 0.9520653304621762,
+      "pass_prob_at_exact_model": 0.9520653304621762,
+      "power_cost_x1.3": 0.9400504502726479,
+      "power_cost_x1.5": 0.8994852331817511,
+      "power_cost_x2": 0.7618203660311123,
+      "power_cost_x0.7": 0.7393103308938264,
+      "note": "只能声称与模型相容，不能声称精度；须报精确双侧 p 值"
+    },
+    "44": {
+      "lambda0": 16.0,
+      "region": [
+        8,
+        23
+      ],
+      "coverage_at_model": 0.9533145612299548,
+      "pass_prob_at_exact_model": 0.9533145612299548,
+      "power_cost_x1.3": 0.92106994660176,
+      "power_cost_x1.5": 0.8336467179601753,
+      "power_cost_x2": 0.5470354650409288,
+      "power_cost_x0.7": 0.5668810312259404,
+      "note": "只能声称与模型相容，不能声称精度；须报精确双侧 p 值"
+    }
+  },
+  "s5b_small_lambda_bias": {
+    "43": {
+      "lambda0": 8.0,
+      "E_log2_X": 2.897735376670293,
+      "bias_bits": -0.10226462332970687,
+      "median_X": 8,
+      "median_equals_lambda0": true
+    },
+    "44": {
+      "lambda0": 16.0,
+      "E_log2_X": 3.9522413117290776,
+      "bias_bits": -0.047758688270922445,
+      "median_X": 16,
+      "median_equals_lambda0": true
+    },
+    "45": {
+      "lambda0": 32.0,
+      "E_log2_X": 4.9768345542790655,
+      "bias_bits": -0.023165445720934486,
+      "median_X": 32,
+      "median_equals_lambda0": true
+    }
+  },
+  "s5b_descriptive_fit": {
+    "43": {
+      "slope_of_expected_y": 0.9960563397299457,
+      "bias_in_slope_vs_1": -0.003943660270054328,
+      "slope_se": 0.0030601769832363625,
+      "s5_weight_share": 0.002347417840375587,
+      "s5_leverage_share": 0.01752550361426818,
+      "can_be_a_gate": false,
+      "note": "S5 权重占 0.2%-0.9%、杠杆 1.8%-6.6%，且小 lambda 的 log 偏倚不可忽略；仅作描述性第五点，不改动 S4 Gate B"
+    },
+    "44": {
+      "slope_of_expected_y": 0.9961234383029915,
+      "bias_in_slope_vs_1": -0.0038765616970084515,
+      "slope_se": 0.003033769995539263,
+      "s5_weight_share": 0.00468384074941452,
+      "s5_leverage_share": 0.034287527225134784,
+      "can_be_a_gate": false,
+      "note": "S5 权重占 0.2%-0.9%、杠杆 1.8%-6.6%，且小 lambda 的 log 偏倚不可忽略；仅作描述性第五点，不改动 S4 Gate B"
+    },
+    "45": {
+      "slope_of_expected_y": 0.9962580593576809,
+      "bias_in_slope_vs_1": -0.0037419406423191415,
+      "slope_se": 0.0029832906751802637,
+      "s5_weight_share": 0.009324009324009324,
+      "s5_leverage_share": 0.06569512821107615,
+      "can_be_a_gate": false,
+      "note": "S5 权重占 0.2%-0.9%、杠杆 1.8%-6.6%，且小 lambda 的 log 偏倚不可忽略；仅作描述性第五点，不改动 S4 Gate B"
+    }
+  }
+}

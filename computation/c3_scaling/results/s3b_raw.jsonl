@@ -1,0 +1,8 @@
+{"bucket":0,"stage1_batch":24628,"stage1_low3":0,"budget_hashes":1677721600,"expected_hits":100,"hits":98}
+{"bucket":1,"stage1_batch":15134,"stage1_low3":1,"budget_hashes":1677721600,"expected_hits":100,"hits":94}
+{"bucket":2,"stage1_batch":17209,"stage1_low3":2,"budget_hashes":1677721600,"expected_hits":100,"hits":106}
+{"bucket":3,"stage1_batch":49287,"stage1_low3":3,"budget_hashes":1677721600,"expected_hits":100,"hits":102}
+{"bucket":4,"stage1_batch":28234,"stage1_low3":4,"budget_hashes":1677721600,"expected_hits":100,"hits":93}
+{"bucket":5,"stage1_batch":599,"stage1_low3":5,"budget_hashes":1677721600,"expected_hits":100,"hits":98}
+{"bucket":6,"stage1_batch":121549,"stage1_low3":6,"budget_hashes":1677721600,"expected_hits":100,"hits":97}
+{"bucket":7,"stage1_batch":125867,"stage1_low3":7,"budget_hashes":1677721600,"expected_hits":100,"hits":108}

@@ -1,0 +1,54 @@
+[E1] freeze → bind-seal → commit 全链
+  PASS  freeze 退出 0
+  PASS  freeze 打印 64 位 txn/SEAL
+  PASS  freeze 后状态 AFTER_SEAL
+  PASS  freeze 后单独报告 NO_ANCHOR_RECORD（不冒充 OK）
+  PASS  未绑定候选时 commit 被拒（4）
+  PASS  拒绝理由指向缺绑定
+  PASS  bind-seal 退出 0
+  PASS  commit 退出 0
+  PASS  提交后 status 退出 0
+  PASS  提交后目录 CLEAN/NONE
+  PASS  status 单列 committed=YES
+  PASS  终态恰 1 条且为 ANCHORED
+  PASS  提交后完整性 OK
+  PASS  锚定日志恰 1 行 seq3
+  PASS  锚定行 frozen_at 取自 SEAL，不是写入时刻
+  PASS  锚定行哈希等于外部核对的那个 SEAL
+[E2] INTENT_ONLY 残局 → abandon
+  PASS  崩溃探针被 SIGKILL（rc=-9）
+  PASS  残局被识别为 INTENT_ONLY
+  PASS  abandon 退出 0
+  PASS  终态为 ABANDONED
+  PASS  放弃后目录 CLEAN
+  PASS  归档目录含 _prepared.json
+[E3] AFTER_MANIFEST 残局 → abandon，manifest 迁入归档
+  PASS  崩溃探针被 SIGKILL（rc=-9）
+  PASS  残局被识别为 AFTER_MANIFEST
+  PASS  abandon 退出 0
+  PASS  manifest 已移入归档
+  PASS  归档前后 manifest 字节一致
+  PASS  results/ 下 manifest 已不存在
+  PASS  _prepared 记录原状态
+  PASS  放弃后无锚定行且状态自洽
+[E4] 已提交目录上重复操作：拒绝必须等于零写入
+  PASS  首次 commit 成功
+  PASS  首次提交后完整性 OK
+  PASS  已提交目录上 freeze 被拒（4）
+  DEFECT  缺陷 P0-1：被拒的 freeze 改动了磁盘并破坏已完成事务的审计状态  | 改动文件 ['_s5_txn_intent.jsonl']；重查 status rc=1，[presence ] directory=INCONSISTENT active_txn=31c4e8568d25 active_state=INCONSISTENT committed=YES
+          复现：['_s5_txn_intent.jsonl']
+          [integrity] FAIL：2 项不一致
+  PASS  重复 commit 被拒
+  PASS  已提交事务 abandon 被拒
+[E5] ABANDONED 之后重新 freeze 并提交：两条终态共存须自洽
+  PASS  第一次事务被放弃
+  PASS  放弃后重新 freeze 被接受
+  PASS  新事务身份与旧事务不同
+  PASS  新事务绑定成功
+  PASS  新事务提交成功
+  PASS  终态日志 2 条（ABANDONED + COMMITTED）
+  PASS  两条终态共存时完整性仍 OK
+  PASS  锚定日志仍恰 1 行（只有新事务锚定）
+
+合计 44 项断言，FAIL 0，DEFECT 1
+  defect: 缺陷 P0-1：被拒的 freeze 改动了磁盘并破坏已完成事务的审计状态

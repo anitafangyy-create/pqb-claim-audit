@@ -1,0 +1,26 @@
+Synthetic control audit under rule revision 2
+
+  D0     Verified within scope                      rule=R08    match=yes
+  D1     Inconsistent                               rule=R01    match=yes
+  D2     Inconsistent                               rule=R01    match=yes
+  D3     Insufficient evidence                      rule=R03    match=yes
+  D4     Conditional                                rule=R05    match=yes
+  D5     Inconsistent                               rule=R02    match=yes
+  D6_A   Verified=168/200, Insufficient=32          rule=R07=32;R08=168 match=yes
+  D6_B   Verified=72/200, Insufficient=128          rule=R07=128;R08=72 match=yes
+
+aggregate counts: {'D0': 32, 'D1': 32, 'D2': 33, 'D3': 32, 'D4': 32, 'D5': 32}
+
+D6:
+  arm A: rate=0.8400 CI=[0.7817,0.8879] theory=0.822841 states={'Verified within scope': 168, 'Insufficient evidence': 32}
+  arm B: rate=0.3600 CI=[0.2935,0.4307] theory=0.314392 states={'Insufficient evidence': 128, 'Verified within scope': 72}
+
+Note on D2: the duplication intervention replaces one block with another block's
+stream, which changes the aggregate count from 32 to 33. The statistical decision
+is unchanged; the state is driven by R01 (integrity_fail), not by the count.
+
+determinism: OK; label blindness: OK; precedence (D3): OK
+
+Scope of this claim: revision 2 reproduces all frozen states; it does not
+establish detection of arbitrary unknown defects, nor inter-rater agreement
+of the manual claim classification.

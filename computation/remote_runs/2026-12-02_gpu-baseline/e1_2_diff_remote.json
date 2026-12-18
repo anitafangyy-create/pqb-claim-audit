@@ -1,0 +1,4623 @@
+{
+  "official_commit": "e99da3d2ed5d7e248bfdadb6f935ca837214572d",
+  "seed": 20261201,
+  "n_conditional_samples": 100000000,
+  "conditional_prefix": "301d02",
+  "predicted_rate": 3.54955318471184e-07,
+  "observed_rate": 4.2e-07,
+  "observed_hits": 42,
+  "expected_hits": 35.4955318471184,
+  "throughput_samples_per_sec": 3596765.87572766,
+  "structured_cases": 431,
+  "structured_rows": [
+    {
+      "group": "positive_minimal",
+      "lr": 1,
+      "hex": "301d020101021801000000000000000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 1,
+      "hex": "301d02017f02187fffffffffffffffffffffffffffffffffffffffffffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 1,
+      "hex": "301d020101021800800000000000000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 1,
+      "hex": "301d020180021801000000000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 1,
+      "hex": "301d020101021880000000000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 1,
+      "hex": "301d020101021800010000000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 1,
+      "hex": "301d030101021801000000000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 1,
+      "hex": "301d020101031801000000000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 1,
+      "hex": "311d020101021801000000000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 1,
+      "hex": "301c020101021801000000000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 1,
+      "hex": "301d020101021901000000000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 1,
+      "hex": "301d020101021801000000000000000000000000000000000000000000000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 1,
+      "hex": "301d020101021801000000000000000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 1,
+      "hex": "301d020101021801000000000000000000000000000000000000000000000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 1,
+      "hex": "301d020101021801000000000000000000000000000000000000000000000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 1,
+      "hex": "301d0201010218010000000000000000000000000000000000000000000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 2,
+      "hex": "301d020201000217010000000000000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 2,
+      "hex": "301d02027fff02177fffffffffffffffffffffffffffffffffffffffffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 2,
+      "hex": "301d020200800217010000000000000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 2,
+      "hex": "301d020201000217008000000000000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 2,
+      "hex": "301d020280000217010000000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 2,
+      "hex": "301d020201000217800000000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 2,
+      "hex": "301d020200010217010000000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 2,
+      "hex": "301d020201000217000100000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 2,
+      "hex": "301d030201000217010000000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 2,
+      "hex": "301d020201000317010000000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 2,
+      "hex": "311d020201000217010000000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 2,
+      "hex": "301c020201000217010000000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 2,
+      "hex": "301d020201000218010000000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 2,
+      "hex": "301d020201000217010000000000000000000000000000000000000000000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 2,
+      "hex": "301d020201000217010000000000000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 2,
+      "hex": "301d020201000217010000000000000000000000000000000000000000000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 2,
+      "hex": "301d020201000217010000000000000000000000000000000000000000000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 2,
+      "hex": "301d0202010002170100000000000000000000000000000000000000000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 3,
+      "hex": "301d020301000002160100000000000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 3,
+      "hex": "301d02037fffff02167fffffffffffffffffffffffffffffffffffffffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 3,
+      "hex": "301d020300800002160100000000000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 3,
+      "hex": "301d020301000002160080000000000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 3,
+      "hex": "301d020380000002160100000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 3,
+      "hex": "301d020301000002168000000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 3,
+      "hex": "301d020300010002160100000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 3,
+      "hex": "301d020301000002160001000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 3,
+      "hex": "301d030301000002160100000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 3,
+      "hex": "301d020301000003160100000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 3,
+      "hex": "311d020301000002160100000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 3,
+      "hex": "301c020301000002160100000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 3,
+      "hex": "301d020301000002170100000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 3,
+      "hex": "301d020301000002160100000000000000000000000000000000000000000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 3,
+      "hex": "301d020301000002160100000000000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 3,
+      "hex": "301d020301000002160100000000000000000000000000000000000000000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 3,
+      "hex": "301d020301000002160100000000000000000000000000000000000000000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 3,
+      "hex": "301d0203010000021601000000000000000000000000000000000000000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 4,
+      "hex": "301d020401000000021501000000000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 4,
+      "hex": "301d02047fffffff02157fffffffffffffffffffffffffffffffffffffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 4,
+      "hex": "301d020400800000021501000000000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 4,
+      "hex": "301d020401000000021500800000000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 4,
+      "hex": "301d020480000000021501000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 4,
+      "hex": "301d020401000000021580000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 4,
+      "hex": "301d020400010000021501000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 4,
+      "hex": "301d020401000000021500010000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 4,
+      "hex": "301d030401000000021501000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 4,
+      "hex": "301d020401000000031501000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 4,
+      "hex": "311d020401000000021501000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 4,
+      "hex": "301c020401000000021501000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 4,
+      "hex": "301d020401000000021601000000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 4,
+      "hex": "301d020401000000021501000000000000000000000000000000000000000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 4,
+      "hex": "301d020401000000021501000000000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 4,
+      "hex": "301d020401000000021501000000000000000000000000000000000000000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 4,
+      "hex": "301d020401000000021501000000000000000000000000000000000000000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 4,
+      "hex": "301d0204010000000215010000000000000000000000000000000000000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 5,
+      "hex": "301d020501000000000214010000000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 5,
+      "hex": "301d02057fffffffff02147fffffffffffffffffffffffffffffffffffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 5,
+      "hex": "301d020500800000000214010000000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 5,
+      "hex": "301d020501000000000214008000000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 5,
+      "hex": "301d020580000000000214010000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 5,
+      "hex": "301d020501000000000214800000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 5,
+      "hex": "301d020500010000000214010000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 5,
+      "hex": "301d020501000000000214000100000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 5,
+      "hex": "301d030501000000000214010000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 5,
+      "hex": "301d020501000000000314010000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 5,
+      "hex": "311d020501000000000214010000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 5,
+      "hex": "301c020501000000000214010000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 5,
+      "hex": "301d020501000000000215010000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 5,
+      "hex": "301d020501000000000214010000000000000000000000000000000000000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 5,
+      "hex": "301d020501000000000214010000000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 5,
+      "hex": "301d020501000000000214010000000000000000000000000000000000000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 5,
+      "hex": "301d020501000000000214010000000000000000000000000000000000000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 5,
+      "hex": "301d0205010000000002140100000000000000000000000000000000000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 6,
+      "hex": "301d020601000000000002130100000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 6,
+      "hex": "301d02067fffffffffff02137fffffffffffffffffffffffffffffffffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 6,
+      "hex": "301d020600800000000002130100000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 6,
+      "hex": "301d020601000000000002130080000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 6,
+      "hex": "301d020680000000000002130100000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 6,
+      "hex": "301d020601000000000002138000000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 6,
+      "hex": "301d020600010000000002130100000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 6,
+      "hex": "301d020601000000000002130001000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 6,
+      "hex": "301d030601000000000002130100000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 6,
+      "hex": "301d020601000000000003130100000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 6,
+      "hex": "311d020601000000000002130100000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 6,
+      "hex": "301c020601000000000002130100000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 6,
+      "hex": "301d020601000000000002140100000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 6,
+      "hex": "301d020601000000000002130100000000000000000000000000000000000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 6,
+      "hex": "301d020601000000000002130100000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 6,
+      "hex": "301d020601000000000002130100000000000000000000000000000000000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 6,
+      "hex": "301d020601000000000002130100000000000000000000000000000000000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 6,
+      "hex": "301d0206010000000000021301000000000000000000000000000000000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 7,
+      "hex": "301d020701000000000000021201000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 7,
+      "hex": "301d02077fffffffffffff02127fffffffffffffffffffffffffffffffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 7,
+      "hex": "301d020700800000000000021201000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 7,
+      "hex": "301d020701000000000000021200800000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 7,
+      "hex": "301d020780000000000000021201000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 7,
+      "hex": "301d020701000000000000021280000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 7,
+      "hex": "301d020700010000000000021201000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 7,
+      "hex": "301d020701000000000000021200010000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 7,
+      "hex": "301d030701000000000000021201000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 7,
+      "hex": "301d020701000000000000031201000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 7,
+      "hex": "311d020701000000000000021201000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 7,
+      "hex": "301c020701000000000000021201000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 7,
+      "hex": "301d020701000000000000021301000000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 7,
+      "hex": "301d020701000000000000021201000000000000000000000000000000000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 7,
+      "hex": "301d020701000000000000021201000000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 7,
+      "hex": "301d020701000000000000021201000000000000000000000000000000000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 7,
+      "hex": "301d020701000000000000021201000000000000000000000000000000000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 7,
+      "hex": "301d0207010000000000000212010000000000000000000000000000000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 8,
+      "hex": "301d020801000000000000000211010000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 8,
+      "hex": "301d02087fffffffffffffff02117fffffffffffffffffffffffffffffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 8,
+      "hex": "301d020800800000000000000211010000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 8,
+      "hex": "301d020801000000000000000211008000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 8,
+      "hex": "301d020880000000000000000211010000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 8,
+      "hex": "301d020801000000000000000211800000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 8,
+      "hex": "301d020800010000000000000211010000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 8,
+      "hex": "301d020801000000000000000211000100000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 8,
+      "hex": "301d030801000000000000000211010000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 8,
+      "hex": "301d020801000000000000000311010000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 8,
+      "hex": "311d020801000000000000000211010000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 8,
+      "hex": "301c020801000000000000000211010000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 8,
+      "hex": "301d020801000000000000000212010000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 8,
+      "hex": "301d020801000000000000000211010000000000000000000000000000000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 8,
+      "hex": "301d020801000000000000000211010000000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 8,
+      "hex": "301d020801000000000000000211010000000000000000000000000000000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 8,
+      "hex": "301d020801000000000000000211010000000000000000000000000000000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 8,
+      "hex": "301d0208010000000000000002110100000000000000000000000000000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 9,
+      "hex": "301d020901000000000000000002100100000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 9,
+      "hex": "301d02097fffffffffffffffff02107fffffffffffffffffffffffffffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 9,
+      "hex": "301d020900800000000000000002100100000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 9,
+      "hex": "301d020901000000000000000002100080000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 9,
+      "hex": "301d020980000000000000000002100100000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 9,
+      "hex": "301d020901000000000000000002108000000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 9,
+      "hex": "301d020900010000000000000002100100000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 9,
+      "hex": "301d020901000000000000000002100001000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 9,
+      "hex": "301d030901000000000000000002100100000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 9,
+      "hex": "301d020901000000000000000003100100000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 9,
+      "hex": "311d020901000000000000000002100100000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 9,
+      "hex": "301c020901000000000000000002100100000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 9,
+      "hex": "301d020901000000000000000002110100000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 9,
+      "hex": "301d020901000000000000000002100100000000000000000000000000000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 9,
+      "hex": "301d020901000000000000000002100100000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 9,
+      "hex": "301d020901000000000000000002100100000000000000000000000000000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 9,
+      "hex": "301d020901000000000000000002100100000000000000000000000000000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 9,
+      "hex": "301d0209010000000000000000021001000000000000000000000000000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 10,
+      "hex": "301d020a01000000000000000000020f01000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 10,
+      "hex": "301d020a7fffffffffffffffffff020f7fffffffffffffffffffffffffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 10,
+      "hex": "301d020a00800000000000000000020f01000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 10,
+      "hex": "301d020a01000000000000000000020f00800000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 10,
+      "hex": "301d020a80000000000000000000020f01000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 10,
+      "hex": "301d020a01000000000000000000020f80000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 10,
+      "hex": "301d020a00010000000000000000020f01000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 10,
+      "hex": "301d020a01000000000000000000020f00010000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 10,
+      "hex": "301d030a01000000000000000000020f01000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 10,
+      "hex": "301d020a01000000000000000000030f01000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 10,
+      "hex": "311d020a01000000000000000000020f01000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 10,
+      "hex": "301c020a01000000000000000000020f01000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 10,
+      "hex": "301d020a01000000000000000000021001000000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 10,
+      "hex": "301d020a01000000000000000000020f01000000000000000000000000000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 10,
+      "hex": "301d020a01000000000000000000020f01000000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 10,
+      "hex": "301d020a01000000000000000000020f01000000000000000000000000000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 10,
+      "hex": "301d020a01000000000000000000020f01000000000000000000000000000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 10,
+      "hex": "301d020a01000000000000000000020f010000000000000000000000000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 11,
+      "hex": "301d020b0100000000000000000000020e010000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 11,
+      "hex": "301d020b7fffffffffffffffffffff020e7fffffffffffffffffffffffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 11,
+      "hex": "301d020b0080000000000000000000020e010000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 11,
+      "hex": "301d020b0100000000000000000000020e008000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 11,
+      "hex": "301d020b8000000000000000000000020e010000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 11,
+      "hex": "301d020b0100000000000000000000020e800000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 11,
+      "hex": "301d020b0001000000000000000000020e010000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 11,
+      "hex": "301d020b0100000000000000000000020e000100000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 11,
+      "hex": "301d030b0100000000000000000000020e010000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 11,
+      "hex": "301d020b0100000000000000000000030e010000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 11,
+      "hex": "311d020b0100000000000000000000020e010000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 11,
+      "hex": "301c020b0100000000000000000000020e010000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 11,
+      "hex": "301d020b0100000000000000000000020f010000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 11,
+      "hex": "301d020b0100000000000000000000020e010000000000000000000000000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 11,
+      "hex": "301d020b0100000000000000000000020e010000000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 11,
+      "hex": "301d020b0100000000000000000000020e010000000000000000000000000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 11,
+      "hex": "301d020b0100000000000000000000020e010000000000000000000000000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 11,
+      "hex": "301d020b0100000000000000000000020e0100000000000000000000000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 12,
+      "hex": "301d020c010000000000000000000000020d0100000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 12,
+      "hex": "301d020c7fffffffffffffffffffffff020d7fffffffffffffffffffffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 12,
+      "hex": "301d020c008000000000000000000000020d0100000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 12,
+      "hex": "301d020c010000000000000000000000020d0080000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 12,
+      "hex": "301d020c800000000000000000000000020d0100000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 12,
+      "hex": "301d020c010000000000000000000000020d8000000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 12,
+      "hex": "301d020c000100000000000000000000020d0100000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 12,
+      "hex": "301d020c010000000000000000000000020d0001000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 12,
+      "hex": "301d030c010000000000000000000000020d0100000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 12,
+      "hex": "301d020c010000000000000000000000030d0100000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 12,
+      "hex": "311d020c010000000000000000000000020d0100000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 12,
+      "hex": "301c020c010000000000000000000000020d0100000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 12,
+      "hex": "301d020c010000000000000000000000020e0100000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 12,
+      "hex": "301d020c010000000000000000000000020d0100000000000000000000000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 12,
+      "hex": "301d020c010000000000000000000000020d0100000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 12,
+      "hex": "301d020c010000000000000000000000020d0100000000000000000000000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 12,
+      "hex": "301d020c010000000000000000000000020d0100000000000000000000000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 12,
+      "hex": "301d020c010000000000000000000000020d01000000000000000000000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 13,
+      "hex": "301d020d01000000000000000000000000020c01000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 13,
+      "hex": "301d020d7fffffffffffffffffffffffff020c7fffffffffffffffffffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 13,
+      "hex": "301d020d00800000000000000000000000020c01000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 13,
+      "hex": "301d020d01000000000000000000000000020c00800000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 13,
+      "hex": "301d020d80000000000000000000000000020c01000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 13,
+      "hex": "301d020d01000000000000000000000000020c80000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 13,
+      "hex": "301d020d00010000000000000000000000020c01000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 13,
+      "hex": "301d020d01000000000000000000000000020c00010000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 13,
+      "hex": "301d030d01000000000000000000000000020c01000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 13,
+      "hex": "301d020d01000000000000000000000000030c01000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 13,
+      "hex": "311d020d01000000000000000000000000020c01000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 13,
+      "hex": "301c020d01000000000000000000000000020c01000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 13,
+      "hex": "301d020d01000000000000000000000000020d01000000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 13,
+      "hex": "301d020d01000000000000000000000000020c01000000000000000000000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 13,
+      "hex": "301d020d01000000000000000000000000020c01000000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 13,
+      "hex": "301d020d01000000000000000000000000020c01000000000000000000000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 13,
+      "hex": "301d020d01000000000000000000000000020c01000000000000000000000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 13,
+      "hex": "301d020d01000000000000000000000000020c010000000000000000000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 14,
+      "hex": "301d020e0100000000000000000000000000020b010000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 14,
+      "hex": "301d020e7fffffffffffffffffffffffffff020b7fffffffffffffffffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 14,
+      "hex": "301d020e0080000000000000000000000000020b010000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 14,
+      "hex": "301d020e0100000000000000000000000000020b008000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 14,
+      "hex": "301d020e8000000000000000000000000000020b010000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 14,
+      "hex": "301d020e0100000000000000000000000000020b800000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 14,
+      "hex": "301d020e0001000000000000000000000000020b010000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 14,
+      "hex": "301d020e0100000000000000000000000000020b000100000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 14,
+      "hex": "301d030e0100000000000000000000000000020b010000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 14,
+      "hex": "301d020e0100000000000000000000000000030b010000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 14,
+      "hex": "311d020e0100000000000000000000000000020b010000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 14,
+      "hex": "301c020e0100000000000000000000000000020b010000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 14,
+      "hex": "301d020e0100000000000000000000000000020c010000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 14,
+      "hex": "301d020e0100000000000000000000000000020b010000000000000000000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 14,
+      "hex": "301d020e0100000000000000000000000000020b010000000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 14,
+      "hex": "301d020e0100000000000000000000000000020b010000000000000000000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 14,
+      "hex": "301d020e0100000000000000000000000000020b010000000000000000000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 14,
+      "hex": "301d020e0100000000000000000000000000020b0100000000000000000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 15,
+      "hex": "301d020f010000000000000000000000000000020a0100000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 15,
+      "hex": "301d020f7fffffffffffffffffffffffffffff020a7fffffffffffffffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 15,
+      "hex": "301d020f008000000000000000000000000000020a0100000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 15,
+      "hex": "301d020f010000000000000000000000000000020a0080000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 15,
+      "hex": "301d020f800000000000000000000000000000020a0100000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 15,
+      "hex": "301d020f010000000000000000000000000000020a8000000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 15,
+      "hex": "301d020f000100000000000000000000000000020a0100000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 15,
+      "hex": "301d020f010000000000000000000000000000020a0001000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 15,
+      "hex": "301d030f010000000000000000000000000000020a0100000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 15,
+      "hex": "301d020f010000000000000000000000000000030a0100000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 15,
+      "hex": "311d020f010000000000000000000000000000020a0100000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 15,
+      "hex": "301c020f010000000000000000000000000000020a0100000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 15,
+      "hex": "301d020f010000000000000000000000000000020b0100000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 15,
+      "hex": "301d020f010000000000000000000000000000020a0100000000000000000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 15,
+      "hex": "301d020f010000000000000000000000000000020a0100000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 15,
+      "hex": "301d020f010000000000000000000000000000020a0100000000000000000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 15,
+      "hex": "301d020f010000000000000000000000000000020a0100000000000000000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 15,
+      "hex": "301d020f010000000000000000000000000000020a01000000000000000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 16,
+      "hex": "301d021001000000000000000000000000000000020901000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 16,
+      "hex": "301d02107fffffffffffffffffffffffffffffff02097fffffffffffffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 16,
+      "hex": "301d021000800000000000000000000000000000020901000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 16,
+      "hex": "301d021001000000000000000000000000000000020900800000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 16,
+      "hex": "301d021080000000000000000000000000000000020901000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 16,
+      "hex": "301d021001000000000000000000000000000000020980000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 16,
+      "hex": "301d021000010000000000000000000000000000020901000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 16,
+      "hex": "301d021001000000000000000000000000000000020900010000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 16,
+      "hex": "301d031001000000000000000000000000000000020901000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 16,
+      "hex": "301d021001000000000000000000000000000000030901000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 16,
+      "hex": "311d021001000000000000000000000000000000020901000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 16,
+      "hex": "301c021001000000000000000000000000000000020901000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 16,
+      "hex": "301d021001000000000000000000000000000000020a01000000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 16,
+      "hex": "301d021001000000000000000000000000000000020901000000000000000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 16,
+      "hex": "301d021001000000000000000000000000000000020901000000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 16,
+      "hex": "301d021001000000000000000000000000000000020901000000000000000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 16,
+      "hex": "301d021001000000000000000000000000000000020901000000000000000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 16,
+      "hex": "301d0210010000000000000000000000000000000209010000000000000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 17,
+      "hex": "301d021101000000000000000000000000000000000208010000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 17,
+      "hex": "301d02117fffffffffffffffffffffffffffffffff02087fffffffffffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 17,
+      "hex": "301d021100800000000000000000000000000000000208010000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 17,
+      "hex": "301d021101000000000000000000000000000000000208008000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 17,
+      "hex": "301d021180000000000000000000000000000000000208010000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 17,
+      "hex": "301d021101000000000000000000000000000000000208800000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 17,
+      "hex": "301d021100010000000000000000000000000000000208010000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 17,
+      "hex": "301d021101000000000000000000000000000000000208000100000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 17,
+      "hex": "301d031101000000000000000000000000000000000208010000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 17,
+      "hex": "301d021101000000000000000000000000000000000308010000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 17,
+      "hex": "311d021101000000000000000000000000000000000208010000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 17,
+      "hex": "301c021101000000000000000000000000000000000208010000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 17,
+      "hex": "301d021101000000000000000000000000000000000209010000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 17,
+      "hex": "301d021101000000000000000000000000000000000208010000000000000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 17,
+      "hex": "301d021101000000000000000000000000000000000208010000000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 17,
+      "hex": "301d021101000000000000000000000000000000000208010000000000000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 17,
+      "hex": "301d021101000000000000000000000000000000000208010000000000000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 17,
+      "hex": "301d0211010000000000000000000000000000000002080100000000000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 18,
+      "hex": "301d021201000000000000000000000000000000000002070100000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 18,
+      "hex": "301d02127fffffffffffffffffffffffffffffffffff02077fffffffffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 18,
+      "hex": "301d021200800000000000000000000000000000000002070100000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 18,
+      "hex": "301d021201000000000000000000000000000000000002070080000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 18,
+      "hex": "301d021280000000000000000000000000000000000002070100000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 18,
+      "hex": "301d021201000000000000000000000000000000000002078000000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 18,
+      "hex": "301d021200010000000000000000000000000000000002070100000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 18,
+      "hex": "301d021201000000000000000000000000000000000002070001000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 18,
+      "hex": "301d031201000000000000000000000000000000000002070100000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 18,
+      "hex": "301d021201000000000000000000000000000000000003070100000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 18,
+      "hex": "311d021201000000000000000000000000000000000002070100000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 18,
+      "hex": "301c021201000000000000000000000000000000000002070100000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 18,
+      "hex": "301d021201000000000000000000000000000000000002080100000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 18,
+      "hex": "301d021201000000000000000000000000000000000002070100000000000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 18,
+      "hex": "301d021201000000000000000000000000000000000002070100000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 18,
+      "hex": "301d021201000000000000000000000000000000000002070100000000000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 18,
+      "hex": "301d021201000000000000000000000000000000000002070100000000000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 18,
+      "hex": "301d0212010000000000000000000000000000000000020701000000000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 19,
+      "hex": "301d021301000000000000000000000000000000000000020601000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 19,
+      "hex": "301d02137fffffffffffffffffffffffffffffffffffff02067fffffffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 19,
+      "hex": "301d021300800000000000000000000000000000000000020601000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 19,
+      "hex": "301d021301000000000000000000000000000000000000020600800000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 19,
+      "hex": "301d021380000000000000000000000000000000000000020601000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 19,
+      "hex": "301d021301000000000000000000000000000000000000020680000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 19,
+      "hex": "301d021300010000000000000000000000000000000000020601000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 19,
+      "hex": "301d021301000000000000000000000000000000000000020600010000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 19,
+      "hex": "301d031301000000000000000000000000000000000000020601000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 19,
+      "hex": "301d021301000000000000000000000000000000000000030601000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 19,
+      "hex": "311d021301000000000000000000000000000000000000020601000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 19,
+      "hex": "301c021301000000000000000000000000000000000000020601000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 19,
+      "hex": "301d021301000000000000000000000000000000000000020701000000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 19,
+      "hex": "301d021301000000000000000000000000000000000000020601000000000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 19,
+      "hex": "301d021301000000000000000000000000000000000000020601000000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 19,
+      "hex": "301d021301000000000000000000000000000000000000020601000000000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 19,
+      "hex": "301d021301000000000000000000000000000000000000020601000000000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 19,
+      "hex": "301d0213010000000000000000000000000000000000000206010000000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 20,
+      "hex": "301d021401000000000000000000000000000000000000000205010000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 20,
+      "hex": "301d02147fffffffffffffffffffffffffffffffffffffff02057fffffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 20,
+      "hex": "301d021400800000000000000000000000000000000000000205010000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 20,
+      "hex": "301d021401000000000000000000000000000000000000000205008000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 20,
+      "hex": "301d021480000000000000000000000000000000000000000205010000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 20,
+      "hex": "301d021401000000000000000000000000000000000000000205800000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 20,
+      "hex": "301d021400010000000000000000000000000000000000000205010000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 20,
+      "hex": "301d021401000000000000000000000000000000000000000205000100000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 20,
+      "hex": "301d031401000000000000000000000000000000000000000205010000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 20,
+      "hex": "301d021401000000000000000000000000000000000000000305010000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 20,
+      "hex": "311d021401000000000000000000000000000000000000000205010000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 20,
+      "hex": "301c021401000000000000000000000000000000000000000205010000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 20,
+      "hex": "301d021401000000000000000000000000000000000000000206010000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 20,
+      "hex": "301d021401000000000000000000000000000000000000000205010000000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 20,
+      "hex": "301d021401000000000000000000000000000000000000000205010000000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 20,
+      "hex": "301d021401000000000000000000000000000000000000000205010000000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 20,
+      "hex": "301d021401000000000000000000000000000000000000000205010000000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 20,
+      "hex": "301d0214010000000000000000000000000000000000000002050100000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 21,
+      "hex": "301d021501000000000000000000000000000000000000000002040100000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 21,
+      "hex": "301d02157fffffffffffffffffffffffffffffffffffffffff02047fffffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 21,
+      "hex": "301d021500800000000000000000000000000000000000000002040100000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 21,
+      "hex": "301d021501000000000000000000000000000000000000000002040080000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 21,
+      "hex": "301d021580000000000000000000000000000000000000000002040100000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 21,
+      "hex": "301d021501000000000000000000000000000000000000000002048000000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 21,
+      "hex": "301d021500010000000000000000000000000000000000000002040100000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 21,
+      "hex": "301d021501000000000000000000000000000000000000000002040001000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 21,
+      "hex": "301d031501000000000000000000000000000000000000000002040100000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 21,
+      "hex": "301d021501000000000000000000000000000000000000000003040100000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 21,
+      "hex": "311d021501000000000000000000000000000000000000000002040100000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 21,
+      "hex": "301c021501000000000000000000000000000000000000000002040100000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 21,
+      "hex": "301d021501000000000000000000000000000000000000000002050100000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 21,
+      "hex": "301d021501000000000000000000000000000000000000000002040100000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 21,
+      "hex": "301d021501000000000000000000000000000000000000000002040100000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 21,
+      "hex": "301d021501000000000000000000000000000000000000000002040100000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 21,
+      "hex": "301d021501000000000000000000000000000000000000000002040100000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 21,
+      "hex": "301d0215010000000000000000000000000000000000000000020401000000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 22,
+      "hex": "301d021601000000000000000000000000000000000000000000020301000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 22,
+      "hex": "301d02167fffffffffffffffffffffffffffffffffffffffffff02037fffff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 22,
+      "hex": "301d021600800000000000000000000000000000000000000000020301000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 22,
+      "hex": "301d021601000000000000000000000000000000000000000000020300800001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 22,
+      "hex": "301d021680000000000000000000000000000000000000000000020301000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 22,
+      "hex": "301d021601000000000000000000000000000000000000000000020380000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 22,
+      "hex": "301d021600010000000000000000000000000000000000000000020301000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 22,
+      "hex": "301d021601000000000000000000000000000000000000000000020300010001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 22,
+      "hex": "301d031601000000000000000000000000000000000000000000020301000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 22,
+      "hex": "301d021601000000000000000000000000000000000000000000030301000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 22,
+      "hex": "311d021601000000000000000000000000000000000000000000020301000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 22,
+      "hex": "301c021601000000000000000000000000000000000000000000020301000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 22,
+      "hex": "301d021601000000000000000000000000000000000000000000020401000001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 22,
+      "hex": "301d021601000000000000000000000000000000000000000000020301000000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 22,
+      "hex": "301d021601000000000000000000000000000000000000000000020301000001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 22,
+      "hex": "301d021601000000000000000000000000000000000000000000020301000003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 22,
+      "hex": "301d021601000000000000000000000000000000000000000000020301000081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 22,
+      "hex": "301d0216010000000000000000000000000000000000000000000203010000ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 23,
+      "hex": "301d021701000000000000000000000000000000000000000000000202010001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 23,
+      "hex": "301d02177fffffffffffffffffffffffffffffffffffffffffffff02027fff01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 23,
+      "hex": "301d021700800000000000000000000000000000000000000000000202010001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded_s",
+      "lr": 23,
+      "hex": "301d021701000000000000000000000000000000000000000000000202008001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 23,
+      "hex": "301d021780000000000000000000000000000000000000000000000202010001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 23,
+      "hex": "301d021701000000000000000000000000000000000000000000000202800001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 23,
+      "hex": "301d021700010000000000000000000000000000000000000000000202010001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_nonminimal_zero_s",
+      "lr": 23,
+      "hex": "301d021701000000000000000000000000000000000000000000000202000101",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_S",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_S"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 23,
+      "hex": "301d031701000000000000000000000000000000000000000000000202010001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 23,
+      "hex": "301d021701000000000000000000000000000000000000000000000302010001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 23,
+      "hex": "311d021701000000000000000000000000000000000000000000000202010001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 23,
+      "hex": "301c021701000000000000000000000000000000000000000000000202010001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 23,
+      "hex": "301d021701000000000000000000000000000000000000000000000203010001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 23,
+      "hex": "301d021701000000000000000000000000000000000000000000000202010000",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 23,
+      "hex": "301d021701000000000000000000000000000000000000000000000202010001",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 23,
+      "hex": "301d021701000000000000000000000000000000000000000000000202010003",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 23,
+      "hex": "301d021701000000000000000000000000000000000000000000000202010081",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 23,
+      "hex": "301d0217010000000000000000000000000000000000000000000002020100ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_minimal",
+      "lr": 24,
+      "hex": "301d021801000000000000000000000000000000000000000000000002010101",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_nopad_max",
+      "lr": 24,
+      "hex": "301d02187fffffffffffffffffffffffffffffffffffffffffffffff02017f01",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "positive_padded",
+      "lr": 24,
+      "hex": "301d021800800000000000000000000000000000000000000000000002010101",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_negative_r",
+      "lr": 24,
+      "hex": "301d021880000000000000000000000000000000000000000000000002010101",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_R",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_R"
+    },
+    {
+      "group": "neg_negative_s",
+      "lr": 24,
+      "hex": "301d021801000000000000000000000000000000000000000000000002018001",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NEGATIVE_S",
+      "c_valid": false,
+      "c_reason": "NEGATIVE_S"
+    },
+    {
+      "group": "neg_nonminimal_zero_r",
+      "lr": 24,
+      "hex": "301d021800010000000000000000000000000000000000000000000002010101",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_bad_r_tag",
+      "lr": 24,
+      "hex": "301d031801000000000000000000000000000000000000000000000002010101",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_R_TAG",
+      "c_valid": false,
+      "c_reason": "R_TAG"
+    },
+    {
+      "group": "neg_bad_s_tag",
+      "lr": 24,
+      "hex": "301d021801000000000000000000000000000000000000000000000003010101",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "MISSING_S_TAG",
+      "c_valid": false,
+      "c_reason": "S_TAG"
+    },
+    {
+      "group": "neg_bad_seq_tag",
+      "lr": 24,
+      "hex": "311d021801000000000000000000000000000000000000000000000002010101",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_HEADER",
+      "c_valid": false,
+      "c_reason": "SEQ_TAG"
+    },
+    {
+      "group": "neg_bad_seq_len",
+      "lr": 24,
+      "hex": "301c021801000000000000000000000000000000000000000000000002010101",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    },
+    {
+      "group": "neg_bad_s_len",
+      "lr": 24,
+      "hex": "301d021801000000000000000000000000000000000000000000000002020101",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "LENGTH_MISMATCH",
+      "c_valid": false,
+      "c_reason": "LENGTH_MISMATCH"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 24,
+      "hex": "301d021801000000000000000000000000000000000000000000000002010100",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 24,
+      "hex": "301d021801000000000000000000000000000000000000000000000002010101",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 24,
+      "hex": "301d021801000000000000000000000000000000000000000000000002010103",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 24,
+      "hex": "301d021801000000000000000000000000000000000000000000000002010181",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "hashtype_sweep",
+      "lr": 24,
+      "hex": "301d0218010000000000000000000000000000000000000000000000020101ff",
+      "official_valid": true,
+      "reference_valid": true,
+      "reference_reason": "OK",
+      "c_valid": true,
+      "c_reason": "OK"
+    },
+    {
+      "group": "neg_zero_len_r",
+      "lr": 0,
+      "hex": "301d0200000000000000000000000000000000000000000000000000000000",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_DIGEST_LEN",
+      "c_valid": false,
+      "c_reason": "BAD_HEX_LEN"
+    },
+    {
+      "group": "neg_len25",
+      "lr": 0,
+      "hex": "301d021900000000000000000000000000000000000000000000000002010000",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "NON_MINIMAL_ZERO_R",
+      "c_valid": false,
+      "c_reason": "NON_MINIMAL_R"
+    },
+    {
+      "group": "neg_bad_seq_len_short",
+      "lr": 0,
+      "hex": "301a000000000000000000000000000000000000000000000000000000000000",
+      "official_valid": false,
+      "reference_valid": false,
+      "reference_reason": "INVALID_SEQ_LEN",
+      "c_valid": false,
+      "c_reason": "SEQ_LEN"
+    }
+  ],
+  "structured_agree": 431,
+  "conditional_hits_detail": [
+    {
+      "hex": "301d020a088a4536e49c764b6aab020f16a75ae4c0040295482da929daa2b50d",
+      "official_r": 40329569970127089920683,
+      "official_s": 117624894620917254327855540506108597,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d020b03700bc83ab330e1f98297020e16aeff4ce3315dd0ad033d9c922a6d",
+      "official_r": 4155899847151477358953111,
+      "official_s": 460077723186573319936749617320490,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d021071f8efa92de8caf5b32c3c740b2a9f4b02093f770c972ff5a0be615e",
+      "official_r": 151495314044275123232413858092496363339,
+      "official_s": 1170723274266175913569,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d0211753c1cbe9fc16b7a61172bbc023c912ca0020854eb02ed51371723a0",
+      "official_r": 39892939860123897226225999658018933910688,
+      "official_s": 6118987737006020387,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d0212103ad7da151fda1581d3cdfd9c9d6d525e76020709167bf1fb8f4918",
+      "official_r": 1413819868557841463179258378420095793913462,
+      "official_s": 2557996386979657,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d02120aeb53ef4bb7ce245f0ecf7137c77c89e8b902075f4f6c16872c2e14",
+      "official_r": 951200783962365615117622639412504462747833,
+      "official_s": 26827448440532014,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d02171fb9b895916effebdab3bf1d3a11d8cf142cc34f1f4ee702027543ee",
+      "official_r": 3038696598155822454911606707049999424964975265918701287,
+      "official_s": 30019,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d02104f0fbea0fb27abceec07bedb5ed0b64c0209052bea250a13f9d8f781",
+      "official_r": 105090762531945769387331485200280499788,
+      "official_s": 95398102781943994615,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d0202544002175728ed4b6ffc44142b27b56b80dbde7b4ee84c27f841d231",
+      "official_r": 21568,
+      "official_s": 8348257086784252528086783726446844379595694969598788050,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d020506a3e9e2cd02144850999e738f3b11cd8c250489ea11c5c0971f0a6f",
+      "official_r": 28519817933,
+      "official_s": 412844777213165344460818412698351159514318184202,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d02086d657db8c658dc6002117d4deb238d34aed0f48e6c3ae821a0948492",
+      "official_r": 7882844955337088096,
+      "official_s": 42638867331626313742314679700434435740804,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d02056f8375bc6302146f3ec6f809adc733b74dafa269637116dccf61a20c",
+      "official_r": 478946901091,
+      "official_s": 635097954399261930361697011858767359585786225058,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d020a70384a7da548568f5350020f02d8130b2c9b1b387cdae5935b1fe11d",
+      "official_r": 529943431377589002785616,
+      "official_s": 14767102984806500126190943887630305,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d020a083758894be1c7155afd020f5005b81edcf72f3daef6707fbfcdf3d1",
+      "official_r": 38799882500791413857021,
+      "official_s": 415499748264388364191248246877703667,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d020b72f1e1a970c49588132697020e1282b8bcbea9ae9ef43c199c466b0f",
+      "official_r": 138959796485330631375660695,
+      "official_s": 375440207412825360817778830624363,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d020c15afddb3114523b5c897e282020d025b923a0445ee8dd942542e53ff",
+      "official_r": 6711794170885150070095209090,
+      "official_s": 186796238068016916032145075795,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d020e2b85d950086bd5ee851b270328aa020b06bfe82dcd3c355290161ca8",
+      "official_r": 882748213572383935063690689325226,
+      "official_s": 8159809860901279548577308,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d02022695021769c83c3f42ca4928828a8b848ad896f00d61682a53f1f8ae",
+      "official_r": 9877,
+      "official_s": 10131918922017867037786613651824745042515503734852940280,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d020513710f2e5502145337bc5fa6f06d2234b512adcb02ad644cd7ae517b",
+      "official_r": 83501198933,
+      "official_s": 475089184622778105238719842018437259922423393873,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d020d291ed4a3775031fe6eed9d8b23020c060bc0d76b09350f516dafb238",
+      "official_r": 3257896277599914426854969019171,
+      "official_s": 1871118911071272329460690866,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d02176e14937a6503281f84d28ef6265e247db289ac7bbabacd020248742f",
+      "official_r": 10543605271326332062492023318943960699712159177101720269,
+      "official_s": 18548,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d020932845929adf45ce0fe021022000ecb436f8864f4b1077cf006c5482f",
+      "official_r": 931873903198517125374,
+      "official_s": 45194051914608911725931210135445095752,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d02110ca5d4a7ce778c5ebd9a64f16b5888bf0902085d329a93d5af6cc302",
+      "official_r": 4303815192810185764997781676173612859145,
+      "official_s": 6715599954098744515,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d021529421619ed30dd1ad20f48ccbd62650cd0114d5db10204670e80ffa6",
+      "official_r": 60298853396354780968316867695928387858298334698929,
+      "official_s": 1729003775,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d020600ee57cb972002135234cda5a7e37aa85edb07acbf8f02e9a3de03f6",
+      "official_r": 1023675176736,
+      "official_s": 1833260923227528127627009262318529920247258627,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d02124dad9d15a8cd425409038d05f1850a7c0ba902072969e5a6b14ab873",
+      "official_r": 6766723667480140721324518842834534925077417,
+      "official_s": 11656909110201016,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d021611d547423c877e49d8f72c48e1a90b246fe556c5b923020347cc96c9",
+      "official_r": 6672161789882326558832833755708479956389327509240099,
+      "official_s": 4705430,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d021824a97fbb018226e3dcb87084f719a0332a4ce43573b8db8202014f3e",
+      "official_r": 898952205339798492126323612737353523688584722086951967618,
+      "official_s": 79,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d02082d91cd45e3b055b3021103a0d66651f45bb3f5a88de57e028500402f",
+      "official_r": 3283631303386224051,
+      "official_s": 1234636806915014323774224541699841261632,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d02164e9cbd9a88abf18be3a217d0a402b79086b8f49f2f6f02034a4cb9fa",
+      "official_r": 29412341395123316847073068269278049470787188439330671,
+      "official_s": 4869305,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d02044afad90e02156c20669cd78be29dc5301fa5fd2496d6140004c75c16",
+      "official_r": 1257953550,
+      "official_s": 158027152875277381747399387205697747836249198348124,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d020452a3f4690215483f7c81bbb5e47d7814d2e9e1b7f45b6d5f30bc69d9",
+      "official_r": 1386476649,
+      "official_s": 105590560900150994264984696882032672757423629450345,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d020630f17b276f1002136e5ff986feb7cbed12f5381650105de452e4ff42",
+      "official_r": 53813711433488,
+      "official_s": 2461442548750371757569658505651935726590420223,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d02080c450afaa349831e02110db7163ee353c570544c958b7aee81997ccf",
+      "official_r": 884124973445776158,
+      "official_s": 4667034999251841657776391954549545474428,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d020a669c5ddd33b74c19461f020f4dc6178c2bb2e1f5e20e6e2d55bad02f",
+      "official_r": 484565836947280230958623,
+      "official_s": 403824640837172520921400232493038288,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d020c1b7c07f92e469fc1e6f62fd3020d07d84d106ef1ccca17c3157a17a3",
+      "official_r": 8506039719947713543694331859,
+      "official_s": 621539064613800321729982462487,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d021507353ffec6307aa79e340fd8f6837bb03c05c7be9a02041378843881",
+      "official_r": 10534515113078466472627514289936424331482535280282,
+      "official_s": 326665272,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d02151855fa930c7fa89db22836336b1b9b42b30cadf09b020429c3e15158",
+      "official_r": 35566891507520436883831439552600784833340196647067,
+      "official_s": 700703057,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d0209671656f29391aff0bb02105e0a8b2202e8626f7a2dcf6d6c371df7d9",
+      "official_r": 1901624380224533688507,
+      "official_s": 125002176521959779054520693906493349367,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d020a5d5820f941b38aab7a01020f5b33445ea83409518ce81ed974c2815b",
+      "official_r": 440805772387881241508353,
+      "official_s": 473538833826442715218679716186997377,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d02140ef5e02ded0abf7aae8ca1be2693920e14d5bff702052e13dc293a6a",
+      "official_r": 85409082145011823376120904367429148583837155319,
+      "official_s": 197901691194,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    },
+    {
+      "hex": "301d02165be2abd3125b5eafac3ffc508e171fdb76efa782690d02030f6d18e4",
+      "official_r": 34378422457775658910245889145967382528402176434399501,
+      "official_s": 1010968,
+      "reference_reason": "OK",
+      "c_reason": "OK"
+    }
+  ],
+  "mismatches": [],
+  "c_port": "Bitcoin Core v27.0 IsValidSignatureEncoding, verbatim port"
+}

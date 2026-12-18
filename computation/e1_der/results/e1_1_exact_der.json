@@ -1,0 +1,13 @@
+{
+  "hashtype_domain_size": 256,
+  "valid_count": 2449811572532375301807922306615930029710387026976812229606768640,
+  "probability_exact": "780555/36893488147419103232",
+  "probability_denominator_log2": 65,
+  "probability_float": 2.1156985668610573e-14,
+  "neg_log2_p": 45.42585923361415,
+  "security": {
+    "classical_bits": 128.10765269940012,
+    "grover_bits": 64.05382634970006,
+    "nist_cat1_margin": 0.05382634970005995
+  }
+}

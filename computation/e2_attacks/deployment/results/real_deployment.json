@@ -1,0 +1,71 @@
+{
+  "spend_tx": "main-0b2b0ea10d58adf4e35e6010ad345d53ff0c40b75ef0c9b5d6082223b1611757",
+  "lock_sha256": "94ff13a690e817e765afdce95739ed280166b924c229ddc654df8d98c6cc64fe",
+  "scriptsig_bytes": 1424,
+  "scriptsig_items": 62,
+  "classes": {
+    "pk33": 21,
+    "32B": 9,
+    "20B": 8,
+    "other1": 7,
+    "other2": 10,
+    "der41": 2,
+    "num:0c": 1,
+    "num:0b": 1,
+    "num:08": 1,
+    "der40": 1,
+    "der72": 1
+  },
+  "der_entries": [
+    {
+      "len": 41,
+      "r": 129,
+      "s_bits": 251,
+      "points_want2": 2,
+      "points_want4": 4
+    },
+    {
+      "len": 41,
+      "r": 129,
+      "s_bits": 251,
+      "points_want2": 2,
+      "points_want4": 4
+    },
+    {
+      "len": 40,
+      "r": 1,
+      "s_bits": 251,
+      "points_want2": 2,
+      "points_want4": 2
+    },
+    {
+      "len": 72,
+      "r": 100481398767068078108934673974465379800211069202301995010859375934557516914558,
+      "s_bits": 255,
+      "points_want2": 2,
+      "points_want4": 2
+    }
+  ],
+  "r_point_distribution": {
+    "want2": {
+      "0": 34,
+      "2": 93
+    },
+    "want4": {
+      "0": 34,
+      "2": 69,
+      "4": 24
+    }
+  },
+  "filter": {
+    "dead_frac_1byte_r": 0.2677165354330709,
+    "dead_frac_weighted": 0.25073818897637795,
+    "extra_bits_per_stage": 0.4164581739784712,
+    "stages_matching_recoverable": 3,
+    "stages": 3,
+    "total_bits_model": 47.427279674699626,
+    "published_der_trials_log2": 47.198,
+    "published_minus_model_bits": -0.22927967469962596,
+    "cost_inflation": 1.1722495089330764
+  }
+}

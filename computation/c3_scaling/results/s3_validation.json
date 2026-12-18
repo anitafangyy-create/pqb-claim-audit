@@ -1,0 +1,51 @@
+{
+ "stage1_all_chains": {
+  "checked": 100,
+  "mismatch": []
+ },
+ "chain0": {
+  "stage1": {
+   "nonce": 73,
+   "variant": 1,
+   "expect_batches": 74
+  },
+  "stage2": {
+   "nonce": 313030,
+   "variant": 7,
+   "expect_batches": 313031
+  },
+  "stage1_hashes_expect": 440,
+  "stage2_hashes_expect": 3756368,
+  "stage3_cross_check": {
+   "salt3_hex": "5051424333413330303030feff1f28246bb330de3f42",
+   "n_batches_b3_minus_1": {
+    "k": 32,
+    "m": 12,
+    "n_batches": 948110350,
+    "tail": 0,
+    "hashes": 11377324200,
+    "hits_digest": 3,
+    "hits_batch": 3,
+    "multi_hit_batches": 0,
+    "wall_s": 2.048885,
+    "ghs": 5.5529
+   },
+   "n_batches_b3": {
+    "k": 32,
+    "m": 12,
+    "n_batches": 948110351,
+    "tail": 0,
+    "hashes": 11377324212,
+    "hits_digest": 4,
+    "hits_batch": 4,
+    "multi_hit_batches": 0,
+    "wall_s": 2.050277,
+    "ghs": 5.5492
+   },
+   "expect": {
+    "b3-1": 0,
+    "b3": 1
+   }
+  }
+ }
+}

@@ -1,0 +1,190 @@
+{
+  "schema": 3,
+  "dry_run": false,
+  "not_a_result": false,
+  "status": "OK",
+  "inputs": {
+    "run": {
+      "file": "run_full1_full1.out",
+      "sha256": "9d2766b1a3d45d99afa9ed619abed10c4642b5fb99524d34cb0b364f1d13dda3"
+    },
+    "prereg": {
+      "file": "s5_prereg.json",
+      "sha256": "60f66c78cec3162e78c4774305bab6bcb9747873d42a11e2e57a1156c7f3d2a5"
+    },
+    "manifest": {
+      "file": "s5_freeze_manifest.sha256",
+      "sha256": "6d1a2b9cdea15bc91db199f02b76e774a0821a9e103bba281510061717942a76"
+    },
+    "seal": {
+      "file": "s5_SEAL.json",
+      "sha256": "366467fec97b0ff2eccd5dda8e0cce4b9b7f3aae46c859021c656549b58650b8"
+    }
+  },
+  "code": {
+    "analyzer": {
+      "file": "s5_analyze_v2r2_1.py",
+      "sha256": "a072f0c4c70948b385227a7b568d3238c7a59655ddbc0f631a6640911fcba399"
+    },
+    "equiv_lib": {
+      "file": "s5_equiv_lib.py",
+      "sha256": "5c3d2b2576241655dfe3f3ce46c0717ce594858392e90ae16ba5a3c3a244d25d"
+    }
+  },
+  "seal_check": {
+    "ok": true,
+    "reasons": [],
+    "details": {
+      "prereg_sha256_actual": "60f66c78cec3162e78c4774305bab6bcb9747873d42a11e2e57a1156c7f3d2a5",
+      "prereg_sha256_sealed": "60f66c78cec3162e78c4774305bab6bcb9747873d42a11e2e57a1156c7f3d2a5",
+      "manifest_sha256_actual": "6d1a2b9cdea15bc91db199f02b76e774a0821a9e103bba281510061717942a76",
+      "manifest_sha256_sealed": "6d1a2b9cdea15bc91db199f02b76e774a0821a9e103bba281510061717942a76",
+      "seal_sequence": 2,
+      "frozen_at_utc": "2026-12-07T06:04:49+00:00",
+      "manifest_entries": 26
+    },
+    "manifest": "results/s5_freeze_manifest.sha256",
+    "seal": "results/s5_SEAL.json"
+  },
+  "frozen": {
+    "k": 40,
+    "m": 12,
+    "nbytes": 5,
+    "n_batches": 2932031007402,
+    "q_m": 1.0913936421275139e-11,
+    "lambda_model": 31.999999999992724,
+    "delta_bits": 1.0,
+    "alpha_one_sided": 0.01
+  },
+  "q_m_model": {
+    "q_m_declared_prereg": 1.0913936421275139e-11,
+    "q_m_exact_stable": 1.0913936421220545e-11,
+    "q_m_naive_equiv_lib": 1.0913936421275139e-11,
+    "rel_diff_declared_vs_exact": 5.0022208597761275e-12,
+    "rel_diff_naive_vs_exact": 5.0022208597761275e-12,
+    "tolerance": 1e-09,
+    "note": "冻结库 s5_equiv_lib.q_m 用朴素式，在 double 下与一阶近似逐位相同，不能用于声称\"精确校验\"；本判定器改用 numerically stable evaluation（-expm1(m*log1p(-2^-k))）求该概率，并把两式差异一并记录"
+  },
+  "observed": {
+    "x": 29,
+    "hit_indices": [
+      85788445391,
+      219040680326,
+      301212962829,
+      412961846130,
+      742414817000,
+      744688746274,
+      956289530553,
+      1113346684014,
+      1249633870977,
+      1348709059057,
+      1349979573212,
+      1484331459711,
+      1575359496439,
+      1612821043567,
+      1612984039798,
+      1738134576401,
+      1800483875743,
+      1861318957575,
+      2062502903439,
+      2108929957031,
+      2135073090550,
+      2301743725290,
+      2381888865988,
+      2406912159492,
+      2730908027886,
+      2766583875871,
+      2855439097969,
+      2875107503068,
+      2877758414177
+    ],
+    "first_hit_variant": [
+      7,
+      4,
+      1,
+      8,
+      8,
+      4,
+      5,
+      11,
+      10,
+      0,
+      9,
+      10,
+      4,
+      0,
+      7,
+      7,
+      11,
+      0,
+      6,
+      4,
+      4,
+      9,
+      10,
+      11,
+      7,
+      4,
+      5,
+      0,
+      10
+    ]
+  },
+  "execution_measurement": {
+    "x": 29,
+    "hits_total": 29,
+    "hits_saved": 29,
+    "hits_dropped": 0,
+    "hashes_nominal": 35184372088824,
+    "hashes_actual": 35184372088681,
+    "hashes_saved_reported": 143,
+    "saved_reconstructed": 143,
+    "kernel_elapsed_s": 16226.323298,
+    "scan_wall_elapsed_s": 16228.993163,
+    "ghs_kernel_actual": 2.1683514769496615,
+    "ghs_if_nominal_used_wrongly": 2.168351476958474,
+    "saved_fraction": 4.064304448548697e-12,
+    "mean_saved_per_hit": 4.931034482758621
+  },
+  "primary_test_binomial": {
+    "method": "精确 Binomial 两侧单尾（TOST）",
+    "p_high_side": 0.002188570182751648,
+    "p_low_side": 7.774404046275887e-07,
+    "alpha": 0.01,
+    "reject_H0_high": true,
+    "reject_H0_low": true,
+    "equivalence_declared": true,
+    "acceptance_region": {
+      "x_min": 27,
+      "x_max": 45
+    }
+  },
+  "cross_check_poisson": {
+    "method": "同构的两侧单尾（闭式），仅在实际观测 X 上比对判定",
+    "acceptance_region": {
+      "x_min": 27,
+      "x_max": 45
+    },
+    "delta_ci_from_ci_inversion": [
+      -0.46563854023070506,
+      0.8335473351366023
+    ],
+    "equivalence_declared": true,
+    "agrees_with_primary": true,
+    "scope_note": "本交叉校验比较的是 X 处的一次判定结果，不是要求 Binomial 与 Poisson 的整个接受域逐点相同；两法接受域相同是已单独验证的性质，属另一次检查。"
+  },
+  "estimator_readout": {
+    "delta_hat_bits": 0.1420190048720998,
+    "delta_ci_binom": [
+      -0.46563854022696677,
+      0.8335473351341327
+    ],
+    "lambda_ci_binom": [
+      17.956728968573344,
+      44.189709450610216
+    ],
+    "note": "Delta_hat 与区间只作读数：判定走计数 X 的单尾概率比较，不经 Delta_hat 的近似；Jensen 偏倚不影响 size。"
+  },
+  "decision": "EQUIVALENCE_DECLARED",
+  "wording": "本次判定只针对合成前缀谓词（k=40、固定盐、固定目标）下的随机搜索命中计数，不构成真实 PQB DER 谓词的安全性结论；吞吐量取自 hashes_actual / kernel_elapsed_s，不是名义值。"
+}

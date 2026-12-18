@@ -1,0 +1,11 @@
+rule_id,priority,equivalence,integrity,provenance,premises,summaries,final_state,reason_code,note
+R01,10,*,Fail,*,*,*,Inconsistent,integrity_fail,"记录与声明参数矛盾、重复记录、编号断裂、记账恒等式破裂：反面证据"
+R02,20,*,*,*,*,Conflict,Inconsistent,record_conflict,"两份汇总记录互相矛盾；不因任一份单独看合理而消解"
+R03,30,*,*,Missing,*,*,Insufficient evidence,provenance_missing,"来源缺失：缺失证据，不是反面证据"
+R04,40,*,Unknown,*,*,*,Insufficient evidence,integrity_unknown,"完整性无法判断（记录为空、不可解析）"
+R05,50,*,*,*,Unverified,*,Conditional,premise_unverified,"声明依赖的前提未被独立建立；不得升级为无条件结论"
+R06,60,*,*,Partial,*,*,Conditional,provenance_partial,"来源部分可核验（仅归档、缺字段）"
+R07,70,NotEstablished,*,*,*,*,Insufficient evidence,statistical_nonestablishment,"预设统计判据未达成：未建立，不等于存在缺陷"
+R08,80,Pass,Pass,Verified,Verified,Consistent,Verified within scope,all_dimensions_clean,"四维全部干净"
+R09,81,NotApplicable,Pass,Verified,Verified,Consistent,Verified within scope,all_dimensions_clean_nonstatistical,"声明无统计成分，其余干净"
+R99,99,*,*,*,*,*,Insufficient evidence,unclassified,"兜底：不应触发；check_consistency.py 断言其为空"

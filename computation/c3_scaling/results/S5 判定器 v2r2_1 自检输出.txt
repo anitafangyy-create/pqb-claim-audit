@@ -1,0 +1,65 @@
+A. 接受域边界（k=40, m=12, n=B）
+   X=0   rc=0 EQUIVALENCE_NOT_DECLARED OK
+   X=26  rc=0 EQUIVALENCE_NOT_DECLARED OK
+   X=27  rc=0 EQUIVALENCE_DECLARED     OK
+   X=32  rc=0 EQUIVALENCE_DECLARED     OK
+   X=45  rc=0 EQUIVALENCE_DECLARED     OK
+   X=46  rc=0 EQUIVALENCE_NOT_DECLARED OK
+B. 计数自洽（任一不符 → exit=3）
+   actual+1     rc=3 REFUSED_INPUT_INVALID OK
+   saved+1      rc=3 REFUSED_INPUT_INVALID OK
+   nominal+12   rc=3 REFUSED_INPUT_INVALID OK
+   variant 改动   rc=3 REFUSED_INPUT_INVALID OK
+C. 截断与结构（→ exit=3）
+   dropped=5    rc=3 REFUSED_INPUT_INVALID OK
+   indices 乱序   rc=3 REFUSED_INPUT_INVALID OK
+   variant=12   rc=3 REFUSED_INPUT_INVALID OK
+D. 冻结链（→ exit=4）
+   prereg 追加换行        rc=4 OK
+   manifest 追加伪条目    rc=4 OK
+   SEAL.prereg_sha256 改零 rc=4 OK
+   SEAL.sequence 改值      rc=0 -> 预期通过（元数据不自证，需外部锚定）
+E. 输出路径保护：冻结材料与输入（→ exit=3）
+   --out 序号3 SEAL 名     rc=3 OK
+   --out 与 run 同一文件   rc=3 OK
+   --out 与 prereg 同一文件 rc=3 OK
+F. 真实 R2.2.1 探针 schema（k=8）
+   problems=[] total=2992 actual=770142 OK
+G. 类型与范围（A-002，→ exit=3）
+   indices 为对象        rc=3 OK
+   variant 为字符串       rc=3 OK
+   hits_total 为 bool  rc=3 OK
+   n 为浮点              rc=3 OK
+   缺 kernel_elapsed_s rc=3 OK
+   时间为负               rc=3 OK
+   时间为零               rc=3 OK
+H. 起点与 q_m 一致性（A-003 / A-005）
+   start=1                rc=3 OK
+   q_m×1.001（--skip-seal）rc=3 OK
+I. run 侧 q_m 与废弃字段（A-007 / K-005，→ exit=3）
+   run.q_m×1.5            rc=3 OK
+   旧字段 wall_elapsed_s  rc=3 OK
+J. prereg 缺 q_m（A-007，→ exit=3）
+   缺 q_m（--skip-seal）  rc=3 OK
+K. 源码 / 统计库 / 审计日志保护（A-006，→ exit=3）
+   --out s5_analyze_v2r2.py                 rc=3 OK
+   --out s5_equiv_lib.py                    rc=3 OK
+   --out results/S5 预注册审计日志.md              rc=3 OK
+L. 超大整数不抛 traceback（A-008，→ exit=3）
+   kernel_elapsed_s=10^400 rc=3 OK
+M. run.q_m 必填（A-007b，→ exit=3）
+   缺 run.q_m             rc=3 OK
+   run.q_m 为字符串      rc=3 OK
+   prereg q_m=0         rc=3 OK
+   prereg q_m<0         rc=3 OK
+   q_m=0（正式模式先撞冻结链）rc=4 OK
+N. manifest fail-closed（A-006b，→ exit=3）
+   畸形清单行            rc=3 OK
+   manifest 缺失          rc=3 OK
+   manifest 为空          rc=3 OK
+   --skip-seal 缺 manifest rc=0 OK
+O. 接受域不存在 → REFUSED_REGION_UNDEFINED（优先于 DRIFT / MODEL_DISAGREEMENT）
+   o1（n=2^30, lambda=0.0117）rc=3 status=REFUSED_REGION_UNDEFINED OK
+   o2（n=2^30, lambda=0.0117）rc=4 status=REFUSED_SEAL_MISMATCH OK
+
+SELFTEST PASS

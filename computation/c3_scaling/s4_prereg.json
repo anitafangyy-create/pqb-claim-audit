@@ -1,0 +1,90 @@
+{
+  "experiment": "S4",
+  "title": "Four-band hit-stopped cost scan: slope and extrapolation validation",
+  "version": "v1.3-frozen (no amendment; executed as frozen)",
+  "status": "executed_2026-12-02; verdict PASS",
+  "authorization": {
+    "record": "S4_EXECUTION_APPROVED",
+    "basis": "S3_V14_REVIEW_ACCEPTED + S3_V14_PASS_CONFIRMED; frozen v1.3 s4 block unchanged",
+    "scope": "S4 only; S5 remains LOCKED"
+  },
+  "design_source": "c3_scaling/s1_s5_params_v1.3.json -> s4",
+  "design": {
+    "bands": [
+      {"k": 8, "m": 12, "target_prefix_hex": "fe", "target_bytes": 1, "salt_tag": "PQBCS4B080", "H": 1000, "E_hashes": 261546.64},
+      {"k": 16, "m": 12, "target_prefix_hex": "feff", "target_bytes": 2, "salt_tag": "PQBCS4B100", "H": 1000, "E_hashes": 65541500.18},
+      {"k": 24, "m": 12, "target_prefix_hex": "feff1f", "target_bytes": 3, "salt_tag": "PQBCS4B180", "H": 1000, "E_hashes": 16777221500.00},
+      {"k": 32, "m": 12, "target_prefix_hex": "feff1fdf", "target_bytes": 4, "salt_tag": "PQBCS4B200", "H": 400, "E_hashes": 1717986918400.00}
+    ],
+    "expected_total_hashes": 1734829942947,
+    "expected_runtime_s": 294.2,
+    "stop_rule": "run complete batches until H_j batch-hits have accumulated; last hit batch is the stop point; no tail batch, no budget cap",
+    "random_stream": {
+      "definition": "deterministic nonce enumeration, batch b -> nonce = b (64-bit little-endian); payload = [0x02] || nonce(8B) || salt(22B); variant v in msg[31]",
+      "salt_construction": "salt_tag (10 ASCII chars) followed by 12 zero bytes; total 22 bytes",
+      "note": "no RNG; the stream is fully determined by the salt tag, so a new tag is required for any independent repetition"
+    },
+    "estimator": "y_j = log2(m * B_j / H_j), B_j = cumulative batches at the H_j-th hit",
+    "gate_a": {
+      "statistic": "T = sum_j (B_j - E[B_j])^2 / Var(B_j)",
+      "E_B": "H_j / q_j",
+      "Var_B": "H_j (1 - q_j) / q_j^2",
+      "q_j": "1 - (1 - 2^-k_j)^m",
+      "df": 4,
+      "alpha": 0.05,
+      "threshold": 9.487729,
+      "decision": "PASS iff T <= 9.487729",
+      "multiplicity": "single global test, no residual multiplicity; per-band standardized residuals are descriptive only"
+    },
+    "gate_b": {
+      "statistic": "WLS slope b of y_j on k_j",
+      "weights": "w_j = H_j (ln2)^2 (model-derived variance, not residual-estimated)",
+      "SE_b": 0.003087,
+      "ci_level": 0.99,
+      "ci_quantile": 2.5758293035489004,
+      "ci_halfwidth": 0.00795,
+      "decision": "PASS iff the whole 99% CI lies inside [0.95, 1.05]; the point estimate alone does not pass",
+      "equivalent_point_window": [0.9579527, 1.0420473]
+    },
+    "both_gates_required": true,
+    "gate_separation_note": "Gate A and Gate B are judged independently; neither can compensate for the other",
+    "power_context": {
+      "null_both_gates_pass_rate": 0.9496,
+      "null_gate_a_pass_rate": 0.9496,
+      "null_gate_b_pass_rate": 1.0,
+      "global_slope_inflation_rejection": {"0.03": 0.0, "0.04": 0.2048, "0.05": 0.9837, "0.06": 1.0, "0.10": 1.0},
+      "k32_local_inflation_rejection": {"1.10": 0.2553, "1.15": 0.5354, "1.20": 0.8001, "1.30": 0.9921, "1.50": 1.0},
+      "reps": 20000,
+      "seed": 20261202,
+      "source": "results/s4_power_sim.json"
+    }
+  },
+  "binding_hashes": {
+    "kernel_source": "19f8adc58bcce1ce35a549abd104139ba20a7110f8aab2880ea4bcaa9d3cd6805",
+    "kernel_binary": "8129220ec7484985cbeb04cbd27dadac024b3c66e0943d2f8c2583d079d587e2",
+    "analysis_script": "33cfd6e75ff5e271fb706fb0280775557dc71f52f396d08756f0fa7329fadf63",
+    "cpu_verifier_source": "4a274ce08a615abc69de93151b94a1e3ab5b00db5d8035cce9df0899e3198990",
+    "cpu_verifier_binary": "b87eabe3697dd25237c231d25e2cff4a179225aaf9fb6e1cf49fb8474cbc3195",
+    "frozen_params": "0510ba981b394c13262b4e55c8cffbae2bb5daf00810a523073adbe247e25758",
+    "power_sim_results": "201a3d8821415639e236d64dd70d34411d188ec65b3cc69bde7a2d93f197f94c",
+    "raw_output": "8a0cbd42f5b085fbefc400bd684fa9f98bfc9507828a90848f460293fc44b252"
+  },
+  "preflight": [
+    {"check": "kernel/binary/analysis/sim hashes correspond to the frozen build", "result": "yes", "detail": "kernel compiled 17:14 CST, run started 17:15 CST, hashes recorded at compile time and re-verified after the run"},
+    {"check": "band budgets, hit-stop rule and random stream unmodified", "result": "yes", "detail": "H=[1000,1000,1000,400], stop at the H_j-th batch hit, no tail batch; salts generated once per band from the fixed tags"},
+    {"check": "Gate A and Gate B judged separately", "result": "yes", "detail": "both_gates_required=true; s4_analyze.py emits per-gate pass flags and a verdict requiring conjunction"}
+  ],
+  "prereg_timing_note": "All thresholds, estimators, weights and the stop rule were frozen earlier in s1_s5_params_v1.3.json (hash above) and were not chosen after seeing S4 data. This binding file was assembled at 17:33 CST after the run; the kernel and params hashes predate execution. The analysis script was written from the frozen block before the S4 statistics were inspected, but it was committed after the raw file existed - this is a record-keeping weakness, disclosed rather than corrected retroactively.",
+  "verification": {
+    "file": "results/s4_validation.json",
+    "mismatch_total": 0,
+    "summary": "bands 1-2 full CPU recount; band 3 prefix count + terminal window; band 4 terminal window"
+  },
+  "results": {
+    "file": "results/s4_analysis.json",
+    "gate_a_T": 6.091443,
+    "gate_b_slope": 0.995898,
+    "gate_b_ci99": [0.987946, 1.003851],
+    "verdict": "PASS"
+  }
+}

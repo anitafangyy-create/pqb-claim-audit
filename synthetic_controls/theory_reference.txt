@@ -1,0 +1,21 @@
+Synthetic control design (model only; no data read)
+  N = 2**45 = 35184372088832, blocks = 32 x 2**40, nominal exponent S0 = 40.0 bits
+  tolerance delta = 1.0 bit, alpha one-sided = 0.01
+
+acceptance set implied by the 98% interval criterion: 27..45 (19 counts)
+  note: this coincides with the [27,45] region used in the PQB case study because the
+        design mirrors it (expected hits 32, 1.0 bit tolerance, 1% one-sided alpha).
+
+acceptance probability g(q) = P(accept | true exponent q), exact binomial:
+  arm A /  q = 40.00 bits : g = 0.822840547   (1-g = 0.177159453)
+  arm B /  q = 40.40 bits : g = 0.314392421   (1-g = 0.685607579)
+  arm lower_bound_39bit / lower_bound_39bit q = 39.00 bits : g = 0.007804652   (1-g = 0.992195348)
+  arm upper_bound_41bit / upper_bound_41bit q = 41.00 bits : g = 0.007458922   (1-g = 0.992541078)
+
+expected D6 state distribution (no defect injected; integrity checks are
+deterministic functions of the generated files and therefore pass by construction):
+  arm A: Verified within scope = 0.822841, Insufficient evidence = 0.177159, Conditional = 0, Inconsistent = 0
+  arm B: Verified within scope = 0.314392, Insufficient evidence = 0.685608, Conditional = 0, Inconsistent = 0
+
+cross-check of the binomial tail against a Poisson reference at the null boundary:
+  P(X<=45 | mean 64.0) binomial = 0.007804711913, Poisson = 0.007804711913

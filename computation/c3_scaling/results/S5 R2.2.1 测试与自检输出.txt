@@ -1,0 +1,110 @@
+S5 序号 3 · R2.2.1 测试与自检输出（2026-12-08）
+环境：本地 macOS（判定器/草案/自检）+ 远程 RTX 4080 SUPER / driver 595.71.05 / sm_89 / nvcc 13.0.88
+编译：nvcc -O3 -std=c++17 -gencode arch=compute_89,code=sm_89 -o s5_budget_v2r2_1 s5_budget_v2r2_1.cu（BUILD_RC=0，无 warning 截断显示）
+
+=====================================================================
+第一部分  kernel v2r2_1 实测（远程，日志见 S5 kernel v2r2_1 测试输出.txt）
+=====================================================================
+1. SHA-256 测试向量
+   msgA_sha256=630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd
+   msgB_sha256=a5e09433489eef6ef8ff2d54856e25f1561973db948f52da10bf19bbb14a1ecf
+   与 hashlib 参考逐位相同。
+
+2. k=8 语义探针（n=65536, cap=4096）两次运行
+   hits_total=2992  hits_saved=2992  hits_dropped=0
+   hashes_nominal=786432  hashes_actual=770142  hashes_saved=16290
+   nominal == actual + saved          成立
+   saved == Σ(11 − v_first,i)         成立
+   两次运行 hits/indices/first_hit_variant 完全相同（结果确定性）
+   kernel_elapsed_s 0.000445 / 0.000465；scan_wall_elapsed_s 0.001027 / 0.001042
+   hashlib 逐条复核 first_hit_variant：0 条不一致；索引严格递增
+
+3. 截断语义（cap=8）
+   单 wave：total 2992, saved 8, dropped 2984
+   4 wave：total 2992, saved 8, dropped 2984, waves 4
+
+4. 参数检查（均 exit=2，含 K-004 旧项）
+   wave=0 / nbytes=9 / m=300 / 尾随字符 12x / 负数 -1 / 前导空白 " 12" 全部拒绝
+   NBATCH=2000000000000000000 → "NBATCH*M overflows ... (allowed max 1537228672809129301)"
+
+5. M=1 循环边界（K-004b，本轮新增）
+   ① M=1, 单 wave, n=2^24：exit=0；nominal=16777216 == actual=16777216；waves=1
+   ② M=1, 16 wave, n=2^24：exit=0；nominal=16777216 == actual=16777216；waves=16；逐项与①相同
+   ①② 共同记录：hits_total=65817 = saved 4096 + dropped 61721（cap=4096 截断），两例完全一致
+   ③ M=1, 单 wave, n=2^16：hits_total=245，与 hashlib 全量枚举计数 245 一致
+   结论：先判后加的循环在 M=1 时不重复扫描、不回绕、不丢失批次数。
+
+6. k=40, n=2^30 计时（正式 k 与 target/salt，缩小 n）
+   hits=0  actual=12884901888  saved=0
+   kernel_elapsed_s=2.047449  scan_wall_elapsed_s=2.047662  ghs_kernel_actual=6.29315
+   q_m(exact, 稳定式)=1.09139364212751389e-11 → λ=B·q_m=0.01171875 → P(X=0)=0.988350
+   （此前说明中"约 0.04"有误，已更正）
+
+7. 计数开销：v1 与 v2r2_1 各 5 次交替（k=40, n=2^30, 12,884,901,888 次哈希）
+   v1     raw = 2.0190 2.0230 2.0370 2.0430 2.0430 | mean 2.0330 median 2.0370 sd 0.0113 IQR 0.0200
+   v2r2_1 raw = 2.0514 2.0605 2.0659 2.0787 2.0767 | mean 2.0666 median 2.0659 sd 0.0114 IQR 0.0162
+   均值差 +0.0336 s = +1.65%
+   未扣除计数开销，未用于改变任何统计口径；仅作性能备注，非判据输入。
+
+=====================================================================
+第二部分  判定器 v2r2_1 自检（A–N 十四段，本地）
+=====================================================================
+A. 接受域边界（k=40, m=12, n=B）：X=0/26/46 → EQUIVALENCE_NOT_DECLARED；27/32/45 → EQUIVALENCE_DECLARED   全 OK
+B. 计数自洽：actual+1 / saved+1 / nominal+12 / variant 改动 → exit=3   全 OK
+C. 截断与结构：dropped=5 / indices 乱序 / variant=12 → exit=3   全 OK
+D. 冻结链：prereg 追加换行 / manifest 追加伪条目 / SEAL.prereg_sha256 改零 → exit=4   全 OK
+   SEAL.sequence 改值 → rc=0（元数据不自证，须外部锚定；此行为与序号 2 一致，未变）
+E. 输出路径保护：--out 指向序号 3 SEAL / run 自身 / prereg 自身 → exit=3   全 OK
+F. 真实 R2.2.1 探针 schema（k=8）：problems=[] total=2992 actual=770142   OK
+G. 类型与范围（A-002）：indices 为对象 / variant 为字符串 / hits_total 为 bool / n 为浮点 /
+   缺 kernel_elapsed_s / 时间为负 / 时间为零 → exit=3   全 OK
+H. 起点与 q_m（A-003/A-005）：start=1 / q_m×1.001（--skip-seal）→ exit=3   全 OK
+I. run 侧（A-007/K-005）：run.q_m×1.5 / 旧字段 wall_elapsed_s → exit=3   全 OK
+J. prereg 缺 q_m（A-007）→ exit=3   OK
+K. 源码/库/审计日志路径保护（A-006）→ exit=3   全 OK
+L. 超大整数（A-008）：kernel_elapsed_s=10^400 → exit=3，无 traceback   OK
+M（续）. prereg q_m=0 → exit=3；prereg q_m<0 → exit=3；q_m=0 正式模式先撞冻结链 exit=4，均无 traceback
+M. run.q_m 必填（A-007b，本轮新增）：缺失 → exit=3；为字符串 → exit=3   全 OK
+N. manifest fail-closed（A-006b，本轮新增）：
+   畸形清单行 → exit=3；manifest 缺失 → exit=3；manifest 为空 → exit=3；
+   --skip-seal 下缺 manifest → rc=0 且 decision=NOT_A_RESULT_SEAL_SKIPPED（不误拒）
+O. 接受域不存在：--skip-seal 下 rc=3 status=REFUSED_REGION_UNDEFINED；正式模式先撞冻结链 rc=4（无 traceback）
+SELFTEST PASS
+
+=====================================================================
+第三部分  草案与判定器端到端联调（本轮新发现三处结构性缺陷，已修）
+=====================================================================
+1. 合成 B 规模记录（X=0，n=B，nominal=actual=35,184,372,088,824）+ v3 草案
+   判定器输出 decision=NOT_A_RESULT_SEAL_SKIPPED（--skip-seal），X=0，
+   接受域 {27,45}，与预注册一致；q_m_model 段落盘：
+     q_m_declared_prereg    = 1.0913936421275139e-11
+     q_m_exact_stable       = 1.0913936421220545e-11
+     q_m_naive_equiv_lib    = 1.0913936421275139e-11
+     rel_diff_declared_vs_exact = 5.0022e-12（容差 1e-9，通过）
+     rel_diff_naive_vs_exact    = 5.0022e-12
+2. 联调中暴露并修复：
+   ① 冻结库 s5_equiv_lib.q_m 用朴素式 1-(1-2^-k)^m，在 double 下把二阶项舍掉，
+      返回值与一阶近似 m·2^-k 逐位相同（k=40,m=12：1.0913936421275139e-11），
+      因此"以精确式校验"若直接调用它，实际分辨不出 5.0e-12 的近似差。
+      处理：库文件不动（哈希仍为 5c3d2b25…），判定器内新增 q_m_stable()
+      用 -expm1(m·log1p(-2^-k)) 重算并把两式差异写入 q_m_model。
+   ② 草案缺顶层 acceptance_region（该项只在 unchanged_blocks_verbatim 内），
+      判定器按序号 2 布局读顶层 → 会误判"预注册接受域与实际不符"。
+      处理：草案顶层补一份，生成器断言两份逐字节相同。
+   ③ 当 (n, q_m) 组合使 binom_pass_range 返回 None 时，原代码在 reg_b[0] 处抛 TypeError。
+      处理：新增 REFUSED_REGION_UNDEFINED（exit=3）分支，拒绝而不 traceback。
+
+=====================================================================
+第四部分  文件哈希（本机 shasum -a 256）
+=====================================================================
+ca113617a497b3af3cdb36df762329f7091bd955f3216d2cf6f0b944d3249fe7  s5_budget_v2r2_1.cu
+a072f0c4c70948b385227a7b568d3238c7a59655ddbc0f631a6640911fcba399  s5_analyze_v2r2_1.py
+9fbb8dc8fc9cf6bbe0d84971f3400567ea962d99f1ba121df2edfe084368990c  s5_analyze_v2r2_1_selftest.py
+4ff0b6bb0ce98db511c6d3a99bae621968b3f3a02b30060f209fa73f09e523f4  s5_prereg_v3_draft_v2r2_1.py
+89f1c65249d04d7228d16c0c4b6873263fbd64499f100848cec369c4fbf53cfd  results/s5_prereg_v3_draft.json
+ef2fce83e3f19f9ecfe80496c22541a04008c5ccf5adb520028c8b9519512d80  results/s5_probe_v2r2_1_k8.json
+ac46342455d33222e8139a1c0a5bf325857d548fb4d861b8c30930982057ae05  results/s5_timing_v2r2_1_k40.json
+3826146ba05f29d15ca4dec8f053fe196b8d30377ab0f312a5e395fdfbe5909d  results/s5_binary_v2r2_1.sha256
+7f8a0dd30c4d0d39c9842dd92572c24684cbf5628257952ad55c73d8e787768b  results/S5 kernel v2r2_1 测试输出.txt
+a54264b5a4a73bc649da7152aac7766ec5918efba2ecb14504bcbeff10cf8256  results/S5 判定器 v2r2_1 自检输出.txt
+52bb58108964978da397abbcfe95d64dff22d2554c3a50a62aa2a3ed3d52469c  results/_s5_v2r2_1_kernel_tests.sh

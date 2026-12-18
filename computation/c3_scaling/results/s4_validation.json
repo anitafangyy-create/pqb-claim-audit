@@ -1,0 +1,59 @@
+{
+  "experiment": "S4 (four-band hit-stopped cost scan, k=8/16/24/32, m=12)",
+  "run": "s4_bands PQBCS4B, GPU RTX 4080 SUPER, 2026-12-02 17:15 CST",
+  "gpu_raw": "results/s4_bands_raw.jsonl",
+  "independent_implementation": "s4_cpu_verify.c (gcc -O3 -fopenmp, 128 threads; no shared code with the CUDA kernel)",
+  "coverage": [
+    {
+      "band_k": 8,
+      "scope": "full [0, B1+64)",
+      "batches_scanned": 22718,
+      "hashes_scanned": 272616,
+      "gpu_B": 22654,
+      "cpu_hits": 1005,
+      "cpu_index_of_1000th_hit": 22653,
+      "expected_index": 22653,
+      "mismatch": 0
+    },
+    {
+      "band_k": 16,
+      "scope": "full [0, B2+64)",
+      "batches_scanned": 5112908,
+      "hashes_scanned": 61354896,
+      "gpu_B": 5112844,
+      "cpu_hits": 1000,
+      "cpu_index_of_1000th_hit": 5112843,
+      "expected_index": 5112843,
+      "mismatch": 0
+    },
+    {
+      "band_k": 24,
+      "scope": "prefix count [0, 2^27) + terminal window [B3-64, B3+64)",
+      "prefix_hits_observed": 87,
+      "prefix_hits_model_expected": 95.99,
+      "prefix_sd": 9.80,
+      "prefix_z": -0.918,
+      "terminal_window_hits": [1403331648],
+      "gpu_B3_minus_1": 1403331648,
+      "mismatch": 0,
+      "full_recount": "not performed this round (1.68e10 hashes, est. 41 min at 6.8 MH/s CPU)"
+    },
+    {
+      "band_k": 32,
+      "scope": "terminal window [B4-64, B4+64)",
+      "terminal_window_hits": [138817042587],
+      "gpu_B4_minus_1": 138817042587,
+      "mismatch": 0,
+      "full_recount": "infeasible: 1.67e12 hashes, est. 68 h at 6.8 MH/s CPU"
+    }
+  ],
+  "total_cpu_hashes_verified": 1673243812,
+  "fraction_of_gpu_work_verified": 0.000994,
+  "mismatch_total": 0,
+  "validated_at": "2026-12-02 17:33 CST",
+  "limits": [
+    "Bands 1-2 are verified by full independent recount; bands 3-4 only at the stopping point and (band 3) by a 2^27 prefix hit-count consistency check.",
+    "The CPU verifier shares the message layout spec but not the digest code path; SHA-256 was cross-checked against hashlib on zero-salt slices before use.",
+    "An uninitialized salt byte in the first S4 build (memcpy of 11 bytes from a 10-character tag string) invalidated the first launch; see results/s4_bands_raw.pre_saltfix.invalid.jsonl and the audit note in the report."
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "experiment": "S4 CPU recount reconciliation (v2)",
+  "supersedes": "results/s4_validation.json (kept unchanged, not overwritten)",
+  "generator": "s4_build_validation.py (totals machine-summed from the five verifier outputs)",
+  "hash_ledger": [
+    {
+      "file": "s4_verify_k08.json",
+      "file_sha256": "39008da9c4f05ac861b06bb781119c0377186f6dcdeef352b9718030150e3c59",
+      "k": 8,
+      "scope": "full [0, B1+64)",
+      "start": 0,
+      "batches": 22718,
+      "m": 12,
+      "hits": 1005,
+      "hashes": 272616
+    },
+    {
+      "file": "s4_verify_k16.json",
+      "file_sha256": "c31debcbaf878aa604fac374fbc418af8e144cbee2aee2ffe50891b6b5227e4e",
+      "k": 16,
+      "scope": "full [0, B2+64)",
+      "start": 0,
+      "batches": 5112908,
+      "m": 12,
+      "hits": 1000,
+      "hashes": 61354896
+    },
+    {
+      "file": "s4_verify_k24_prefix.json",
+      "file_sha256": "3144db5ec270178aa35dda8bd2ef020065dcbc9d333769afdabc7fbf1464bd02",
+      "k": 24,
+      "scope": "prefix [0, 2^27)",
+      "start": 0,
+      "batches": 134217728,
+      "m": 12,
+      "hits": 87,
+      "hashes": 1610612736
+    },
+    {
+      "file": "s4_verify_k24_window.json",
+      "file_sha256": "a93c7e9f69bc490845951c0c077e9a283794bf329a3c49acf2a2840974f62616",
+      "k": 24,
+      "scope": "terminal window [B3-64, B3+64)",
+      "start": 1403331585,
+      "batches": 128,
+      "m": 12,
+      "hits": 1,
+      "hashes": 1536
+    },
+    {
+      "file": "s4_verify_k32_window.json",
+      "file_sha256": "9e9c8e1f4df815d73ae27d5c9fb177c7b206d9a8e83d87562d0679722a4c756b",
+      "k": 32,
+      "scope": "terminal window [B4-64, B4+64)",
+      "start": 138817042524,
+      "batches": 128,
+      "m": 12,
+      "hits": 1,
+      "hashes": 1536
+    }
+  ],
+  "total_cpu_hashes_verified": 1672243320,
+  "fraction_of_gpu_work_verified": 0.0009937821603455198,
+  "declared_previous_total": 1673243812,
+  "discrepancy_abs": 1000492,
+  "discrepancy_explained": false,
+  "discrepancy_note": "The previous aggregate field cannot be reproduced from any recorded per-invocation counter: 22718*12 + 5112908*12 + 134217728*12 + 128*12 + 128*12 = 1672243320. The per-band fields inside the old file (272616 and 61354896) were already correct; only the hand-entered aggregate was wrong. The extra 1000492 has no backing record and is treated as an unbacked manual total, not as unrecorded work.",
+  "ledger_reconciled": true,
+  "historical_aggregate_error": true,
+  "counter_attribution_available": false,
+  "mismatch_total": 0,
+  "gate_b_weight_sensitivity": {
+    "approx_weights": "w_j = H_j (ln2)^2  (frozen, small-q approximation)",
+    "exact_weights_first_order": "w*_j = H_j (ln2)^2 / (1 - q_j)",
+    "approx": {
+      "slope_b": 0.9958981829889804,
+      "SE_b": 0.003087415043029425,
+      "ci99": [
+        0.9879455288489275,
+        1.0038508371290333
+      ]
+    },
+    "exact": {
+      "slope_b": 0.9957884957632324,
+      "SE_b": 0.0030551843656940933,
+      "ci99": [
+        0.9879188623463331,
+        1.0036581291801316
+      ]
+    },
+    "delta_slope": -0.00010968722574800083,
+    "delta_SE": -3.2230677335331765e-05,
+    "approx_passes": true,
+    "exact_passes": true,
+    "note": "changing the weights changes both the slope estimate and its SE; both weightings leave the whole 99% CI inside [0.95,1.05], so the Gate B verdict is unchanged either way"
+  },
+  "limits": [
+    "Bands 1-2 full recount; band 3 prefix + terminal window (full recount in progress); band 4 terminal window only.",
+    "A terminal-window match cannot exclude extra hits earlier in the range: if the GPU had over-counted hits, B_j would be too small and the window would still show a single hit.",
+    "The CPU verifier shares the message layout spec but not the digest code path."
+  ]
+}

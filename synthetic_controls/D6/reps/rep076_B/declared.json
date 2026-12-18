@@ -1,0 +1,12 @@
+{
+  "run_id": "SYN-D6-B-076",
+  "claim_statement": "The measured exponent lies within 1.0 bit of the nominal model exponent, judged by the pre-specified 98% interval criterion.",
+  "nominal_exponent": 40.0,
+  "trials_total": 35184372088832,
+  "blocks": 32,
+  "tolerance_bits": 1.0,
+  "alpha_one_side": 0.01,
+  "required_premises": [
+    "block_independence"
+  ]
+}

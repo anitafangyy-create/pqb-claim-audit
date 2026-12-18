@@ -1,0 +1,38 @@
+{
+ "tag_prefix": "PQBC4A",
+ "raw": "results/s3a_v14_raw.jsonl",
+ "stage1_all_chains": {
+  "checked": 100,
+  "mismatch": []
+ },
+ "chain0": {
+  "stage1": {
+   "nonce": 4304,
+   "variant": 5,
+   "report_batches": 4305
+  },
+  "stage2": {
+   "nonce": 636209,
+   "variant": 4,
+   "report_batches": 636210
+  },
+  "stage1_hashes_recomputed": 25830,
+  "stage1_hashes_reported": 25830,
+  "stage2_hashes_recomputed": 7634513,
+  "stage2_hashes_reported": 7634513,
+  "stage3_window": {
+   "best_nonce": 113649710,
+   "window": [
+    109455406,
+    113649710
+   ],
+   "clean_within_window": true,
+   "variants_hitting": [
+    1
+   ],
+   "reported_variant": 1,
+   "hashes_recomputed": 454598842,
+   "hashes_reported": 454598842
+  }
+ }
+}

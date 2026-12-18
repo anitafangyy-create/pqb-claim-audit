@@ -1,0 +1,17 @@
+Data and documentation in this repository — the claim matrices, the run records
+and logs, the synthetic control material, the source registers, the result
+tables, and the prose in README.md and the per-directory notes — are licensed
+under the Creative Commons Attribution 4.0 International Licence (CC BY 4.0).
+
+You are free to share and adapt the material for any purpose, including
+commercially, provided you give appropriate credit, link to the licence, and
+indicate whether changes were made.
+
+Full text: https://creativecommons.org/licenses/by/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+
+Source code is licensed under the MIT Licence; see LICENSE.
+
+Note on scope: this licence covers material created by the authors. The audited
+project (github.com/fireblocks-labs/pqb) is not redistributed here and remains
+under its own terms.

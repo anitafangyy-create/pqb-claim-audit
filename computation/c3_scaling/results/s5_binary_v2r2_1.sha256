@@ -1,0 +1,2 @@
+PENDING_RECOMPILE  s5_budget_v2r2_1（R2.2.1a 源码已改：argc 上限；待 GPU 实例恢复后重编译采集）
+97079586b56e39a6b4c6c9c515bb91d110a38a03a1ebd40e04e578fa538097ea  s5_budget_v2r2_1.cu

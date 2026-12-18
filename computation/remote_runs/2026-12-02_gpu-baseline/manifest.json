@@ -1,0 +1,67 @@
+{
+  "run": "gpu-baseline-v0",
+  "date": "2026-12-02",
+  "purpose": "工具链验证 + SHA-256/gate 正确性 + 单卡吞吐基线（非攻击实验）",
+  "host": {
+    "provider": "AutoDL 容器实例",
+    "hostname": "<redacted-container-id>",
+    "location": "<redacted-endpoint>",
+    "workspace": "/root/autodl-tmp/pqb-security-research"
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4080 SUPER",
+    "memory_mib": 32760,
+    "driver": "595.71.05",
+    "compute_capability": "8.9",
+    "sms": 80
+  },
+  "toolchain": {
+    "nvcc": "CUDA 13.0.88",
+    "nvcc_flags": "-O3 -std=c++17 -gencode arch=compute_89,code=sm_89",
+    "python": "3.12.3 (conda base)",
+    "numpy": "2.4.6"
+  },
+  "official_grinder_build": {
+    "source": "baseline/pqb_frozen/grinder/grind.cu",
+    "binary": "grinder/grind_sm89",
+    "size_bytes": 2900000,
+    "wall_seconds": 34.9,
+    "status": "build ok; 未跑真实 problem（无 coincurve / packet）"
+  },
+  "gate_scan": [
+    {
+      "total_hashes": 2147483648,
+      "sec": 0.293,
+      "ghs": 7.3174,
+      "gate_hits": 126,
+      "expected": 128.0
+    },
+    {
+      "total_hashes": 8589934592,
+      "sec": 1.176,
+      "ghs": 7.3036,
+      "gate_hits": 524,
+      "expected": 512.0
+    },
+    {
+      "total_hashes": 34359738368,
+      "sec": 4.714,
+      "ghs": 7.289,
+      "gate_hits": 2081,
+      "expected": 2048.0
+    }
+  ],
+  "hit_verification": {
+    "dumped": 524,
+    "verified_by_cpu_sha256": 524,
+    "mismatches": 0,
+    "file": "gate_hits_2^33.txt"
+  },
+  "e1_cross_machine": {
+    "stable_hash_scheme": "sha256(json.dumps(dict without throughput_samples_per_sec, sort_keys))",
+    "e1_1": "c001bfd017fb71ec",
+    "e1_2": "06926146c59c621b",
+    "e1_3": "6324d72918682f34",
+    "identical_to_local": true
+  }
+}

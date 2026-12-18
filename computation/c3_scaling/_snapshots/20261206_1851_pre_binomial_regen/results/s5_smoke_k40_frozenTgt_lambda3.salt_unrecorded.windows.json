@@ -1,0 +1,57 @@
+{
+  "raw": "s5_smoke_k40_frozenTgt_lambda3.json",
+  "raw_sha256": "853198506bae9a2ec02f0077457b3c8786c00c6081b1964397ceb1d7fea18089",
+  "k": 40,
+  "m": 12,
+  "nbytes": 5,
+  "n_batches": 274877906944,
+  "coverage": "window only — NOT a full recount",
+  "windows": [
+    {
+      "name": "first_hit",
+      "start": 45662383927,
+      "batches": 128,
+      "hashes": 1536,
+      "gpu_hits": [
+        45662383991
+      ],
+      "cpu_hits": [],
+      "cpu_count": 0,
+      "match": false
+    },
+    {
+      "name": "last_hit",
+      "start": 179521025285,
+      "batches": 128,
+      "hashes": 1536,
+      "gpu_hits": [
+        179521025349
+      ],
+      "cpu_hits": [],
+      "cpu_count": 0,
+      "match": false
+    },
+    {
+      "name": "salt_window_0",
+      "start": 152867391006,
+      "batches": 128,
+      "hashes": 1536,
+      "gpu_hits": [],
+      "cpu_hits": [],
+      "cpu_count": 0,
+      "match": true
+    },
+    {
+      "name": "salt_window_1",
+      "start": 88803478533,
+      "batches": 128,
+      "hashes": 1536,
+      "gpu_hits": [],
+      "cpu_hits": [],
+      "cpu_count": 0,
+      "match": true
+    }
+  ],
+  "all_match": false,
+  "wording": "窗口一致；不得表述为全量一致或实现正确性全范围证明"
+}

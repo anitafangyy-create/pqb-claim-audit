@@ -1,0 +1,4 @@
+[seg] 3/6 [103079215104,154618822656) hits+=0 executed=618475290624 committed_records=1
+[seg] 4/6 [154618822656,206158430208) hits+=0 executed=618475290624 committed_records=1
+[seg] 5/6 [206158430208,257698037760) hits+=1 executed=618475290617 committed_records=2
+[seg] 6/6 [257698037760,309237645312) hits+=1 executed=618475290614 committed_records=3

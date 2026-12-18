@@ -1,0 +1,42 @@
+[§13] SEAL 与生命周期门槛：11 键全等、16 键集合、固定基准
+  PASS  G1 gate.verified_by 被改 → 拒绝
+  PASS  G1 gate.verified_by 被改 → 零写入（无锚定行/终态新增）
+  PASS  G2 gate 多一个键（必须全等，不是子集） → 拒绝
+  PASS  G2 gate 多一个键（必须全等，不是子集） → 零写入（无锚定行/终态新增）
+  PASS  G3 gate 少一个键 → 拒绝
+  PASS  G3 gate 少一个键 → 零写入（无锚定行/终态新增）
+  PASS  G4 gate.checkpoint_restore_verified 被改 false → 拒绝
+  PASS  G4 gate.checkpoint_restore_verified 被改 false → 零写入（无锚定行/终态新增）
+  PASS  G5 SEAL 顶层多一个键 → 拒绝
+  PASS  G5 SEAL 顶层多一个键 → 零写入（无锚定行/终态新增）
+  PASS  G6 SEAL 顶层少一个键 → 拒绝
+  PASS  G6 SEAL 顶层少一个键 → 零写入（无锚定行/终态新增）
+  PASS  G7 tool.sha256 与当前工具不符 → 拒绝
+  PASS  G7 tool.sha256 与当前工具不符 → 零写入（无锚定行/终态新增）
+  PASS  G8 supersedes 指向非序号 2 基准 → 拒绝
+  PASS  G8 supersedes 指向非序号 2 基准 → 零写入（无锚定行/终态新增）
+  PASS  G9 optional_binaries 值域越界（第三态） → 拒绝
+  PASS  G9 optional_binaries 值域越界（第三态） → 零写入（无锚定行/终态新增）
+  PASS  G10 rehearsal=true → 拒绝
+  PASS  G10 rehearsal=true → 零写入（无锚定行/终态新增）
+  PASS  G11 sequence=2 → 拒绝
+  PASS  G11 sequence=2 → 零写入（无锚定行/终态新增）
+  PASS  G12 manifest 条目数被改 → 拒绝
+  PASS  G12 manifest 条目数被改 → 零写入（无锚定行/终态新增）
+[§14] commit 拒绝路径：拒绝必须等于零写入
+  PASS  D1 状态不是 AFTER_SEAL → 拒绝
+  PASS  D1 零写入
+  PASS  D2 外部哈希与磁盘不符 → 拒绝
+  PASS  D2 零写入
+  PASS  D3a 改写 intent 字段 → 身份复算不符，拒绝
+  PASS  D3a 零写入
+  PASS  D3b 身份自洽但候选分叉 → 拒绝
+  PASS  D3b 拒绝理由指向意图/候选分叉
+  PASS  D3b 零写入
+  PASS  D4 绑定候选与磁盘不符 → 拒绝
+  PASS  D4 零写入
+  PASS  D5 SEAL 缺失 → 拒绝
+  PASS  D5 零写入
+
+合计 37 项断言，FAIL 0
+T5 ALL PASS

@@ -1,0 +1,104 @@
+{
+  "analysis_script": "s4_analyze.py",
+  "raw_file": "results/s4_bands_raw.jsonl",
+  "gate_a": {
+    "statistic": "T = sum_j (B_j-E[B_j])^2/Var(B_j), df=4",
+    "T": 6.091442815534049,
+    "threshold": 9.487729,
+    "pass": true,
+    "note": "single global test; per-band standardized residuals are descriptive only"
+  },
+  "gate_b": {
+    "estimator": "y_j = log2(m*B_j/H_j)",
+    "weights": "w_j = H_j (ln2)^2 (model variance, not residual-based)",
+    "slope_b": 0.9958981829889801,
+    "SE_b": 0.003087415043029425,
+    "z99": 2.5758293035489004,
+    "ci99": [
+      0.9879455288489273,
+      1.0038508371290331
+    ],
+    "accept_window": [
+      0.95,
+      1.05
+    ],
+    "point_in_window": true,
+    "pass": true,
+    "note": "pass requires the whole 99% CI inside [0.95,1.05], not the point estimate alone"
+  },
+  "both_gates_required": true,
+  "verdict": "PASS",
+  "bands": [
+    {
+      "k": 8,
+      "m": 12,
+      "H": 1000,
+      "target": "fe",
+      "salt_tag": "PQBCS4B080",
+      "q_m": 0.045880918409605065,
+      "E_B": 21795.553242252718,
+      "sd_B": 673.2388787745551,
+      "B": 22654,
+      "std_residual": 1.2750997971327012,
+      "rel_dev_pct": 3.9386325651193044,
+      "y": 8.086656403966668,
+      "expected_y": 8.030924420072367,
+      "hashes": 271848,
+      "wall_s": 0.0
+    },
+    {
+      "k": 16,
+      "m": 12,
+      "H": 1000,
+      "target": "feff",
+      "salt_tag": "PQBCS4B100",
+      "q_m": 0.00018309010270911585,
+      "E_B": 5461791.6818188075,
+      "sd_B": 172701.20608699665,
+      "B": 5112844,
+      "std_residual": -2.0205283432880505,
+      "rel_dev_pct": -6.388886690431339,
+      "y": 15.90487279344217,
+      "expected_y": 16.000121074708286,
+      "hashes": 61354128,
+      "wall_s": 0.01
+    },
+    {
+      "k": 24,
+      "m": 12,
+      "H": 1000,
+      "target": "feff1f",
+      "salt_tag": "PQBCS4B180",
+      "q_m": 7.152555028255847e-07,
+      "E_B": 1398101791.666817,
+      "sd_B": 44211844.81290248,
+      "B": 1403331649,
+      "std_residual": 0.11829086425402463,
+      "rel_dev_pct": 0.3740684236551939,
+      "y": 24.005387071038076,
+      "expected_y": 24.00000047295237,
+      "hashes": 16839979788,
+      "wall_s": 2.634
+    },
+    {
+      "k": 32,
+      "m": 12,
+      "H": 400,
+      "target": "feff1fdf",
+      "salt_tag": "PQBCS4B200",
+      "q_m": 2.7939677238464355e-09,
+      "E_B": 143165576533.33334,
+      "sd_B": 7158278816.666667,
+      "B": 138817042588,
+      "std_residual": -0.6074831753142422,
+      "rel_dev_pct": -3.0374158723279865,
+      "y": 31.95550005337171,
+      "expected_y": 32.0,
+      "hashes": 1665804511056,
+      "wall_s": 267.495
+    }
+  ],
+  "total_hashes": 1682706116820,
+  "total_wall_s": 270.139,
+  "effective_ghs": 6.229038076027526
+}

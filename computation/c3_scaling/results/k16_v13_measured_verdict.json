@@ -1,0 +1,20 @@
+{
+  "measured_file": "results/k16_v13_measured.json",
+  "hash_budget": 4294967296,
+  "k": 16,
+  "m": 12,
+  "n_batches": 357913941,
+  "tail": 4,
+  "lambda0": 65530.5,
+  "observed": 65081,
+  "relative_deviation_pct": -0.686,
+  "acceptance_region": [
+    64872,
+    66190
+  ],
+  "p_two": 0.0791,
+  "alpha": 0.01,
+  "verdict": "PASS (consistent with null)",
+  "proposition": "H0 consistency test: observed batch-hit count vs exact batch model",
+  "precision_claim_allowed": "none; a PASS does not certify the true rate to any percentage"
+}

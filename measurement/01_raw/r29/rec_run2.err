@@ -1,0 +1,10 @@
+[binding] SYNTHETIC_UNBOUND self_sha256=6517766e8772ab533dc0691ced13cefc8dd5ad106466e47ee9b64098a7605151 (not evidence)
+[phase0] lock acquired dir_created=0 lock_created=0
+[recovery] previous run died inside segment starting at 51539607552
+[phase1] validation ok has_ckpt=1 tail_pending=0 rec_log_torn=0 hits_bytes=0
+[phase2] recovery writes done q_events=0 ignored=0 repairs=0
+[seg] 2/6 [51539607552,103079215104) hits+=1 executed=618475290620 committed_records=1
+[seg] 3/6 [103079215104,154618822656) hits+=0 executed=618475290624 committed_records=1
+[seg] 4/6 [154618822656,206158430208) hits+=0 executed=618475290624 committed_records=1
+[seg] 5/6 [206158430208,257698037760) hits+=1 executed=618475290617 committed_records=2
+[seg] 6/6 [257698037760,309237645312) hits+=1 executed=618475290614 committed_records=3

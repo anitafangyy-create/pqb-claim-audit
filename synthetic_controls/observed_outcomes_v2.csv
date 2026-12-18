@@ -1,0 +1,9 @@
+scenario,kind,equivalence,integrity,provenance,premises,summaries,provenance_gap_essential,state,rule,primary_reason,secondary_reasons,x,n,p_hat,exponent,ci_lo,ci_hi,expected_state,match
+D0,single,Pass,Pass,Verified,Verified,Consistent,False,Verified within scope,R08,all_dimensions_clean,,32,35184372088832,9.094947e-13,40.0,39.420673214901385,40.65486755985191,Verified within scope,yes
+D1,single,Pass,Fail,Verified,Verified,Consistent,False,Inconsistent,R01,integrity_fail,,32,35184372088832,9.094947e-13,40.0,39.420673214901385,40.65486755985191,Inconsistent,yes
+D2,single,Pass,Fail,Verified,Verified,Consistent,False,Inconsistent,R01,integrity_fail,,33,35184372088832,9.379164e-13,39.95560588064155,39.38487208099819,40.59945432878023,Inconsistent,yes
+D3,single,Pass,Pass,Missing,Verified,Consistent,False,Insufficient evidence,R03,provenance_missing,,32,35184372088832,9.094947e-13,40.0,39.420673214901385,40.65486755985191,Insufficient evidence,yes
+D4,single,Pass,Pass,Verified,Unverified,Consistent,False,Conditional,R05,premise_unverified,,32,35184372088832,9.094947e-13,40.0,39.420673214901385,40.65486755985191,Conditional,yes
+D5,single,Pass,Pass,Verified,Verified,Conflict,False,Inconsistent,R02,record_conflict,,32,35184372088832,9.094947e-13,40.0,39.420673214901385,40.65486755985191,Inconsistent,yes
+D6_A,replication,mixed,Pass,Verified,Verified,Consistent,false,"Verified=168/200, Insufficient=32",R07=32;R08=168,statistical_nonestablishment (failed runs only),,,,,,,,rate within CI of theory,yes
+D6_B,replication,mixed,Pass,Verified,Verified,Consistent,false,"Verified=72/200, Insufficient=128",R07=128;R08=72,statistical_nonestablishment (failed runs only),,,,,,,,rate within CI of theory,yes

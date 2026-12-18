@@ -1,0 +1,77 @@
+{
+ "R20": {
+  "theory_total_hashes": 4311810068.500001,
+  "per_stage_theory": [
+   65541.99999999942,
+   16777228.00000109,
+   4294967298.5
+  ],
+  "mc_reps": 20000,
+  "seed": 2026120201,
+  "sd_of_mean_total_rel": 0.09872362556521495,
+  "pass_prob_by_tolerance": {
+   "10%": 0.69015,
+   "15%": 0.8741,
+   "20%": 0.958,
+   "25%": 0.9884,
+   "30%": 0.99745
+  },
+  "chosen_tolerance": 0.2,
+  "pass_prob_at_chosen": 0.958,
+  "power_vs_stage3_inflation": {
+   "10%": 0.8252,
+   "20%": 0.5162,
+   "30%": 0.2278
+  }
+ },
+ "R21": {
+  "nullD_reps": 20000,
+  "seed": 2026120202,
+  "experiments": 2000,
+  "D_crit_bonferroni": {
+   "stage1": 0.15366371371215196,
+   "stage2": 0.15099907990911818,
+   "stage3": 0.15275187804381327
+  },
+  "D_crit_uncorrected": {
+   "stage1": 0.13443599508487378,
+   "stage2": 0.1334811860581005,
+   "stage3": 0.13435811833411773
+  },
+  "fwer_bonferroni": 0.056,
+  "fwer_uncorrected": 0.151,
+  "fwer_nominal": 0.05,
+  "alpha_per_stage": 0.016666666666666666,
+  "spearman_abs_rho_crit_bonferroni": 0.23963616361636159
+ },
+ "R22": {
+  "mc_reps": 10000,
+  "seed": 2026120203,
+  "factor_1_00": {
+   "budget_factor": 1.0,
+   "expected_hits_per_bucket": 100.0,
+   "stat_null_mean": 7.0015277380354615,
+   "false_positive_rate": 0.0507,
+   "power_single_bucket_30pct": 0.4645,
+   "threshold_chi2_df7_alpha05": 14.046505079464321
+  },
+  "factor_2_25": {
+   "budget_factor": 2.25,
+   "expected_hits_per_bucket": 225.0,
+   "stat_null_mean": 7.000943029065376,
+   "false_positive_rate": 0.0493,
+   "power_single_bucket_30pct": 0.8447,
+   "threshold_chi2_df7_alpha05": 14.046505079464321
+  },
+  "hypothesis": "单桶 hits 上偏 30%（双侧检验，方向不预设，omnibus chi2 df=7）",
+  "multiplicity": "S3-B 为单一 omnibus 检验，8 桶之间不做多重比较；整体 S3 判定按 §联合通过概率 报告"
+ },
+ "joint": {
+  "experiments": 2000,
+  "seed": 2026120204,
+  "pass_prob_criteria_1_2_3_joint": 0.879,
+  "pass_prob_criterion_4": 0.9507,
+  "overall_pass_prob_true_model_estimate": 0.8356652999999999,
+  "note": "四条判据各自 α=0.05 层面的控制导致真模型下整轮 S3 通过概率显著低于 95%，须在论文中明确写明"
+ }
+}

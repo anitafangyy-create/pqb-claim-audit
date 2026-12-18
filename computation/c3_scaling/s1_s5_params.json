@@ -1,0 +1,406 @@
+{
+  "spec": "PQB C3 S1-S5 experiment specification",
+  "version": "1.2",
+  "supersedes": "1.1",
+  "status": "signed-candidate; S1/S2 authorized, S3-S5 pending",
+  "revision_basis": "用户对 v1.0 四项判断的逐条审查",
+  "changelog": [
+    {
+      "id": "R1",
+      "issue": "前缀门与 DER 结论未分离",
+      "fix": "新增 claim_boundary，措辞改为验证通用随机搜索成本模型"
+    },
+    {
+      "id": "R2",
+      "issue": "lambda=m*p 非精确批次概率",
+      "fix": "改用精确 q_m(k)=1-(1-p)^m；新增 work_units 表；补逐档校正量"
+    },
+    {
+      "id": "R3",
+      "issue": "KS 不足以证明独立；25 次功效不足",
+      "fix": "拆边际/联合双层检验；repeats 25->100；新增 S3-B 条件命中率检验"
+    },
+    {
+      "id": "R4",
+      "issue": "S5 只报斜率；3x2^45.4259 有前提",
+      "fix": "逐次哈希/中位数/区间入字段；新增 3 条引用前提"
+    },
+    {
+      "id": "R5",
+      "issue": "2^24 mod 12 = 4，尾批未定义",
+      "fix": "完整批 + 尾批规则：E[hits_batch]=NB*q12+q_tail"
+    },
+    {
+      "id": "R6",
+      "issue": "几何为离散分布，连续 KS p 值不适用",
+      "fix": "离散 KS 精确检验 + 参数化 MC 校准(20000, seed 20261202)"
+    },
+    {
+      "id": "R7",
+      "issue": "m 校正数量级",
+      "fix": "45.4259 bit 处相对校正 1.2e-13，对数增量 1.7e-13 bit"
+    },
+    {
+      "id": "R8",
+      "issue": "预映像 34B 使 SHA-256 变两块，吞吐腰斩",
+      "fix": "固定 32B：02|nonce8|salt22|variant1，salt=16B ASCII+6B 零"
+    }
+  ],
+  "predicate": {
+    "type": "byte_aligned_prefix_gate",
+    "definition": "digest[0:k/8] == T_k; p_k = 2^-k; k 为 8 的倍数",
+    "digest": "SHA256(0x02 || nonce_le8 || salt22 || variant1B) = 32 字节单块",
+    "salt": "PQB-C3-S1S5-2026 (16B ASCII) + 6B 零填充 = 22B",
+    "not_equal_to_v1": "v1 为 strict DER 谓词 2^-45.4259；本门与 DER 不同族，只验证模型形式",
+    "layout_bytes": 32,
+    "target_source": "SHA256(\"PQB-C3-S1S5-target\") 前缀",
+    "target_bytes": {
+      "8": "fe",
+      "16": "feff",
+      "24": "feff1f",
+      "32": "feff1fdf",
+      "40": "feff1fdfa4"
+    }
+  },
+  "work_units": {
+    "hash_evaluation": "一次 SHA-256，一个候选编码 -> 一个 digest -> 一次谓词判定",
+    "nonce_batch": "一个 nonce 派生 m 个不同编码/m 个不同 digest；批内全跑，命中不提前退出",
+    "m": "独立哈希机会个数（不同输入、不同 digest）；v1 中来自同一 EC 点 x 编码族，买的是 EC 经济性",
+    "batch_success_probability": "精确 q_m(k)=1-(1-2^-k)^m；lambda=m*p 仅近似，误差 -C(m,2)p^2+O(p^3)",
+    "wall_seconds": "实际墙钟，含终批未使用计算",
+    "expected_cost": "E[batch]=1/q_m; E[hash]=m/q_m = (1/p)(1+(m-1)p/2+O(p^2))",
+    "tail_rule": {
+      "n_full_batches": 1398101,
+      "tail_hashes": 4,
+      "formula": "E[hits_batch] = n_full*q_m(k) + q_tail(k); q_tail 用 m=tail_hashes",
+      "forbidden": [
+        "丢弃尾批",
+        "尾批按 m=12 计"
+      ]
+    }
+  },
+  "batch_probability_table": [
+    {
+      "k": 8,
+      "m": 12,
+      "p": 0.00390625,
+      "m_over_p": 0.046875,
+      "q_exact": 0.045880918409605065,
+      "corr_ppm": 21667,
+      "one_over_p": 256.0,
+      "m_over_q": 261.5466389070326
+    },
+    {
+      "k": 16,
+      "m": 12,
+      "p": 1.52587890625e-05,
+      "m_over_p": 0.00018310546875,
+      "q_exact": 0.00018309010270911585,
+      "corr_ppm": 84,
+      "one_over_p": 65536.0,
+      "m_over_q": 65541.50018182569
+    },
+    {
+      "k": 24,
+      "m": 12,
+      "p": 5.960464477539063e-08,
+      "m_over_p": 7.152557373046875e-07,
+      "q_exact": 7.152555028255847e-07,
+      "corr_ppm": 0,
+      "one_over_p": 16777216.0,
+      "m_over_q": 16777221.500001803
+    },
+    {
+      "k": 32,
+      "m": 12,
+      "p": 2.3283064365386963e-10,
+      "m_over_p": 2.7939677238464355e-09,
+      "q_exact": 2.7939677238464355e-09,
+      "corr_ppm": 0,
+      "one_over_p": 4294967296.0,
+      "m_over_q": 4294967296.0
+    },
+    {
+      "k": 40,
+      "m": 12,
+      "p": 9.094947017729282e-13,
+      "m_over_p": 1.0913936421275139e-11,
+      "q_exact": 1.0913936421275139e-11,
+      "corr_ppm": 0,
+      "one_over_p": 1099511627776.0,
+      "m_over_q": 1099511627776.0
+    }
+  ],
+  "statistics": {
+    "alpha_primary": 0.01,
+    "primary_test": "exact two-sided Poisson",
+    "alpha_correlation": 0.0333,
+    "correlation_correction": "Bonferroni over 3 pairs",
+    "ci": "exact Poisson 99%",
+    "fit": "WLS on log2(hashes/hit) vs k, weights 1/Var(p_hat)",
+    "budget_unit": "hashes (not seconds)",
+    "repeats_S3": 100,
+    "power_S3": "detects |rho|>=0.30 at alpha=0.0333, power~0.8; |rho|<0.30 recorded as not-detected, not excluded",
+    "tests": [
+      "marginal: KS on inter-hit gaps vs geometric/exp",
+      "joint: pairwise Spearman, Bonferroni",
+      "additivity: median total vs sum m_i/q_{m_i} within 10%",
+      "S3-B: chi-square over 8 buckets, df=7"
+    ],
+    "ks_method": "exact discrete KS on geometric null, plus parametric Monte Carlo calibration (20000 reps, seed 20261202); MC wins on disagreement",
+    "note_counts": "hits_digest 与 hits_batch 是不同统计量的期望，不得当作两个独立观测"
+  },
+  "bands": {
+    "S1": {
+      "k": 8,
+      "m": 12,
+      "budget_hashes": 16777216,
+      "checks": [
+        "两次运行稳定哈希一致",
+        "命中全数 CPU 复算 0 mismatch",
+        "2^20 未命中样本零漏报"
+      ]
+    },
+    "S2": {
+      "sub": [
+        {
+          "id": "S2a",
+          "purpose": "discriminate exact q_m vs m*p approximation",
+          "k": 8,
+          "m": 12,
+          "budget_hashes": 0,
+          "shares_run_with": "S1"
+        },
+        {
+          "id": "S2b",
+          "purpose": "probability model at moderate difficulty",
+          "k": 16,
+          "m": 12,
+          "budget_hashes": 16777216
+        }
+      ]
+    },
+    "S3": {
+      "k": [
+        16,
+        24,
+        32
+      ],
+      "m": [
+        6,
+        12,
+        4
+      ],
+      "repeats": 100,
+      "sub": [
+        {
+          "id": "S3-A",
+          "purpose": "domain-separated streams: additivity + independence machinery"
+        },
+        {
+          "id": "S3-B",
+          "purpose": "solution-conditioned hit rate diagnostic",
+          "k": 24,
+          "m": 12,
+          "buckets": 8,
+          "hits_per_bucket": 100
+        }
+      ]
+    },
+    "S4": {
+      "k": [
+        8,
+        16,
+        24,
+        32
+      ],
+      "m": 12,
+      "hits_per_band": 100
+    },
+    "S5": {
+      "k": 40,
+      "m": 12,
+      "budget_hashes": 8796093022208,
+      "required_reporting": [
+        "per-hit hash counts (8 values)",
+        "mean",
+        "median",
+        "bootstrap 99% CI",
+        "model prediction",
+        "refit slope",
+        "explicit statement of what slope does NOT prove"
+      ]
+    }
+  },
+  "band_numbers": {
+    "S1": {
+      "k": 8,
+      "m": 12,
+      "n_batches": 1398101,
+      "tail_hashes": 4,
+      "tail_q": 0.015533685451373458,
+      "q_exact": 0.045880918409605065,
+      "q_tail": 0.015533685451373458,
+      "expected_hits_digest": 65536.0,
+      "expected_hits_batch": 64146.1734430727,
+      "expected_hits_batch_mp": 65535.99990868545,
+      "expected_batches": 1398101,
+      "lambda_approx": 0.046875,
+      "wall_s": 0.0028,
+      "multi_hit_batches_pred": 1371.812399240768
+    },
+    "S2a": {
+      "k": 8,
+      "m": 12,
+      "n_batches": 1398101,
+      "tail_hashes": 4,
+      "tail_q": 0.015533685451373458,
+      "q_exact": 0.045880918409605065,
+      "q_tail": 0.015533685451373458,
+      "expected_hits_digest": 65536.0,
+      "expected_hits_batch": 64146.1734430727,
+      "expected_hits_batch_mp": 65535.99990868545,
+      "expected_batches": 1398101,
+      "lambda_approx": 0.046875,
+      "wall_s": 0.0023
+    },
+    "S2b": {
+      "k": 16,
+      "m": 12,
+      "n_batches": 1398101,
+      "tail_hashes": 4,
+      "tail_q": 6.103375928034893e-05,
+      "q_exact": 0.00018309010270911585,
+      "q_tail": 6.103375928034893e-05,
+      "expected_hits_digest": 256.0,
+      "expected_hits_batch": 255.97851672147686,
+      "expected_hits_batch_mp": 255.99999999860302,
+      "expected_batches": 1398101,
+      "lambda_approx": 0.00018310546875,
+      "wall_s": 0.0028
+    },
+    "S3": {
+      "per_solve_hashes": 4311810048,
+      "repeats": 100,
+      "budget_hashes": 431181004800,
+      "per_stage": [
+        [
+          16,
+          6,
+          65536,
+          9.154924198639947e-05,
+          21845
+        ],
+        [
+          24,
+          12,
+          16777216,
+          7.152555028255847e-07,
+          5592405
+        ],
+        [
+          32,
+          4,
+          4294967296,
+          9.313225746154785e-10,
+          1431655765
+        ]
+      ],
+      "wall_s": 73.1,
+      "wall_S3B_s": 2.28
+    },
+    "S4": {
+      "per_k": [
+        [
+          8,
+          25600,
+          0.0
+        ],
+        [
+          16,
+          6553600,
+          0.001
+        ],
+        [
+          24,
+          1677721600,
+          0.23
+        ],
+        [
+          32,
+          429496729600,
+          58.924
+        ]
+      ],
+      "budget_hashes": 431181030400,
+      "wall_s": 73.1
+    },
+    "S5": {
+      "k": 40,
+      "m": 12,
+      "budget_hashes": 8796093022208,
+      "expected_hits_digest": 8.0,
+      "expected_hits_batch": 8.0,
+      "q_exact": 1.0913936421275139e-11,
+      "lambda_approx": 1.0913936421275139e-11,
+      "expected_batches": 733007751850.6666,
+      "wall_s": 1491.6
+    }
+  },
+  "claim_boundary": {
+    "S1_S5_supports": [
+      "随机搜索成本模型形式",
+      "阶段成本组合",
+      "实现吞吐与统计行为"
+    ],
+    "S1_S5_does_not_support": [
+      "DER 谓词本身的安全性"
+    ],
+    "E1_1_supports": [
+      "DER 谓词概率与解析边界"
+    ],
+    "E1_1_does_not_support": [
+      "多阶段攻击的统计独立性"
+    ],
+    "forbidden_sentence": "S1-S5 实证验证了 PQB 的 DER 攻击复杂度"
+  },
+  "mapping_to_v1": {
+    "given_not_estimated": "p_v1 = 2^-45.4259 (E1.1 精确枚举)",
+    "cost_formula_conditions": [
+      "三阶段谓词同概率（E1.1 已证）",
+      "三阶段顺序独立搜索（S3 通过且 S3-B 未检出耦合）",
+      "m 差异按精确 q_m 处理；45.4 bit 处校正 ~1e-14，报告精度内为零"
+    ],
+    "model_trials_log2": 47.011,
+    "published_trials_log2": 47.198,
+    "not_extrapolated": [
+      "Grover/量子成本 64.054 bit",
+      "DER 解析细节",
+      "policy 折扣 F4/F5",
+      "verify-form 变体"
+    ],
+    "correction_relative_at_45_4259": 1.16e-13,
+    "correction_bit_at_45_4259": 1.679e-13
+  },
+  "gpu": {
+    "device": "NVIDIA GeForce RTX 4080 SUPER",
+    "sm": "8.9",
+    "sms": 80,
+    "driver": "595.71.05",
+    "cuda": "13.0.88",
+    "throughput_ghs": 7.289,
+    "note": "吞吐仅用于哈希量->墙钟换算；不等于密码学复杂度，也不是 Grover 成本",
+    "throughput_ghs_c3_kernel": 5.8972,
+    "throughput_note": "7.289 为单哈希粗扫上限；S1/S2 kernel(m=12) 实测 5.90，S5 预算按后者折算"
+  },
+  "total": {
+    "budget_hashes": 9671910384640,
+    "wall_s": 1640.1,
+    "minutes": 27.3,
+    "basis": "32B 预映像 + 实测 c3 kernel 5.8972 GH/s（非 7.289 单哈希上限）"
+  },
+  "salt_registry": {
+    "primary": "PQB-C3-S1S5-2026 (16B ASCII) + 6B 零填充 = 22B",
+    "replication_k16": "5051422d43332d5245504c2d32363032000000000000"
+  }
+}

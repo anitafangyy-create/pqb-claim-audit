@@ -1,0 +1,13 @@
+{
+  "_说明": "模板，不是证据。填入真实内容后另存为 results/s5_container_lifecycle_evidence.json；三项布尔保持 false 时冻结工具会以 REFUSED_CONTAINER_LIFECYCLE_UNVERIFIED 拒绝。",
+  "reclaim_policy": "",
+  "idle_suspend_policy": "",
+  "max_runtime_policy": "",
+  "lifecycle_policy_verified": false,
+  "persistent_storage_path": "",
+  "persistent_storage_verified": false,
+  "checkpoint_restore_verified": false,
+  "evidence_source": "",
+  "verified_by": "",
+  "verified_at_utc": ""
+}

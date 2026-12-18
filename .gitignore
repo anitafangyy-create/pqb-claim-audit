@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# LaTeX build residue. Note: *.log and *.out are NOT ignored — the run records in
+# measurement/ include termination.log, sampler.log and *.out, and those are evidence.
+*.aux
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Regenerated during checks
+measurement/04_checks/*.tmp
+measurement/03_scripts/fig*.png
+measurement/03_scripts/fig*.pdf
+measurement/03_scripts/ga_*.png
+measurement/03_scripts/ga_*.pdf
+measurement/03_scripts/data_fig*.csv

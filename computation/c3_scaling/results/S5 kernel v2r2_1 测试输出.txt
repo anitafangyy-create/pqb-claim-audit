@@ -1,0 +1,52 @@
+S5 kernel R2.2.1 测试输出   2026-12-08T08:32:37Z   RTX 4080 SUPER / sm_89
+
+== 1. SHA-256 测试向量 ==
+msgA_sha256=630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd
+msgB_sha256=a5e09433489eef6ef8ff2d54856e25f1561973db948f52da10bf19bbb14a1ecf
+   hashlib 参考: 630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd / a5e09433489eef6ef8ff2d54856e25f1561973db948f52da10bf19bbb14a1ecf
+
+== 2. 语义探针 k=8 n=65536 cap=4096，第 1 次（probe_run_1）==
+{"k": 8, "m": 12, "nbytes": 1, "start": 0, "n": 65536, "hits_total": 2992, "hits_saved": 2992, "hits_dropped": 0, "hashes_nominal": 786432, "hashes_actual": 770142, "hashes_saved": 16290, "cap": 4096, "waves": 1, "kernel_elapsed_s": 0.000445, "scan_wall_elapsed_s": 0.001027, "ghs_kernel_actual": 1.729941}
+
+== 3. 同一探针第 2 次（probe_run_2）==
+probe_run_1: kernel_elapsed_s=0.000445 scan_wall_elapsed_s=0.001027 ghs_kernel_actual=1.729941
+probe_run_2: kernel_elapsed_s=0.000465 scan_wall_elapsed_s=0.001042 ghs_kernel_actual=1.656590
+两次 hits_total/hashes_actual/hashes_saved/索引相同: True
+nominal 786432 actual+saved 786432 saved==Σ(11-v): True
+
+== 4. hashlib 逐条复核 first_hit_variant ==
+不一致条目: 0 | 索引严格递增: True
+
+== 5. 截断（cap=8，单 wave / 4 wave）==
+单 wave cap=8 : total 2992 saved 8 dropped 2984 waves 1
+4 wave cap=8 : total 2992 saved 8 dropped 2984 waves 4
+
+== 6. 参数检查（均应 exit=2）==
+wave=0         -> exit=2 : integer 0 out of range [1,18446744073709551615]
+nbytes=9       -> exit=2 : integer 9 out of range [1,8]
+m=300          -> exit=2 : integer 300 out of range [1,256]
+尾随字符 12x    -> exit=2 : bad integer (non-digit char 'x'): 12x
+负数 -1        -> exit=2 : bad integer (non-digit char '-'): -1
+前导空白 ' 12'  -> exit=2 : bad integer (non-digit char ' '):  12
+K-004 NBATCH=2000000000000000000 -> exit=2 : NBATCH*M overflows unsigned long long: NBATCH=2000000000000000000 M=12 (allowed max 1537228672809129301)
+
+== 7. M=1 循环边界（K-004b：不得重复扫描、必须终止）==
+M=1 单 wave n=2^24 exit=0
+M=1 16 wave n=2^24 exit=0
+M=1 单 wave n=2^24: n=16777216 hits_total=65817 saved=4096 dropped=61721 nominal=16777216 actual=16777216 waves=1
+M=1 16 wave n=2^24: n=16777216 hits_total=65817 saved=4096 dropped=61721 nominal=16777216 actual=16777216 waves=16
+M=1 单 wave n=2^16: n=65536 hits_total=245 saved=245 dropped=0 nominal=65536 actual=65536 waves=1 | hashlib 计数 245 一致=True
+
+== 8. k=40 n=2^30 计时与预期命中数 ==
+k=40 m=12 n=1073741824 hits=0 actual=12884901888 saved=0
+kernel_elapsed_s=2.047449 scan_wall_elapsed_s=2.047662 ghs_kernel_actual=6.29315
+q_m(exact)=1.09139364212751389e-11 lambda=B*q_m=0.01171875 P(X=0)=0.988350
+
+== 9. 计数开销：v1 与 v2r2_1 各 5 次交替（k=40 n=2^30）==
+v1      : raw=2.0190 2.0230 2.0370 2.0430 2.0430 | mean=2.0330 median=2.0370 sd=0.0113 IQR=0.0200
+v2r2_1  : raw=2.0514 2.0605 2.0659 2.0787 2.0767 | mean=2.0666 median=2.0659 sd=0.0114 IQR=0.0162
+均值差: +0.0336 s = +1.65%
+
+== 10. 哈希 ==
+ca113617a497b3af3cdb36df762329f7091bd955f3216d2cf6f0b944d3249fe7  s5_budget_v2r2_1.cu
+e05020ae32302a4d559aad317da44732f784d1d3cc04adbe1b25c2478f106757  s5_budget_v2r2_1

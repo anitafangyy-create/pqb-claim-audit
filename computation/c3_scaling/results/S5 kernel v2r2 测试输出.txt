@@ -1,0 +1,42 @@
+S5 kernel R2.2 测试输出   2026-12-08T08:19:03Z   RTX 4080 SUPER / sm_89
+
+== 1. SHA-256 测试向量 ==
+msgA_sha256=630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd
+msgB_sha256=a5e09433489eef6ef8ff2d54856e25f1561973db948f52da10bf19bbb14a1ecf
+   hashlib 参考: 630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd / a5e09433489eef6ef8ff2d54856e25f1561973db948f52da10bf19bbb14a1ecf
+
+== 2. 语义探针 k=8 n=65536 cap=4096，第 1 次（probe_run_1）==
+{"k": 8, "m": 12, "nbytes": 1, "start": 0, "n": 65536, "hits_total": 2992, "hits_saved": 2992, "hits_dropped": 0, "hashes_nominal": 786432, "hashes_actual": 770142, "hashes_saved": 16290, "cap": 4096, "waves": 1, "kernel_elapsed_s": 0.000448, "scan_wall_elapsed_s": 0.001026, "ghs_kernel_actual": 1.717717}
+
+== 3. 同一探针第 2 次（probe_run_2，独立进程，用于区分计时）==
+probe_run_1: kernel_elapsed_s=0.000448 scan_wall_elapsed_s=0.001026 ghs_kernel_actual=1.717717
+probe_run_2: kernel_elapsed_s=0.000436 scan_wall_elapsed_s=0.001031 ghs_kernel_actual=1.764568
+两次 hits_total/hashes_actual/hashes_saved 相同: True
+nominal 786432 actual+saved 786432 saved==Σ(11-v): True
+
+== 4. 计数一致性与 v1 索引对照 ==
+hashlib 逐条复核 first_hit_variant 不一致: 0
+start = 0 | n = 65536 | 索引严格递增: True
+
+== 5. 截断（cap=8，单 wave / 4 wave）==
+单 wave cap=8 : total 2992 saved 8 dropped 2984 waves 1
+4 wave cap=8 : total 2992 saved 8 dropped 2984 waves 4
+
+== 6. 参数检查（均应 exit=2）==
+wave=0        -> exit=2 : integer 0 out of range [1,18446744073709551615]
+nbytes=9      -> exit=2 : integer 9 out of range [1,8]
+m=300         -> exit=2 : integer 300 out of range [1,256]
+尾随字符 12x   -> exit=2 : bad integer (non-digit char 'x'): 12x
+负数 -1       -> exit=2 : bad integer (non-digit char '-'): -1
+前导空白 ' 12' -> exit=2 : bad integer (non-digit char ' '):  12
+K-004 NBATCH=2000000000000000000 -> exit=2 : NBATCH*M overflows unsigned long long: NBATCH=2000000000000000000 M=12 (allowed max 1537228672809129301)
+
+== 7. 时钟字段语义（k=40 n=2^30）==
+k=40 m=12 nbytes=5 n=1073741824 target=feff1fdfa4 salt=50514243533542323830000000000000000000000000
+kernel_elapsed_s=2.043569 scan_wall_elapsed_s=2.0438 ghs_kernel_actual=6.305097 actual=12884901888 nominal=12884901888
+hashes_actual/nominal = 1.0
+字段表: ['cap', 'first_hit_variant', 'ghs_kernel_actual', 'hashes_actual', 'hashes_nominal', 'hashes_saved', 'hits_dropped', 'hits_saved', 'hits_total', 'indices', 'k', 'kernel_elapsed_s', 'lambda_model', 'lambda_variant_level', 'm', 'n', 'nbytes', 'q_m', 'salt_hex', 'scan_wall_elapsed_s', 'start', 'target_hex', 'waves']
+
+== 8. 哈希 ==
+b7208e9cc5782c62b891815f6c950f1def1b39778815c88b0293d8f93a06863f  s5_budget_v2r2.cu
+1b0eff47e449909422e669b016c8e895eea24342b0e76442fc7fcaa92ceeac64  s5_budget_v2r2

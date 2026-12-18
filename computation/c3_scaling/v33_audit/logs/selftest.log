@@ -1,0 +1,40 @@
+s5_freeze_v3_3_selftest  工具=<workspace>/c3_scaling/s5_freeze_v3_4.py
+工作目录=/var/folders/b5/p365zs9s38l0n4qg311r49700000gn/T/s5v33_self_sz3dj01b
+PASS  S01 无子命令被拒
+PASS  S02 顶层 --root 写法被拒
+PASS  S03 空目录 status 为 CLEAN/NONE
+PASS  S04 commit 缺 --txn-id
+PASS  S05 bind-seal 缺候选哈希
+PASS  S06 commit 缺外部哈希
+PASS  S07 参数哈希格式
+PASS  S08 重复键 JSON
+PASS  S09 results 不存在
+PASS  S10 意图日志符号链接
+PASS  S11 意图日志硬链接
+PASS  S12 终态日志倒序
+PASS  S13 绑定候选跨事务重复
+PASS  S14 锚定记录末尾换行
+PASS  S15 锚定行非规范编码
+PASS  S16 锚定行哈希非十六进制
+PASS  S17 锚定行冻结时间倒退
+PASS  S18 锚定行冻结时间相等可接受
+PASS  S19 绑定候选与意图不符
+PASS  S20 绑定时间早于意图
+PASS  S21 绑定候选被其他事务认领
+PASS  S22 意图日志倒序
+PASS  S23 终态 candidate/sealed 等式
+PASS  S24 ABANDONED 不得带 SEAL 字段
+PASS  S25 AFTER_SEAL 判定
+PASS  S26 绑定后 SEAL 被替换
+PASS  S27 AFTER_ANCHOR 判定
+PASS  S28 锚定行生命周期字段被改
+PASS  S29 AFTER_SEAL 禁止 abandon
+PASS  S30 绑定拒绝错误候选
+PASS  S31 绑定拒绝重复绑定
+PASS  S32 绑定成功写一条
+PASS  S33 共享锁遇独占锁
+PASS  S34 probe_platform 返回证据
+PASS  S35 序号 2 固定基准
+PASS  S36 status 输出段落完整
+
+通过 36 / 36，失败 0

@@ -1,0 +1,10 @@
+acceptance region = [27, 45]  (lambda0=32.000000, delta=1.0, alpha=0.01)
+  X=26   expect=FAIL got=FAIL  OK
+  X=27   expect=PASS got=PASS  OK
+  X=45   expect=PASS got=PASS  OK
+  X=46   expect=FAIL got=FAIL  OK
+  X=0    expect=FAIL got=FAIL  OK
+  region-vs-TOST consistency: OK
+  strict-mode refusal on mismatched input: OK (exit=3)
+  refused record archived to results/s5_result.selftest_refused.json
+SELFTEST PASS

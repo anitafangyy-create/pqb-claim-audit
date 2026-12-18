@@ -1,0 +1,34 @@
+[
+  {
+    "source": "main-7bad128d9968b6256977061ea896b838fd2564a51d1dd6ecc9c95bc4c0d66788.hex",
+    "txid": "115cdf021166726151427396eee9b972030a4d9a658038fcbbc638bdca5bdccf",
+    "vout": 0,
+    "amount_sat": 17730,
+    "script_sha256": "94ff13a690e817e765afdce95739ed280166b924c229ddc654df8d98c6cc64fe",
+    "bytes": 4696
+  },
+  {
+    "source": "pqb-lock-real-puzzles.hex",
+    "txid": null,
+    "vout": null,
+    "amount_sat": null,
+    "script_sha256": "681f9f591465b1c0e8d358153891d5e853fa7dc62fc99b653aea06495bd61430",
+    "bytes": 4696
+  },
+  {
+    "source": "regtest-d6ac5e288bdcd050c0f5e8436fe331c45318f68cdb364ad41ffbdd7dca5f6ba2.hex",
+    "txid": "bccb791332e8619ba0032784e5b0550185d965a6aafe4bb7d215ffc0aa856b9a",
+    "vout": 0,
+    "amount_sat": 100000,
+    "script_sha256": "b843a675e955f55c607003f7eb5e6b9479d71941958298e3fe4aa4670066d407",
+    "bytes": 4696
+  },
+  {
+    "source": "testnet4-cab358a3d8b08341ebaf38172b09e0f0d95c8d696c7668e48a80bdac1f55f900.hex",
+    "txid": "db75a1535dfa4423f084a69e538f0ef9b98dcb64e045095becf7bcc0872e0b14",
+    "vout": 0,
+    "amount_sat": 15480,
+    "script_sha256": "45305de8efba1a6e87d9fea7eaff7d1d533de9600bb0cc8b377a9b94b350d9de",
+    "bytes": 4696
+  }
+]

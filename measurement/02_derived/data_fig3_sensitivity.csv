@@ -1,0 +1,6 @@
+variant,query_bits,delta_bits,anchoring,marker
+"Baseline m=(6,12,4)",64.054,0.000,implementation-adopted,filled circle
+m2: 4->12,63.261,-0.792,hypothetical,open triangle
+Every point encoded 4 ways (m x4/3),63.431,-0.623,hypothetical,open triangle
+DER-only with SINGLE filtering (x3/4),64.676,0.623,hypothetical,open triangle
+"STRICTENC rejects hybrid prefix (4,8,4)",64.639,0.585,"rule exists, applicability unconfirmed",open square

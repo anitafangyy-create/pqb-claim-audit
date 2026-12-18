@@ -1,0 +1,87 @@
+{
+  "collected_on": "autodl RTX 4080 SUPER container",
+  "files": {
+    "kernel_source": {
+      "file": "s5_budget.cu",
+      "sha256": "5b7ec9f69ea4231c6c20056335800e6921d2fad80adb4b236f9544144445f6e6",
+      "bytes": 8183
+    },
+    "kernel_binary": {
+      "file": "s5_budget",
+      "sha256": "3c134a01c4f88a565a53da2f0203738ff1e68cbce3bd122e93ce064915f51a54",
+      "bytes": 1004488
+    },
+    "cpu_verifier_source": {
+      "file": "s4_cpu_verify.c",
+      "sha256": "4a274ce08a615abc69de93151b94a1e3ab5b00db5d8035cce9df0899e3198990",
+      "bytes": 4768
+    },
+    "cpu_verifier_binary": {
+      "file": "s4_cpu_verify",
+      "sha256": "b87eabe3697dd25237c231d25e2cff4a179225aaf9fb6e1cf49fb8474cbc3195",
+      "bytes": 21152
+    },
+    "power_sim_source": {
+      "file": "s5_power_sim.py",
+      "sha256": "751a411fe7fef9f439d9f9e9518cfa9d34b7814fe5e21b9ed038681b21c66fb9",
+      "bytes": 8493
+    },
+    "power_sim_output": {
+      "file": "results/s5_power_sim.json",
+      "sha256": "c679ec55a2f82104d0a556a38f6ac00961f0d06050ec5c06d9fd725eb846010e",
+      "bytes": 33186
+    },
+    "prereg_builder": {
+      "file": "s5_prereg_build.py",
+      "sha256": "fe83702e3e74670c32f71cd91cfff7c25b6e74fec1acb46de18b6953ad6cbd46",
+      "bytes": 13912
+    },
+    "window_verifier": {
+      "file": "s5_verify_windows.py",
+      "sha256": "252a000405d6435ae1b1534d6afb6d767f611168f03e1a53efc9665e28031c3a",
+      "bytes": 3818
+    },
+    "smoke_script": {
+      "file": "s5_smoke.sh",
+      "sha256": "f1c72655977fe7203dc59e6a7a8e7143af6c0bc72a886b787b7543f17ac1eeb6",
+      "bytes": 2282
+    },
+    "frozen_params": {
+      "file": "s1_s5_params_v1.3.json",
+      "sha256": "0510ba981b394c13262b4e55c8cffbae2bb5daf00810a523073adbe247e25758",
+      "bytes": 11781
+    },
+    "equiv_lib": {
+      "file": "s5_equiv_lib.py",
+      "sha256": "f3654143646c0a3d518a01c27a98635eab69c0078b806882c304ae7c96ae95d2",
+      "bytes": 5526
+    },
+    "power_equiv_source": {
+      "file": "s5_power_equiv.py",
+      "sha256": "f8432e6b2ce3e4770a2e2f2a8cb1fe5a48ad717763e57f763c26effedc0e6baf",
+      "bytes": 8047
+    },
+    "power_equiv_output": {
+      "file": "results/s5_power_equiv.json",
+      "sha256": "859f49469085ae8b57ef9648850a015485cd2371eb9661147bd4f8a4c5b56498",
+      "bytes": 10311
+    },
+    "analyzer": {
+      "file": "s5_analyze.py",
+      "sha256": "5b8fe1aeb944a5305c0c5b65973ad475b047e012ef3719d5e591a846276002fe",
+      "bytes": 4602
+    },
+    "analyzer_selftest": {
+      "file": "s5_analyze_selftest.py",
+      "sha256": "67c9fdffb67def2d62171f7a687f8a7a071f22bf7a257270ea694e0e9c115da3",
+      "bytes": 2521
+    },
+    "prereg_final_builder": {
+      "file": "s5_prereg_final.py",
+      "sha256": "9a356e1a45b58a5730cbc3c8a0bbf48de791c394b5565cc81cb0fc3173dca44c",
+      "bytes": 12705
+    }
+  },
+  "compile_command": "/usr/local/cuda/bin/nvcc -O3 -std=c++17 -gencode arch=compute_89,code=sm_89 -o s5_budget s5_budget.cu",
+  "cpu_compile_command": "gcc -O3 -fopenmp -o s4_cpu_verify s4_cpu_verify.c"
+}

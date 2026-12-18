@@ -1,0 +1,19 @@
+{
+  "schema": "PQB-C3-S5-SEAL/1.0",
+  "sequence": 2,
+  "frozen_at_utc": "2026-12-07T06:04:49+00:00",
+  "frozen_at_local": "2026-12-07T14:04:49+08:00",
+  "prereg": "results/s5_prereg.json",
+  "prereg_sha256": "60f66c78cec3162e78c4774305bab6bcb9747873d42a11e2e57a1156c7f3d2a5",
+  "manifest": "results/s5_freeze_manifest.sha256",
+  "manifest_sha256": "6d1a2b9cdea15bc91db199f02b76e774a0821a9e103bba281510061717942a76",
+  "manifest_entries": 26,
+  "statement": "本 SEAL 绑定 prereg 与 manifest。执行前与分析前都必须重算两者哈希并与本文件比对；任一不符即停止，不得执行、不得出结论。",
+  "circularity": "manifest 不含本文件，故 manifest 哈希可写入本文件而不成环；本文件不被任何被冻结文件记录，链条有终点。",
+  "time_limit": "哈希只证明内容未变，不证明文件在某一时刻之前生成。需要时间证据时，另行留存可信时间戳或远程提交记录。",
+  "supersedes": {
+    "sequence": 1,
+    "manifest_sha256": "93b1c077683892a232975e34548522ae82de9b1f88078d1eb22f3f305a2fc6f9",
+    "note": "重建覆盖，旧值在此留档"
+  }
+}

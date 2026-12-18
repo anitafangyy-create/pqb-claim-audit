@@ -1,0 +1,27 @@
+[C1] freeze 在 SEAL 发布后被杀
+  PASS  SIGKILL 生效（rc=-9）
+  PASS  SEAL 已落盘
+  PASS  残局被识别为 AFTER_SEAL
+  PASS  尚未锚定，未被误报为 OK
+  PASS  续做 bind-seal 成功
+  PASS  续做 commit 成功
+  PASS  续做后目录 CLEAN/OK
+  PASS  锚定日志恰 1 行
+[C2] commit 在锚定行写入后被杀
+  PASS  SIGKILL 生效（rc=-9）
+  PASS  锚定行已写 1 行
+  PASS  终态尚未写入
+  PASS  残局被识别为 AFTER_ANCHOR
+  PASS  重跑 commit 成功（不要求重新 bind）
+  PASS  锚定行未被重复追加
+  PASS  终态恰 1 条 COMMITTED
+  PASS  续做后完整性 OK
+[C3] commit 在终态写入后被杀
+  PASS  SIGKILL 生效（rc=-9）
+  PASS  残局已处于已完成状态，无需续做
+  PASS  崩溃点之后的目录仍自洽
+  PASS  再次 commit 被拒（已有终态）
+  PASS  终态未被重复追加
+
+合计 21 项断言，FAIL 0，DEFECT 0
+CRASH ALL PASS

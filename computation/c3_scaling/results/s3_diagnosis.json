@@ -1,0 +1,54 @@
+{
+ "n": 100,
+ "stages": [
+  {
+   "stage": 1,
+   "expected_mean_batches": 10923.08334075076,
+   "observed_mean": 12053.44,
+   "rel_dev_pct": 10.348329532854683,
+   "z": 1.0348329532854683,
+   "p_mean_mc": 0.29975,
+   "null_pass_prob_at_10pct": 0.68315
+  },
+  {
+   "stage": 2,
+   "expected_mean_batches": 1398101.791666817,
+   "observed_mean": 1216647.6,
+   "rel_dev_pct": -12.97861091004591,
+   "z": -1.297861091004591,
+   "p_mean_mc": 0.18905,
+   "null_pass_prob_at_10pct": 0.68575
+  },
+  {
+   "stage": 3,
+   "expected_mean_batches": 1073741824.0,
+   "observed_mean": 962544405.8,
+   "rel_dev_pct": -10.35606658086181,
+   "z": -1.0356066580861811,
+   "p_mean_mc": 0.3001,
+   "null_pass_prob_at_10pct": 0.6831
+  }
+ ],
+ "additivity_diagnosis": {
+  "expected_total": 4311810056.000047,
+  "observed_median": 2621474391.0,
+  "observed_mean": 3864849705.39,
+  "median_rel_dev_pct": -39.20246121806504,
+  "mean_rel_dev_pct": -10.365956403577764,
+  "null_pass_prob_median_vs_sum_of_means_at_10pct": 0.02785,
+  "null_pass_prob_mean_vs_sum_of_means_at_10pct": 0.6917,
+  "note": "\u4e24\u79cd\u53e3\u5f84\u7684\u901a\u8fc7\u6982\u7387\u76f8\u540c\uff1a\u6a21\u62df\u91cf\u672c\u8eab\u5373\u6bcf\u94fe\u603b\u54c8\u5e0c\u7684\u5747\u503c\uff1bmedian \u7248\u672c\u9700\u53e6\u884c\u6a21\u62df",
+  "median_sim_null_mean": 3010059897.36815,
+  "mean_sim_null_mean": 4311511211.628331
+ },
+ "s3b_power": {
+  "threshold_df7_alpha05": 14.121741558442348,
+  "power_30pct_single_bucket": 0.60005,
+  "false_positive_rate": 0.0792
+ },
+ "spearman_floor_check": {
+  "n": 100,
+  "critical_rho_approx": 0.1946,
+  "power_at_rho_0.30": 0.8325
+ }
+}

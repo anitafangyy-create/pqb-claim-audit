@@ -1,0 +1,839 @@
+{
+  "schema": "PQB-C3-S5-PREREG/2.0",
+  "status": "FINAL_SUBMITTED_FOR_APPROVAL",
+  "execution_approved": false,
+  "S5_EXECUTION_APPROVED": "NOT ISSUED",
+  "generated_utc": "2026-12-07T06:04:49+00:00",
+  "approval_scope": "本轮批准的是设计方案，不是执行授权。执行须在审核冻结参数、统计判据、模拟校准与证据哈希后单独签发。",
+  "user_decisions": {
+    "hash_budget_bits": 45,
+    "lambda_target": 32,
+    "primary_criterion": "equivalence_TOST_exact_binomial_two_one_sided",
+    "delta_bits": 1.0,
+    "alpha_one_sided": 0.01,
+    "interval_coverage_two_sided": 0.98,
+    "acceptance_region": [
+      27,
+      45
+    ],
+    "s5b_point_fit": "appendix_only",
+    "S5_EXECUTION_APPROVED": "NOT ISSUED"
+  },
+  "frozen_params": {
+    "k": 40,
+    "m": 12,
+    "nbytes": 5,
+    "target_hex": "feff1fdfa4",
+    "target_derivation": "SHA256(\"PQB-C3-S1S5-target\")[:5]",
+    "salt_label": "PQBCS5B280",
+    "salt_hex": "50514243533542323830000000000000000000000000",
+    "salt_derivation": "10 字节 ASCII 标签 + 12 个 0x00",
+    "hash_budget": 35184372088832,
+    "batches": 2932031007402,
+    "hashes_actual": 35184372088824,
+    "hash_remainder": 8,
+    "q_m": 1.0913936421275139e-11,
+    "lambda_model": 31.999999999992724,
+    "delta_bits": 1.0,
+    "alpha_one_sided": 0.01,
+    "interval_coverage_two_sided": 0.98,
+    "preimage_bytes": 32
+  },
+  "sampling_model": {
+    "actual_distribution": "X ~ Binomial(B, q)，B 固定为 batches，每批 Bernoulli(q)",
+    "why_binomial": "正式运行固定总批次数 B：每批是否至少命中一个 variant 是一次 Bernoulli 试验，B 由预算 2^45 整除 m 得到、是常数，因此 Binomial(B,q) 是精确分布，Poisson(Bq) 只是 B 大、q 小时的近似。",
+    "primary_test": "精确 Binomial 两侧单尾（TOST），每侧 alpha=0.01",
+    "poisson_role": "闭式功效计算与交叉校验；判定不一致时程序必须拒绝出结论",
+    "acceptance_region_binom": {
+      "x_min": 27,
+      "x_max": 45
+    },
+    "acceptance_region_poisson": {
+      "x_min": 27,
+      "x_max": 45
+    },
+    "acceptance_regions_identical": true,
+    "pmf_max_rel_diff_k_le_120": 1.3001227801672754e-09,
+    "threshold_points": [
+      {
+        "x": 26,
+        "side": "high",
+        "p_binom": 0.013118562887323493,
+        "p_poisson": 0.013118562887549423,
+        "abs_diff": 2.2593038551121936e-13,
+        "margin_to_alpha": 0.0031185628873234925,
+        "margin_over_diff": 13803202611.578909
+      },
+      {
+        "x": 27,
+        "side": "high",
+        "p_binom": 0.00745892282932592,
+        "p_poisson": 0.007458922829480241,
+        "abs_diff": 1.5432100042289676e-13,
+        "margin_to_alpha": 0.00254107717067408,
+        "margin_over_diff": 16466178703.550304
+      },
+      {
+        "x": 45,
+        "side": "low",
+        "p_binom": 0.007804711912404989,
+        "p_poisson": 0.007804711912932311,
+        "abs_diff": 5.273221095891678e-13,
+        "margin_to_alpha": 0.002195288087595011,
+        "margin_over_diff": 4163087508.8953533
+      },
+      {
+        "x": 46,
+        "side": "low",
+        "p_binom": 0.011343562840492667,
+        "p_poisson": 0.01134356284118805,
+        "abs_diff": 6.953829873035389e-13,
+        "margin_to_alpha": 0.0013435628404926663,
+        "margin_over_diff": 1932119227.8553588
+      }
+    ],
+    "decision_implication": "两套接受集合相同，且四个判定阈值点上 Binomial 与 Poisson 的差值比该点到 alpha 的余量小 9 个数量级以上，模型选择不可能翻转任何一次判定。",
+    "side_tests": {
+      "H0_high": "Delta >= +1，上尾 p = P(X>=x | q0/2)；拒绝才排除「比模型贵 1 bit 以上」",
+      "H0_low": "Delta <= -1，下尾 p = P(X<=x | q0*2)；拒绝才排除「比模型便宜 1 bit 以上」",
+      "declare_equivalence": "两侧 p 同时 < alpha"
+    }
+  },
+  "estimator": {
+    "observable": "X = 至少命中一个 variant 的批数（kernel 每批命中即 break，故计批不计数）",
+    "point": "y_hat = log2(m*N/X); Delta_hat = y_hat - k",
+    "unit": "bit（每次命中的哈希数取 log2）",
+    "monotone": "Delta 关于 X 严格单调递减"
+  },
+  "jensen_bias_bits_at_model": 0.023165445720887464,
+  "jensen_bias_note": "E[Delta_hat] 在模型为真时不等于 0，而等于该值（log 变换的凸性偏倚）。它只影响点估计的读数，不影响检验的 size——判定直接对计数 X 做单尾概率比较，不经过 Delta_hat 的任何近似。",
+  "acceptance_region": {
+    "x_min": 27,
+    "x_max": 45,
+    "rule": "当且仅当 27 <= X <= 45 时宣判等价（等价于 TOST 两侧同时拒绝）",
+    "model": "精确 Binomial（主判据）",
+    "poisson_cross_check": {
+      "x_min": 27,
+      "x_max": 45,
+      "identical": true
+    },
+    "note": "该区间由 s5_equiv_lib.binom_pass_range 给出，与 s5_analyze.py 使用同一函数；Delta 关于 X 严格递减，故两侧单尾拒绝域等价于一个连续整数区间。"
+  },
+  "test_procedure": {
+    "steps": [
+      "1. 执行前跑 python3 s5_seal_check.py，冻结链不一致即停止，不得执行。",
+      "2. 单次固定预算扫描，跑满 batches 即停；命中只记录，不据此提前终止。",
+      "3. 取 X = 至少命中一个 variant 的批数（kernel 每批命中即 break，计批不计数）。",
+      "4. 主判据：精确 Binomial 两侧单尾。H0_high: Delta>=+1 的上尾 P(X>=x | q0/2)；H0_low: Delta<=-1 的下尾 P(X<=x | q0*2)；两侧 p 均 < 0.01 才宣判等价。",
+      "5. 交叉校验：Poisson 闭式给出同构的两侧判定，必须与 Binomial 一致；不一致则输出 REFUSED_MODEL_DISAGREEMENT，不出结论。",
+      "6. 紧凑写法：X 落在接受域 [x_min,x_max] 内即等价。区域与单尾检验由同一函数给出，程序另行断言两种写法同判，防实现漂移。"
+    ],
+    "point_estimate_is_not_the_test": "Delta_hat = log2(lambda_0/X) 与 Delta 区间只作报告读数。判定只用对计数 X 的单尾概率比较，因此 Jensen 偏倚（模型为真时 E[Delta_hat]=+0.0232 bit）不进入 size，也不进入判定。",
+    "ci_definition": "Delta 区间由 Binomial 精确反演得到：q_lo 解 P(X>=x|q_lo)=alpha，q_hi 解 P(X<=x|q_hi)=alpha，再经 Delta=log2(lambda_0/(B q)) 映射，故为精确等尾区间，不含正态近似。",
+    "no_normal_approximation": true,
+    "one_shot": true
+  },
+  "calibration": {
+    "rows": [
+      {
+        "label": "model exact (Delta=0, cost x1.00)",
+        "band": "in_band",
+        "cost_ratio_vs_model": 1.0,
+        "delta_true_bits": 0.0,
+        "lambda_true": 31.999999999992724,
+        "pass_prob_analytic_binom": 0.8228405472924086,
+        "pass_prob_analytic_poisson": 0.8228405472906031,
+        "pass_prob_mc": 0.823132,
+        "mc_se": 0.00038155695587421807,
+        "mc_hits": 823132,
+        "z": 0.7638511186975265,
+        "z_meaningful": true
+      },
+      {
+        "label": "cost x1.15 (Delta=+0.202)",
+        "band": "in_band",
+        "cost_ratio_vs_model": 1.15,
+        "delta_true_bits": 0.2016338611696504,
+        "lambda_true": 27.826086956515415,
+        "pass_prob_analytic_binom": 0.586638062726061,
+        "pass_prob_analytic_poisson": 0.5866380627253607,
+        "pass_prob_mc": 0.586707,
+        "mc_se": 0.0004924245080730649,
+        "mc_hits": 586707,
+        "z": 0.13999561924473708,
+        "z_meaningful": true
+      },
+      {
+        "label": "cost x1.30 (Delta=+0.379)",
+        "band": "in_band",
+        "cost_ratio_vs_model": 1.3,
+        "delta_true_bits": 0.37851162325372983,
+        "lambda_true": 24.615384615379018,
+        "pass_prob_analytic_binom": 0.341384558457554,
+        "pass_prob_analytic_poisson": 0.34138455845798266,
+        "pass_prob_mc": 0.341501,
+        "mc_se": 0.0004742131029389635,
+        "mc_hits": 341501,
+        "z": 0.24554686853725977,
+        "z_meaningful": true
+      },
+      {
+        "label": "Delta=+0.5 (cost x1.414)",
+        "band": "in_band",
+        "cost_ratio_vs_model": 1.4142135623730951,
+        "delta_true_bits": 0.5000000000000001,
+        "lambda_true": 22.627416997964374,
+        "pass_prob_analytic_binom": 0.20420476181477132,
+        "pass_prob_analytic_poisson": 0.20420476181556635,
+        "pass_prob_mc": 0.204601,
+        "mc_se": 0.00040340975545839243,
+        "mc_hits": 204601,
+        "z": 0.9822226157581224,
+        "z_meaningful": true
+      },
+      {
+        "label": "cost x1.50 (Delta=+0.585)",
+        "band": "in_band",
+        "cost_ratio_vs_model": 1.5,
+        "delta_true_bits": 0.5849625007211562,
+        "lambda_true": 21.333333333328483,
+        "pass_prob_analytic_binom": 0.13297947389260545,
+        "pass_prob_analytic_poisson": 0.13297947389342812,
+        "pass_prob_mc": 0.133117,
+        "mc_se": 0.0003397011396963513,
+        "mc_hits": 133117,
+        "z": 0.4048444097582212,
+        "z_meaningful": true
+      },
+      {
+        "label": "Delta=-0.5 (cost x0.707)",
+        "band": "in_band",
+        "cost_ratio_vs_model": 0.7071067811865475,
+        "delta_true_bits": -0.5000000000000001,
+        "lambda_true": 45.254833995928756,
+        "pass_prob_analytic_binom": 0.5230489655874536,
+        "pass_prob_analytic_poisson": 0.5230489655874839,
+        "pass_prob_mc": 0.52292,
+        "mc_se": 0.0004994743973418457,
+        "mc_hits": 522920,
+        "z": -0.25820259885173097,
+        "z_meaningful": true
+      },
+      {
+        "label": "cost x0.70 (Delta=-0.515)",
+        "band": "in_band",
+        "cost_ratio_vs_model": 0.7,
+        "delta_true_bits": -0.5145731728297583,
+        "lambda_true": 45.71428571427532,
+        "pass_prob_analytic_binom": 0.4961071704408866,
+        "pass_prob_analytic_poisson": 0.4961071704411422,
+        "pass_prob_mc": 0.495979,
+        "mc_se": 0.0004999838312975731,
+        "mc_hits": 495979,
+        "z": -0.2563491714401169,
+        "z_meaningful": true
+      },
+      {
+        "label": "Delta=+1.0 boundary (cost x2.0)",
+        "band": "boundary",
+        "cost_ratio_vs_model": 2.0,
+        "delta_true_bits": 1.0,
+        "lambda_true": 15.999999999996362,
+        "pass_prob_analytic_binom": 0.007458922073039109,
+        "pass_prob_analytic_poisson": 0.007458922073193319,
+        "pass_prob_mc": 0.007441,
+        "mc_se": 8.593969699155332e-05,
+        "mc_hits": 7441,
+        "z": -0.20854242761492459,
+        "z_meaningful": true
+      },
+      {
+        "label": "Delta=-1.0 boundary (cost x0.5)",
+        "band": "boundary",
+        "cost_ratio_vs_model": 0.5,
+        "delta_true_bits": -1.0,
+        "lambda_true": 63.99999999998545,
+        "pass_prob_analytic_binom": 0.0078046517330284835,
+        "pass_prob_analytic_poisson": 0.007804651733555791,
+        "pass_prob_mc": 0.007776,
+        "mc_se": 8.783811145510814e-05,
+        "mc_hits": 7776,
+        "z": -0.32618794454758715,
+        "z_meaningful": true
+      },
+      {
+        "label": "cost x2.5 (Delta=+1.322)",
+        "band": "out_of_band",
+        "cost_ratio_vs_model": 2.5,
+        "delta_true_bits": 1.3219280948873624,
+        "lambda_true": 12.79999999999709,
+        "pass_prob_analytic_binom": 0.00035879055170962015,
+        "pass_prob_analytic_poisson": 0.00035879055172161056,
+        "pass_prob_mc": 0.000387,
+        "mc_se": 1.9668508611483485e-05,
+        "mc_hits": 387,
+        "z": 1.4342443978650063,
+        "z_meaningful": true
+      },
+      {
+        "label": "Delta=+1.5",
+        "band": "out_of_band",
+        "cost_ratio_vs_model": 2.8284271247461903,
+        "delta_true_bits": 1.5,
+        "lambda_true": 11.313708498982187,
+        "pass_prob_analytic_binom": 5.194193437041417e-05,
+        "pass_prob_analytic_poisson": 5.194193437252359e-05,
+        "pass_prob_mc": 6.5e-05,
+        "mc_se": 8.061995720663712e-06,
+        "mc_hits": 65,
+        "z": 1.6197063459258212,
+        "z_meaningful": true
+      },
+      {
+        "label": "cost x3.0 (Delta=+1.585)",
+        "band": "out_of_band",
+        "cost_ratio_vs_model": 3.0,
+        "delta_true_bits": 1.584962500721156,
+        "lambda_true": 10.666666666664241,
+        "pass_prob_analytic_binom": 1.951943223033048e-05,
+        "pass_prob_analytic_poisson": 1.9519432231440703e-05,
+        "pass_prob_mc": 1.9e-05,
+        "mc_se": 4.358857533804013e-06,
+        "mc_hits": 19,
+        "z": -0.11916705840972189,
+        "z_meaningful": false
+      },
+      {
+        "label": "cost x4.0 (Delta=+2.0)",
+        "band": "out_of_band",
+        "cost_ratio_vs_model": 4.0,
+        "delta_true_bits": 2.0,
+        "lambda_true": 7.999999999998181,
+        "pass_prob_analytic_binom": 1.0374494197051831e-07,
+        "pass_prob_analytic_poisson": 1.0374494208154061e-07,
+        "pass_prob_mc": 0.0,
+        "mc_se": 1e-09,
+        "mc_hits": 0,
+        "z": null,
+        "z_meaningful": false
+      },
+      {
+        "label": "Delta=-1.5",
+        "band": "out_of_band",
+        "cost_ratio_vs_model": 0.35355339059327373,
+        "delta_true_bits": -1.5000000000000002,
+        "lambda_true": 90.50966799185751,
+        "pass_prob_analytic_binom": 9.027408963938775e-08,
+        "pass_prob_analytic_poisson": 9.027408967191628e-08,
+        "pass_prob_mc": 1e-06,
+        "mc_se": 9.999994999998751e-07,
+        "mc_hits": 1,
+        "z": 0.9097263652239085,
+        "z_meaningful": false
+      },
+      {
+        "label": "Delta=-2.0 (cost x0.25)",
+        "band": "out_of_band",
+        "cost_ratio_vs_model": 0.25,
+        "delta_true_bits": -2.0,
+        "lambda_true": 127.9999999999709,
+        "pass_prob_analytic_binom": 2.199609024625105e-17,
+        "pass_prob_analytic_poisson": 2.199609027225854e-17,
+        "pass_prob_mc": 0.0,
+        "mc_se": 1e-09,
+        "mc_hits": 0,
+        "z": null,
+        "z_meaningful": false
+      }
+    ],
+    "probability_tables": {
+      "in_band": {
+        "meaning": "真实 |Delta|<1，判等价属于正确判定，此表即功效曲线",
+        "rows": [
+          {
+            "label": "model exact (Delta=0, cost x1.00)",
+            "delta_true_bits": 0.0,
+            "cost_ratio_vs_model": 1.0,
+            "p_binom": 0.8228405472924086,
+            "p_poisson": 0.8228405472906031
+          },
+          {
+            "label": "cost x1.15 (Delta=+0.202)",
+            "delta_true_bits": 0.2016338611696504,
+            "cost_ratio_vs_model": 1.15,
+            "p_binom": 0.586638062726061,
+            "p_poisson": 0.5866380627253607
+          },
+          {
+            "label": "cost x1.30 (Delta=+0.379)",
+            "delta_true_bits": 0.37851162325372983,
+            "cost_ratio_vs_model": 1.3,
+            "p_binom": 0.341384558457554,
+            "p_poisson": 0.34138455845798266
+          },
+          {
+            "label": "Delta=+0.5 (cost x1.414)",
+            "delta_true_bits": 0.5000000000000001,
+            "cost_ratio_vs_model": 1.4142135623730951,
+            "p_binom": 0.20420476181477132,
+            "p_poisson": 0.20420476181556635
+          },
+          {
+            "label": "cost x1.50 (Delta=+0.585)",
+            "delta_true_bits": 0.5849625007211562,
+            "cost_ratio_vs_model": 1.5,
+            "p_binom": 0.13297947389260545,
+            "p_poisson": 0.13297947389342812
+          },
+          {
+            "label": "Delta=-0.5 (cost x0.707)",
+            "delta_true_bits": -0.5000000000000001,
+            "cost_ratio_vs_model": 0.7071067811865475,
+            "p_binom": 0.5230489655874536,
+            "p_poisson": 0.5230489655874839
+          },
+          {
+            "label": "cost x0.70 (Delta=-0.515)",
+            "delta_true_bits": -0.5145731728297583,
+            "cost_ratio_vs_model": 0.7,
+            "p_binom": 0.4961071704408866,
+            "p_poisson": 0.4961071704411422
+          }
+        ]
+      },
+      "boundary": {
+        "meaning": "真实 |Delta|=1，判等价即边界 size（名义第一类错误控制点）",
+        "rows": [
+          {
+            "label": "Delta=+1.0 boundary (cost x2.0)",
+            "delta_true_bits": 1.0,
+            "cost_ratio_vs_model": 2.0,
+            "p_binom": 0.007458922073039109,
+            "p_poisson": 0.007458922073193319
+          },
+          {
+            "label": "Delta=-1.0 boundary (cost x0.5)",
+            "delta_true_bits": -1.0,
+            "cost_ratio_vs_model": 0.5,
+            "p_binom": 0.0078046517330284835,
+            "p_poisson": 0.007804651733555791
+          }
+        ]
+      },
+      "out_of_band": {
+        "meaning": "真实 |Delta|>1，判等价即错误接受（漏检），这才是边界外误判率",
+        "rows": [
+          {
+            "label": "cost x2.5 (Delta=+1.322)",
+            "delta_true_bits": 1.3219280948873624,
+            "cost_ratio_vs_model": 2.5,
+            "p_binom": 0.00035879055170962015,
+            "p_poisson": 0.00035879055172161056
+          },
+          {
+            "label": "Delta=+1.5",
+            "delta_true_bits": 1.5,
+            "cost_ratio_vs_model": 2.8284271247461903,
+            "p_binom": 5.194193437041417e-05,
+            "p_poisson": 5.194193437252359e-05
+          },
+          {
+            "label": "cost x3.0 (Delta=+1.585)",
+            "delta_true_bits": 1.584962500721156,
+            "cost_ratio_vs_model": 3.0,
+            "p_binom": 1.951943223033048e-05,
+            "p_poisson": 1.9519432231440703e-05
+          },
+          {
+            "label": "cost x4.0 (Delta=+2.0)",
+            "delta_true_bits": 2.0,
+            "cost_ratio_vs_model": 4.0,
+            "p_binom": 1.0374494197051831e-07,
+            "p_poisson": 1.0374494208154061e-07
+          },
+          {
+            "label": "Delta=-1.5",
+            "delta_true_bits": -1.5000000000000002,
+            "cost_ratio_vs_model": 0.35355339059327373,
+            "p_binom": 9.027408963938775e-08,
+            "p_poisson": 9.027408967191628e-08
+          },
+          {
+            "label": "Delta=-2.0 (cost x0.25)",
+            "delta_true_bits": -2.0,
+            "cost_ratio_vs_model": 0.25,
+            "p_binom": 2.199609024625105e-17,
+            "p_poisson": 2.199609027225854e-17
+          }
+        ]
+      },
+      "label_erratum": "上一版把成本 x1.15 / x1.30 / x1.50 列在「边界外误判」，但三者 Delta=+0.202 / +0.379 / +0.585 都在 ±1 bit 区间内部，属于区间内正确判定概率。本表已归位，边界外概率单列于 out_of_band。"
+    },
+    "size_at_boundary": {
+      "+1.0 bit": 0.007458922073039109,
+      "-1.0 bit": 0.0078046517330284835,
+      "note": "TOST 的 size 由构造保证不超过每侧 alpha（离散分布下略小于 alpha）；此处为数值复核。"
+    },
+    "alpha_sensitivity": {
+      "0.005": {
+        "coverage_two_sided": 0.99,
+        "acceptance_region": {
+          "x_min": 28,
+          "x_max": 43
+        },
+        "pass_prob_at_model": 0.7584472947043547,
+        "size_at_+1bit": 0.004105055801450819,
+        "note": "0.025 对应旧草案的 95% 双侧口径（即 0.909 的来源），本预注册不采用"
+      },
+      "0.01": {
+        "coverage_two_sided": 0.98,
+        "acceptance_region": {
+          "x_min": 27,
+          "x_max": 45
+        },
+        "pass_prob_at_model": 0.8228405472924086,
+        "size_at_+1bit": 0.007458922073039109,
+        "note": "0.025 对应旧草案的 95% 双侧口径（即 0.909 的来源），本预注册不采用"
+      },
+      "0.025": {
+        "coverage_two_sided": 0.95,
+        "acceptance_region": {
+          "x_min": 25,
+          "x_max": 48
+        },
+        "pass_prob_at_model": 0.9087880220129642,
+        "size_at_+1bit": 0.022315477954388818,
+        "note": "0.025 对应旧草案的 95% 双侧口径（即 0.909 的来源），本预注册不采用"
+      }
+    },
+    "power_erratum": "草案称 2^45 在 delta=1.0 下模型真通过率 0.909：该数字在 95% 双侧（每侧 2.5%）口径下成立。本预注册采用 98% 双侧（每侧 1%），同一模型下功效为 0.8228。0.909 不删除，标注为非正式方案的功效结果，见审计日志 A-001。",
+    "mc": {
+      "engine": "几何间隔求和（精确 Binomial）+ numpy.binomial 对照",
+      "numpy_version": "2.5.3",
+      "sampling_model": "Binomial(batches, q_true)，与正式运行的抽样机制一致",
+      "primary_sampler": "几何间隔求和（精确，X=#{k:S_k<=N}）",
+      "secondary_sampler": "numpy.random.default_rng(PCG64).binomial（仅对照）",
+      "seed": 20261203,
+      "n_per_row": 1000000,
+      "rows": 15,
+      "note": "每行以同一 seed 各起一条独立流；引擎与版本已记录，同环境整段可复现。MC 只用于交叉验证解析值，正式判定以解析计算为准，MC 不构成独立统计证明。",
+      "resolution": "p<3e-6 的行 MC 基本无分辨率，改报单侧 95% 上限"
+    },
+    "mc_sampler_calibration": {
+      "model_row_lambda": 31.999999999992724,
+      "n": 1000000,
+      "seed": 20261203,
+      "bins": "k=0..80，每格期望>=20",
+      "geometric_sum": {
+        "chi2": 56.101550962591126,
+        "df": 44,
+        "crit_95": null,
+        "note": "每格期望>=20 才计入；df 约 44 时 95% 临界约 60.5"
+      },
+      "numpy_binomial": {
+        "chi2": 46.893313067803035,
+        "df": 44,
+        "crit_95": null,
+        "note": "每格期望>=20 才计入；df 约 44 时 95% 临界约 60.5"
+      },
+      "conclusion": "两者均通过卡方（df≈44，95% 临界≈60.5），故抽样分布确为 Binomial(N,q)。单次抽样中 numpy 版均值曾偏离 +0.011，但 20 种子 × 10^6 的重复对照显示两实现的均值差仅 −0.0019±0.0020（|z|<1），**不构成系统性偏差的证据**，详见 results/s5_sampler_bias.json。MC 主采样器仍取几何间隔求和：它在构造上逐分布等于 Binomial(N,q)，不依赖 numpy 在 n≈3e12 处内部选用哪种算法；numpy 版本保留为对照。"
+    },
+    "sampler_bias_check": {
+      "file": "results/s5_sampler_bias.json",
+      "sha256": "ee744d8fb2221ea42079a836bb35ffbed222372609a7b008febb7e3a6f8d7ff2",
+      "summary": {
+        "numpy_mean": 31.997816949999997,
+        "numpy_se": 0.0013768037976549003,
+        "numpy_z_vs_lambda": -1.5855926577521546,
+        "geom_mean": 31.999755299999993,
+        "geom_se": 0.0011297237671219608,
+        "geom_z_vs_lambda": -0.21660161523749233,
+        "paired_diff_mean": -0.0019383500000008879,
+        "paired_diff_se": 0.0020248197350240887,
+        "paired_diff_z": -0.9572950947052222
+      },
+      "chi2_pooled": {
+        "numpy": {
+          "chi2": 50.03506810235001,
+          "df": 52,
+          "expected_total": 20000000.0
+        },
+        "geom": {
+          "chi2": 49.90770909247419,
+          "df": 52,
+          "expected_total": 20000000.0
+        },
+        "note": "k=0..80，每格期望>=20 才计入；df 相同，两实现可直接比较"
+      },
+      "verdict": "两实现不可区分（|z|<3），不得声称任一实现有系统性偏差",
+      "note": "单次均值偏离不足以判定采样器有偏；本段用 20 种子 × 10^6 重复对照，配对均值差 |z|<1，两实现不可区分，故不声称任一实现有系统性偏差。"
+    },
+    "analytic_vs_mc": {
+      "primary": "解析（精确 Binomial 单尾概率）",
+      "mc_role": "交叉验证，允许 |diff| <= 3*se（或落在 0 命中上限内）",
+      "not_independent_proof": "MC 复算不改变任何判定；若 MC 与解析冲突，以解析为准并记录冲突",
+      "reported_separately": "本文件 power_grid_analytic（解析）与 power_grid_mc（模拟）分开存放，不混写"
+    },
+    "self_check": {
+      "x=8": [
+        3.4538321767485005,
+        15.763189220193315
+      ],
+      "x=32": [
+        21.887976311284547,
+        45.174452079420504
+      ],
+      "x=1000": [
+        938.9730184076873,
+        1063.9521360163094
+      ]
+    },
+    "self_check_binom": {
+      "x=0": {
+        "p_high_side": 1.0,
+        "p_low_side": 1.6038108894516746e-28,
+        "alpha": 0.01,
+        "reject_H0_high": false,
+        "reject_H0_low": true,
+        "equivalence_declared": false
+      },
+      "x=26": {
+        "p_high_side": 0.013118562887323493,
+        "p_low_side": 6.017937650539878e-08,
+        "alpha": 0.01,
+        "reject_H0_high": false,
+        "reject_H0_low": true,
+        "equivalence_declared": false
+      },
+      "x=27": {
+        "p_high_side": 0.00745892282932592,
+        "p_low_side": 1.4628463298449666e-07,
+        "alpha": 0.01,
+        "reject_H0_high": true,
+        "reject_H0_low": true,
+        "equivalence_declared": true
+      },
+      "x=45": {
+        "p_high_side": 2.197989346086615e-09,
+        "p_low_side": 0.007804711912404989,
+        "alpha": 0.01,
+        "reject_H0_high": true,
+        "reject_H0_low": true,
+        "equivalence_declared": true
+      },
+      "x=46": {
+        "p_high_side": 7.562868109545207e-10,
+        "p_low_side": 0.011343562840492667,
+        "alpha": 0.01,
+        "reject_H0_high": true,
+        "reject_H0_low": false,
+        "equivalence_declared": false
+      }
+    }
+  },
+  "execution_protocol": {
+    "pre_run_check": "python3 s5_seal_check.py  # 退出码 4 时必须停止",
+    "run_command": "./s5_budget 40 12 5 feff1fdfa4 50514243533542323830000000000000000000000000 2932031007402 4294967296 4096 > results/s5_run.json 2> results/s5_run.log",
+    "single_run": true,
+    "no_interim_peeking": "只在进程结束后读取 results/s5_run.json，期间不查看进度日志中的命中数",
+    "no_extension": "不得追加预算，不得因结果不理想重跑",
+    "rerun_policy": "仅当进程因硬件/驱动/掉电等原因未跑满 batches 而中止时可重跑一次；中止判据为进程退出码非 0 或产物缺 n/hashes 字段，与命中数无关。重跑须在读取任何结果前书面说明，并同时保留失败产物。",
+    "analysis_command": "python3 s5_analyze.py results/s5_run.json results/s5_prereg.json",
+    "analysis_guard": "分析前再次校验同一 SEAL；分析只读原始结果，输出只写 results/s5_result.json；程序拒绝向 prereg / manifest / SEAL 路径写入。",
+    "runtime_estimate": {
+      "hashes": 35184372088824,
+      "throughput_ghs_measured": 6.217,
+      "seconds": 5659.4,
+      "minutes": 94.3,
+      "note": "吞吐取 T6 实测 6.217 GH/s；按 6.19 GH/s 为 94.7 min。运行时长不是冻结参数。"
+    }
+  },
+  "recount_plan": {
+    "scope": "WINDOW_ONLY",
+    "why": "35,184,372,088,824 次哈希在 CPU 实测 7.23 MH/s 下需约 4.87e6 s（约 56 天），全量复核不可行",
+    "windows": [
+      "首命中邻域 [x1-64, x1+64)",
+      "末命中邻域 [xk-64, xk+64)",
+      "SHA256(salt||\"window\"||0) 推导窗",
+      "SHA256(salt||\"window\"||1) 推导窗"
+    ],
+    "wording_rule": "只能写「窗口一致」，禁止写「全量一致」或「实现正确性已全范围证明」",
+    "weak_window_disclosure": "两个盐推导窗若为 0=0，仅说明该处无遗漏命中，判别力弱，须单独标注"
+  },
+  "s5b": {
+    "role": "appendix_only",
+    "content": "四个预算档（2^43/2^44/2^45，加上 S4 的 2^40-等价四点）的描述性拟合",
+    "not_a_criterion": "权重占比 0.23%-0.93%、杠杆 1.8%-6.6%，且小 lambda 的 log 计数偏倚显著，故不参与判定"
+  },
+  "freeze_chain": {
+    "sequence": 2,
+    "prereg": "results/s5_prereg.json",
+    "manifest": "results/s5_freeze_manifest.sha256",
+    "seal": "results/s5_SEAL.json",
+    "structure": "manifest 列出被冻结文件的 sha256，不含 manifest 自身与 SEAL；SEAL 记录 prereg 与 manifest 的哈希、序列号与冻结时间；SEAL 不被任何文件记录，链条有终点。",
+    "verification_points": [
+      "执行前（s5_seal_check.py）",
+      "分析前（s5_analyze.py 内联同一函数）"
+    ],
+    "limit": "哈希只证明内容未变，不证明生成时间；时间证据需另存可信时间戳或远程提交记录。"
+  },
+  "superseded_chain": {
+    "prereg_sha256": "147662dec48fbe4cb7a3ad4bd3ec3fff988f4613db7080d94ec78570b1a71b7d",
+    "manifest_sha256": "5a7dddb0044031540b3d7512376562e07256b03206a99b43820ff14ca35a0a26",
+    "archived_at": "c3_scaling/_snapshots/20261206_1851_pre_binomial_regen/results/",
+    "reason": "库与分析器改动后旧清单不再描述当前代码；旧链整条作废，禁止把旧哈希沿用至新代码。"
+  },
+  "audit_log": {
+    "file": "results/S5 预注册审计日志.md",
+    "sha256": "f89d8b8c5883f9d62b7ca11ed23fa17cd133b106f61b2ce764af4c9ce17f05aa",
+    "entries": {
+      "A-001": "0.909 → 0.8228 口径更正（旧数字保留并标注非正式）",
+      "A-002": "×1.15/1.30/1.50 归入区间内正确判定，边界外概率单列",
+      "A-003": "Binomial 为实际抽样模型，Poisson 降为近似与交叉校验",
+      "A-004": "R28 冒烟原始产物作废并保留，不进证据链",
+      "A-005": "R29 盐标签越界与十六进制错位缺陷记录，原件与修复件均留档",
+      "A-006": "本地环境两次离线故障的处理记录",
+      "A-007": "MC 采样器改用精确几何间隔求和（numpy.binomial 在大 n 处有偏移）",
+      "A-008": "哈希链重建，旧链作废为 superseded",
+      "A-009": "三层边界重申"
+    }
+  },
+  "code_binding": {
+    "s5_budget.cu": {
+      "file": "s5_budget.cu",
+      "sha256_local": "5b7ec9f69ea4231c6c20056335800e6921d2fad80adb4b236f9544144445f6e6",
+      "sha256_remote": "5b7ec9f69ea4231c6c20056335800e6921d2fad80adb4b236f9544144445f6e6",
+      "match": true
+    },
+    "s4_cpu_verify.c": {
+      "file": "s4_cpu_verify.c",
+      "sha256_local": "4a274ce08a615abc69de93151b94a1e3ab5b00db5d8035cce9df0899e3198990",
+      "sha256_remote": "4a274ce08a615abc69de93151b94a1e3ab5b00db5d8035cce9df0899e3198990",
+      "match": true
+    },
+    "s5_equiv_lib.py": {
+      "file": "s5_equiv_lib.py",
+      "sha256_local": "5c3d2b2576241655dfe3f3ce46c0717ce594858392e90ae16ba5a3c3a244d25d",
+      "sha256_remote": "5c3d2b2576241655dfe3f3ce46c0717ce594858392e90ae16ba5a3c3a244d25d",
+      "match": true
+    },
+    "s5_power_equiv.py": {
+      "file": "s5_power_equiv.py",
+      "sha256_local": "14b310325202e56c81033466f38d48705eb9f740e1ddb14dfa2f1a73effb898e",
+      "sha256_remote": "14b310325202e56c81033466f38d48705eb9f740e1ddb14dfa2f1a73effb898e",
+      "match": true
+    },
+    "s5_analyze.py": {
+      "file": "s5_analyze.py",
+      "sha256_local": "2269a1e737701b694f2ce89504784c3c6572af7786735c0d55935b84fea89f87",
+      "sha256_remote": "2269a1e737701b694f2ce89504784c3c6572af7786735c0d55935b84fea89f87",
+      "match": true
+    },
+    "s5_analyze_selftest.py": {
+      "file": "s5_analyze_selftest.py",
+      "sha256_local": "7425ec3ffa524c15d976bf4933efb8b7e0d164e53d2c6f369d9279109a024047",
+      "sha256_remote": "7425ec3ffa524c15d976bf4933efb8b7e0d164e53d2c6f369d9279109a024047",
+      "match": true
+    },
+    "s5_seal_check.py": {
+      "file": "s5_seal_check.py",
+      "sha256_local": "504c4343542a993e498deaccb47d8a26d0c773024d6b3f96231e30de4a235cad",
+      "sha256_remote": "504c4343542a993e498deaccb47d8a26d0c773024d6b3f96231e30de4a235cad",
+      "match": true
+    },
+    "s5_verify_windows.py": {
+      "file": "s5_verify_windows.py",
+      "sha256_local": "252a000405d6435ae1b1534d6afb6d767f611168f03e1a53efc9665e28031c3a",
+      "sha256_remote": "252a000405d6435ae1b1534d6afb6d767f611168f03e1a53efc9665e28031c3a",
+      "match": true
+    },
+    "s5_smoke.sh": {
+      "file": "s5_smoke.sh",
+      "sha256_local": "f1c72655977fe7203dc59e6a7a8e7143af6c0bc72a886b787b7543f17ac1eeb6",
+      "sha256_remote": "f1c72655977fe7203dc59e6a7a8e7143af6c0bc72a886b787b7543f17ac1eeb6",
+      "match": true
+    },
+    "s1_s5_params_v1.3.json": {
+      "file": "s1_s5_params_v1.3.json",
+      "sha256_local": "0510ba981b394c13262b4e55c8cffbae2bb5daf00810a523073adbe247e25758",
+      "sha256_remote": "0510ba981b394c13262b4e55c8cffbae2bb5daf00810a523073adbe247e25758",
+      "match": true
+    },
+    "s5_prereg_final.py": {
+      "file": "s5_prereg_final.py",
+      "sha256_local": "7f8d6ec7d6ad0af01b0431a33933ae46dc6fa02f2af3be45d644e23ce0617ca9",
+      "sha256_remote": "7f8d6ec7d6ad0af01b0431a33933ae46dc6fa02f2af3be45d644e23ce0617ca9",
+      "match": true
+    },
+    "s5_freeze.py": {
+      "file": "s5_freeze.py",
+      "sha256_local": "8d050281f2fbc451adc9b17b4a1cd841d85b400f22ca19e42e1ce2eea1b32b4f",
+      "sha256_remote": "8d050281f2fbc451adc9b17b4a1cd841d85b400f22ca19e42e1ce2eea1b32b4f",
+      "match": true
+    },
+    "s5_binom_check.py": {
+      "file": "s5_binom_check.py",
+      "sha256_local": "2e97b8d58f77e87841a27a3732ea75dbb1c4b928b7e2c947ec555a68b4a49688",
+      "sha256_remote": "2e97b8d58f77e87841a27a3732ea75dbb1c4b928b7e2c947ec555a68b4a49688",
+      "match": true
+    },
+    "s5_sampler_bias.py": {
+      "file": "s5_sampler_bias.py",
+      "sha256_local": "dbc77407f86bd30c0acf54773761ca4a904d786870efbe92432e518d310f7e5a",
+      "sha256_remote": "dbc77407f86bd30c0acf54773761ca4a904d786870efbe92432e518d310f7e5a",
+      "match": true
+    },
+    "s5_budget": {
+      "file": "s5_budget",
+      "sha256_remote": "3c134a01c4f88a565a53da2f0203738ff1e68cbce3bd122e93ce064915f51a54",
+      "note": "远程编译产物，本地不构建；哈希由远程 s5_code_hash.sh 采集"
+    },
+    "s4_cpu_verify": {
+      "file": "s4_cpu_verify",
+      "sha256_remote": "b87eabe3697dd25237c231d25e2cff4a179225aaf9fb6e1cf49fb8474cbc3195",
+      "note": "远程编译产物，本地不构建；哈希由远程 s5_code_hash.sh 采集"
+    }
+  },
+  "smoke_evidence": {
+    "t1": {
+      "file": "results/s5_smoke_k16.json",
+      "sha256": "3f2accea71836d4e5010c2932e1f91cb916f6e778852556ba590a069f248c1e9",
+      "cpu": {
+        "file": "results/s5_smoke_k16.cpu.json",
+        "sha256": "306d955a049fcd7a80d15a173fde8eed37e2b75dd06754f221b976b7b7bcbe54"
+      },
+      "count": 172,
+      "gpu_cpu_identical": true
+    },
+    "t6": {
+      "file": "results/s5_smoke_k40_frozenTgt_lambda3.json",
+      "sha256": "f81b6881be352492af9eb773943c86a72d6dbf229fd7825a92b32c314cae09c3",
+      "windows": {
+        "file": "results/s5_smoke_k40_frozenTgt_lambda3.windows.json",
+        "sha256": "111eb1dab2b1a3e6cf79a6b75e356baf5707b1404260f8ecd8e21c14b50bb355"
+      },
+      "count": 3,
+      "lambda_expected": 3.0,
+      "wall_s": 530.581,
+      "hashes": 3298534883328,
+      "windows_all_match": true,
+      "scope": "window-level only"
+    },
+    "transcript": {
+      "file": "results/s5_smoke_full.log",
+      "sha256": "1c07a11d6181674ad48b4b20bd246c424a797aff98b2ea8092c9ae9e0c98e2f9"
+    },
+    "voided_run": {
+      "file": "results/s5_smoke_k40_frozenTgt_lambda3.salt_unrecorded.json",
+      "sha256": "853198506bae9a2ec02f0077457b3c8786c00c6081b1964397ceb1d7fea18089",
+      "reason": "产物未回写 salt/target，复核端误用正式盐；同索引已由 T6 复现，原产物废止不进证据链"
+    }
+  },
+  "scope_limits": [
+    "本实验只检验合成前缀谓词（k=40、固定盐、固定目标）下的随机搜索命中计数是否符合成本模型。",
+    "S1-S5 全部通过也不能写成「已证明真实 PQB DER 谓词满足独立性或安全成本模型」，那需要 E1.1/E1.2。",
+    "窗口复核不等于实现已被全量验证。",
+    "经典 GPU 实测吞吐不是密码学复杂度，不得换算成 Grover 成本。"
+  ],
+  "non_retroactivity": "S4 的历史数据、参数、判据与判定不因本文件做任何修改；本文件只向前约束 S5。"
+}

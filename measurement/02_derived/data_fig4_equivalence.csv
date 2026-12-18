@@ -1,0 +1,10 @@
+quantity,value,unit,note
+expected_count,32,hits,E[X] under nominal rate
+observed_count,29,hits,"X, full 2^45 run"
+region_low,27,hits,pre-specified acceptance region
+region_high,45,hits,pre-specified acceptance region
+L_point,40.142,bits,log2(N/X)
+L_ci_low,39.53436146,bits,98% interval
+L_ci_high,40.83354734,bits,98% interval
+tolerance_low,39,bits,equivalence bound
+tolerance_high,41,bits,equivalence bound

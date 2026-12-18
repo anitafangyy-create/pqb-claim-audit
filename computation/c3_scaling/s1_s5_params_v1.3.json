@@ -1,0 +1,355 @@
+{
+  "version": "1.3",
+  "supersedes": "1.2",
+  "frozen_at": "2026-12-02",
+  "status": "signed_conditionally_2026-12-02; condition met in this file",
+  "device": "RTX 4080 SUPER, sm_89, CUDA 13.0.88",
+  "kernel": "c3_scaling/s12_gate.cu -> bin/s12_gate",
+  "throughput_ghs_reference": 5.8972,
+  "changelog": [
+    {
+      "id": "R9",
+      "type": "record",
+      "summary": "S2b v1.2 两次未通过的记录措辞固定，不追溯改判"
+    },
+    {
+      "id": "R10",
+      "type": "budget",
+      "summary": "S2b 预算改为 4294967296 次哈希（普通整数，2^32），并补齐零假设、备择、功效与验收规则"
+    },
+    {
+      "id": "R11",
+      "type": "gating",
+      "summary": "S4 改为两条独立判据：整体拟合（单一 chi2 df=4, alpha=0.05）与斜率（WLS 99% CI 整体落入 [0.95,1.05]）"
+    },
+    {
+      "id": "R12",
+      "type": "gating",
+      "summary": "S4 样本配置须先通过蒙特卡洛功效模拟（已执行，seed 20261202，20000 次）"
+    },
+    {
+      "id": "R13",
+      "type": "gating",
+      "summary": "S3-A/S3-B 保持锁定；解冻需 S2b v1.3 通过且另行签字"
+    },
+    {
+      "id": "R14",
+      "type": "budget",
+      "summary": "S5 沿用 32 B 预映像，墙钟按 5.8972 GH/s 重算为 1491.6 s"
+    },
+    {
+      "id": "R15",
+      "type": "correction",
+      "summary": "撤回上一轮'100 命中时斜率误差 0.065 超过 0.05 容差'的错误表述；正确值为 99% CI 半宽 0.0208"
+    },
+    {
+      "id": "R16",
+      "type": "correction",
+      "summary": "v1.2 未固定双侧精确检验的构造方式，也未写明通过/拒绝的映射；v1.3 固定为 pmf-ordering 且通过 = p_two >= alpha"
+    },
+    {
+      "id": "R17",
+      "type": "proposition",
+      "summary": "S2b 命题修正为'观测命中数与零假设相容'；禁止任何百分比精度声明"
+    },
+    {
+      "id": "R18",
+      "type": "budget",
+      "summary": "S4 k=32 命中数定为 400，S4 运行 294.2 s，总预算 1861.9 s"
+    },
+    {
+      "id": "R19",
+      "type": "gating",
+      "summary": "Gate B 容差保持 [0.95,1.05]，判据为 99% CI 整体落入，不接受仅点估计落入"
+    }
+  ],
+  "predicate": {
+    "layout_bytes": 32,
+    "layout": "02 | nonce_le8 | salt22 | variant1",
+    "k_rule": "digest[0:k/8] == target_prefix, p_k = 2^-k, k multiple of 8",
+    "target_hex": {
+      "8": "fe",
+      "16": "feff",
+      "24": "feff1f",
+      "32": "feff1fdf",
+      "40": "feff1fdfa4"
+    },
+    "target_derivation": "SHA256(\"PQB-C3-S1S5-target\") 前缀",
+    "salt_registry": {
+      "main": "5051422d43332d533153352d32303236000000000000",
+      "replication": "5051422d43332d5245504c2d32363032000000000000",
+      "s2b_v13": "TBD, 新 salt，运行前写入预注册文件"
+    }
+  },
+  "work_units": {
+    "q_m": "q_m(k) = 1 - (1 - 2^-k)^m",
+    "expected_batches": "1 / q_m",
+    "expected_hashes": "m / q_m = (1/p) * (1 + (m-1)p/2 + O(p^2))",
+    "tail_rule": "hash_budget = m * n_batches + tail, n_batches 为完整批数，tail 单独用 q_tail 计算",
+    "expected_hits_batch": "n_batches * q_m + q_tail"
+  },
+  "s2b_v13": {
+    "k": 16,
+    "m": 12,
+    "hash_budget": 4294967296,
+    "hash_budget_expression": "2^32",
+    "n_batches": 357913941,
+    "tail_hashes": 4,
+    "expected_hits_batch": 65530.5,
+    "sigma": 255.989,
+    "sigma_over_lambda_pct": 0.391,
+    "runtime_s_at_5.8972ghs": 0.728,
+    "null_hypothesis": "X ~ Poisson(lambda0 = 65530.5)，q_m 用精确式、p = 2^-16",
+    "alternative_hypothesis": "lambda != lambda0（双侧）",
+    "test": {
+      "type": "exact two-sided Poisson",
+      "convention": "pmf-ordering：p_two = sum{ P(X=x) : P(X=x) <= P(X=x_obs) }",
+      "alpha": 0.01,
+      "acceptance_region": [
+        64872,
+        66190
+      ],
+      "acceptance_band_pct": [
+        -1.0,
+        1.01
+      ],
+      "decision_mapping": "PASS iff p_two >= 0.01，等价于观测计数落在 acceptance_region 内",
+      "one_sided_upper_tail": "作为辅助量同时报告，用于与 2^24 历史记录对照"
+    },
+    "power_table": {
+      "+0.5%": 0.0978,
+      "-0.5%": 0.0972,
+      "+1.0%": 0.4925,
+      "-1.0%": 0.4945,
+      "+1.5%": 0.8948,
+      "-1.5%": 0.8988,
+      "+2.0%": 0.9941,
+      "-2.0%": 0.9949,
+      "+3.0%": 1.0,
+      "-3.0%": 1.0,
+      "+5.0%": 1.0,
+      "-5.0%": 1.0
+    },
+    "power_note": "在通带边缘（±1%）功效恒为 0.5，这是检验定义使然；上表给出通带外侧的功效，用于声明本预算能可靠分辨 1.5% 以上偏差",
+    "preregistration": {
+      "required": true,
+      "file": "c3_scaling/s2b_v13_prereg.json",
+      "must_fix_before_run": [
+        "salt hex",
+        "hash_budget",
+        "target",
+        "kernel binary hash",
+        "test convention",
+        "alpha",
+        "acceptance region",
+        "analysis script hash"
+      ],
+      "salt_hex": "5051422d43332d5332422d5631332d41000000000000",
+      "kernel_sha256": "fd6ee8fe321e16e56054e4f95d258b395f05b8178f91d0f5fd77f3b4212372b8",
+      "analysis_script_sha256": "0203cf6f703dfb83ebad305067722aba2a517f9af17301ab2584f42676665bd3"
+    },
+    "runs_required": 1,
+    "proposition": "观测批次命中数与精确批次模型的零假设相容",
+    "proposition_forbidden": "不得写成'证明真实命中率误差不超过 1%'或以任何百分比形式声称精度",
+    "precision_note": "接受域是 H0 下的接受区间；即使按正态近似，2.576/sqrt(lambda)=1.006% 也已略大于 1%，本预算不构成任何精度保证",
+    "equivalence_option": {
+      "adopted": false,
+      "note": "若论文需要'误差不超过 1%'的措辞，须另行设计等效性检验（TOST）；在当前预算下 90% CI 半宽为 1.645/sqrt(65530.5)=0.643%，边际 ±1% 的 TOST 在该预算下可行，但需独立预注册，不在本版启用"
+    }
+  },
+  "s2b_v12_historical": {
+    "hash_budget": 16777216,
+    "n_batches": 1398101,
+    "tail_hashes": 4,
+    "expected_hits_batch": 255.979,
+    "acceptance_region": [
+      216,
+      298
+    ],
+    "acceptance_band_pct": [
+      -15.62,
+      16.42
+    ],
+    "runs": [
+      {
+        "salt": "main",
+        "observed": 298,
+        "p_two": 0.0103,
+        "one_sided_upper": 0.0056,
+        "verdict": "FAIL"
+      },
+      {
+        "salt": "replication",
+        "observed": 300,
+        "p_two": 0.0072,
+        "one_sided_upper": 0.0039,
+        "verdict": "FAIL"
+      }
+    ],
+    "verdict": "FAIL in two preregistered runs; record retained verbatim",
+    "record_wording_en": "S2b failed the original acceptance criterion in two preregistered runs. Subsequent implementation checks and higher-budget diagnostic experiments found no evidence of a persistent deviation from the theoretical hit rate. The original failures are retained, while the diagnostic evidence suggests that the original budget was insufficient for reliable fine-grained estimation.",
+    "boundary_note": "298 恰好是 2^24 接受域的上界计数（p_two=0.0103），300 在外（p_two=0.0072）；两次观测都贴在边界上，这是 ±16% 通带的直接后果",
+    "diagnostics_not_for_reclassification": {
+      "2^30_main": {
+        "observed": 16567,
+        "lambda": 16382.6,
+        "p_two": 0.1495
+      },
+      "2^30_replication": {
+        "observed": 16327,
+        "lambda": 16382.6,
+        "p_two": 0.6674
+      },
+      "purpose": "机制诊断，不用于改判 S2b"
+    }
+  },
+  "s3": {
+    "status": "LOCKED",
+    "s3a": {
+      "bands": [
+        {
+          "k": 16,
+          "m": 6
+        },
+        {
+          "k": 24,
+          "m": 12
+        },
+        {
+          "k": 32,
+          "m": 4
+        }
+      ],
+      "repeats": 100,
+      "hashes_per_repeat": 4311000000,
+      "runtime_s": 73.1,
+      "unchanged_from_v12": true
+    },
+    "s3b": {
+      "k": 24,
+      "m": 12,
+      "bucket_variable": "阶段 1 解的低 3 位",
+      "buckets": 8,
+      "target_hits_per_bucket": 100,
+      "runtime_s": 2.3,
+      "der_length_classes": "NOT used here; reserved for E1.1 / real-predicate experiments"
+    },
+    "unfreeze_conditions": [
+      "S2b v1.3 在预注册条件下判为 PASS",
+      "审阅者对 S3 的解冻另行签字（仅满足第一条不解冻）"
+    ]
+  },
+  "s4": {
+    "bands": [
+      {
+        "k": 8,
+        "m": 12
+      },
+      {
+        "k": 16,
+        "m": 12
+      },
+      {
+        "k": 24,
+        "m": 12
+      },
+      {
+        "k": 32,
+        "m": 12
+      }
+    ],
+    "stop_rule": "按完整批次计数，跑到累计 H_j 个批次命中为止；不设尾批",
+    "hits_per_band": [
+      1000,
+      1000,
+      1000,
+      400
+    ],
+    "expected_hashes": 1734829942947,
+    "runtime_s": 294.2,
+    "estimator": "y_j = log2(m * B_j / H_j)，B_j 为累计批数",
+    "gate_a_joint_fit": {
+      "statistic": "T = sum_j (B_j - E[B_j])^2 / Var(B_j)，Var = H_j(1-q_j)/q_j^2",
+      "df": 4,
+      "alpha": 0.05,
+      "threshold": 9.4877,
+      "multiplicity": "单一整体检验，无残余多重比较；单档标准化残差作为描述性输出",
+      "decision": "T <= 9.4877 判四档与理论一致"
+    },
+    "gate_b_slope": {
+      "estimator": "y_j 对 k_j 的加权最小二乘斜率 b",
+      "weights": "w_j = H_j (ln2)^2，方差由模型给出而非由残差估计",
+      "standard_error": 0.003087,
+      "ci_level": 0.99,
+      "ci_quantile": 2.575829,
+      "ci_halfwidth": 0.00795,
+      "acceptance": "99% CI 整体落入 [0.95,1.05]，点估计落入不算通过",
+      "effective_window_note": "由于 CI 半宽 0.0089，实际判定窗为斜率估计落在 [0.9587, 1.0413]；v1.2 的 100/100/100/100 配置窗为 [0.9708, 1.0292]",
+      "expected_offset": "m 校正使期望斜率约 0.9989，小于半宽的 1/8，可忽略但须在报告中注明",
+      "effective_window": "[0.9581, 1.0419]"
+    },
+    "both_gates_required": true,
+    "power_simulation": {
+      "script": "c3_scaling/s4_power_sim.py",
+      "results": "c3_scaling/results/s4_power_sim.json",
+      "design": {
+        "reps": 20000,
+        "seed": 20261202,
+        "model": "B_j ~ 负二项(H_j, q_j)"
+      },
+      "null_pass_rate": {
+        "gate_a": 0.9496,
+        "gate_b": 1.0,
+        "both": 0.9496
+      },
+      "slope_inflation_reject_rate": {
+        "0.03": 0.0,
+        "0.04": 0.2048,
+        "0.05": 0.9837,
+        "0.06": 1.0,
+        "0.10": 1.0
+      },
+      "k32_local_inflation_reject_rate": {
+        "1.10": 0.2553,
+        "1.15": 0.5354,
+        "1.20": 0.8001,
+        "1.30": 0.9921,
+        "1.50": 1.0
+      }
+    },
+    "k32_resolution_option": {
+      "decided_hits": 400,
+      "detect_20pct_power": 0.8001,
+      "runtime_s": 294.2,
+      "status": "decided by reviewer 2026-12-02",
+      "rationale": "k=32 是 S5 外推前的高档检查点；400 使局部 20% 偏移检出达到 0.80"
+    },
+    "per_band_reporting": "每档报 B_j、相对成本、99% CI、标准化残差"
+  },
+  "s5": {
+    "k": 40,
+    "m": 12,
+    "hash_budget": 8796093022208,
+    "hash_budget_expression": "2^43",
+    "expected_hits": 8,
+    "runtime_s": 1491.6,
+    "preimage_bytes": 32,
+    "unchanged_from_v12": true,
+    "citation_preconditions": [
+      "三阶段同概率（E1.1）",
+      "顺序独立（S3 通过且 S3-B 未检出耦合）",
+      "m 按精确 q_m（45.4259 bit 处相对校正 1.2e-13、对数增量 1.7e-13 bit）"
+    ],
+    "statistical_note": "8 次命中对应 ±50% 量级区间，报告中必须给出区间与中位数，不得只报单点"
+  },
+  "total_budget": {
+    "s2b_v13_s": 0.728,
+    "s3a_s": 73.1,
+    "s3b_s": 2.3,
+    "s4_s": 294.2,
+    "s5_s": 1491.6,
+    "sum_s": 1861.9,
+    "sum_human": "31.0 分钟",
+    "note": "S3 尚未授权，本条为满负荷估算"
+  }
+}

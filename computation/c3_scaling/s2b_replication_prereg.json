@@ -1,0 +1,34 @@
+{
+  "experiment": "S2b 预注册独立复核（k=16, salt 变更）",
+  "status": "pre-registered BEFORE execution",
+  "registered_at": "2026-12-02T15:52:12+08:00",
+  "independent_variable": {
+    "salt_hex": "5051422d43332d5245504c2d32363032000000000000",
+    "salt_ascii": "PQB-C3-REPL-2602",
+    "rationale": "仅更换 salt，重新生成；target/预算/kernel 逻辑/检验口径/分析代码全部不变"
+  },
+  "held_fixed": {
+    "k": 16,
+    "m": 12,
+    "n_batches": 1398101,
+    "tail_hashes": 4,
+    "hashes": 16777216,
+    "target_hex": "feff",
+    "target_source": "SHA256('PQB-C3-S1S5-target') 前缀",
+    "alpha": 0.01,
+    "test": "exact two-sided Poisson on hits_batch",
+    "expected": 255.979,
+    "decision_rules": "见 decision_rules"
+  },
+  "decision_rules": [
+    "若复核不显著（p>=0.01）且观测回到 255.98 的 99% 区间附近 → S2b 记为一次边缘波动，允许进入 S3",
+    "若复核仍显著且方向一致（偏高）→ 暂停 S3 的独立性结论，先查 variant 分布、批次构造与 kernel 实现",
+    "不合并两批样本，不因复核结果修改检验口径或预算"
+  ],
+  "prior_result": {
+    "observed": 298,
+    "expected": 255.979,
+    "p_value": 0.0103,
+    "verdict": "S2b 未通过（p>0.01），待复核"
+  }
+}

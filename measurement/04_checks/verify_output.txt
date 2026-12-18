@@ -1,0 +1,53 @@
+== package: <workspace>/pqb-security-research/paper/revision_v2/evidence_package
+== python: 3.12.1  scipy: 1.17.1
+
+== step 1/2  recompute every reported quantity from 01_raw
+id  quantity                                                  expected                  recomputed                ok  tier
+A1  hit records in run_full1_hits.jsonl                       29                        29                        Y   recomputed-raw
+A2  hit file size (bytes)                                     811                       811                       Y   recomputed-raw
+A3  hit indices strictly increasing                           True                      True                      Y   recomputed-raw
+A4  hit indices identical to the run record's index list      True                      True                      Y   recomputed-raw
+A5  sum of per-record v                                       176                       176                       Y   recomputed-raw
+A6  11*records - sum(v) == nominal - actual                   143                       143 / 143                 Y   recomputed-raw
+A7  nominal == N*m                                            35184372088824            35184372088824            Y   recomputed-raw
+A8  kernel throughput (GH/s)                                  2.168351                  2.168351                  Y   recomputed-raw
+A9  range_complete and segments_done                          1 / 57                    1 / 57                    Y   recomputed-raw
+A10 kernel / wall elapsed (s)                                 16226.323298 / 16228.9931 16226.323298 / 16228.9931 Y   recomputed-raw
+A11 binding mode recorded by the run                          synthetic_unbound         synthetic_unbound         Y   recomputed-raw
+A12 prereg_bytes_verified                                     0                         0                         Y   recomputed-raw
+B1  model expectation E[X] = N*q_m                            31.999999999832653        31.999999999832653        Y   recomputed-param
+B2  98% Clopper-Pearson interval for the work per hit (bit)   [39.53436146, 40.83354734 [39.534361, 40.833547]    Y   recomputed-param
+B3  point estimate log2(n_hashes / X)                         40.1420196                40.142019                 Y   recomputed-param
+B4  membership of the acceptance region {26,27,45,46}         F,T,T,F                   F,T,T,F                   Y   recomputed-param
+C1  recovered hit file byte-identical to the uninterrupted ru True                      True                      Y   recomputed-raw
+C2  committed prefix digest matches the checkpoint            590abd957a9ef7b8          590abd957a9ef7b8          Y   recomputed-raw
+C3  prefix bytes on disk equal the checkpoint's prefix length 26                        26                        Y   recomputed-raw
+C4  resumed run: actual(this run) + saved == nominal(this run 2473901162496             2473901162496             Y   recomputed-raw
+C5  cross-run nominal and spent agree                         3710851743744 / 371085174 3710851743744 / 371085174 Y   recomputed-raw
+D1  compound size from the pre-registered script              0.007804651733            0.007804711913            Y   recomputed-script
+D2  five power values at the nominal and shifted rates        [0.822840547, 0.586638063 [0.822840547, 0.586638063 Y   recomputed-script
+
+23/23 checks passed
+
+== step 2/2  regenerate the figures from 02_derived and 01_raw
+  PNG identical  fig1_framework.png
+  PNG identical  fig2_dependencies.png
+  PNG identical  fig3_sensitivity.png
+  PNG identical  fig4_equivalence.png
+  PNG identical  fig5_power.png
+  PNG identical  fig6_compute.png
+  PNG identical  ga_batch5_16x9.png
+  PNG identical  ga_batch5_1x1.png
+  PNG identical  v47_s5_budget_coverage.png
+  PNG identical  v47_recovery_timeline.png
+  PNG identical  v47_throughput_context.png
+  PDF regenerated fig1_framework.pdf (20069 bytes; embeds a new creation date, so bytes differ by design)
+  PDF regenerated fig2_dependencies.pdf (24553 bytes; embeds a new creation date, so bytes differ by design)
+  PDF regenerated fig3_sensitivity.pdf (16374 bytes; embeds a new creation date, so bytes differ by design)
+  PDF regenerated fig4_equivalence.pdf (19719 bytes; embeds a new creation date, so bytes differ by design)
+  PDF regenerated fig5_power.pdf (16960 bytes; embeds a new creation date, so bytes differ by design)
+  PDF regenerated fig6_compute.pdf (18012 bytes; embeds a new creation date, so bytes differ by design)
+  PDF regenerated ga_batch5_16x9.pdf (28369 bytes; embeds a new creation date, so bytes differ by design)
+  PDF regenerated ga_batch5_1x1.pdf (27938 bytes; embeds a new creation date, so bytes differ by design)
+
+ALL CHECKS PASSED

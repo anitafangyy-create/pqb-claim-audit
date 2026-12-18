@@ -1,0 +1,16 @@
+S5 正式判定路径的密封校验演示（在 c3_scaling 的副本上做，正式材料未触碰）
+对照与两次篡改都用同一个合成 run（X=32，n=B，仅作通路测试，不是实验数据）
+
+A 未篡改（对照）                  exit=0  decision=EQUIVALENCE_DECLARED
+B 篡改 prereg 接受域            exit=4  decision=None
+    REFUSED (seal): ['prereg 哈希与 SEAL 不符（预注册在执行后被改动）', '哈希不符: results/s5_prereg.json']
+C 篡改代码文件（s5_equiv_lib.py 追加一行注释）  exit=4  decision=None
+    REFUSED (seal): ['哈希不符: s5_equiv_lib.py']
+
+说明
+----
+* 三次调用走的是同一条 s5_analyze.py 正式路径（不是自测分支），差异只在输入文件是否被改动。
+* 对照次 exit=0 且给出 EQUIVALENCE_DECLARED，说明拒绝不是无差别失败。
+* 篡改 prereg 或任一清单内代码文件都会让校验在给出结论之前中断（exit=4），
+  因此"执行前/分析前都校验 SEAL"在真实入口上成立，而不只是自测通过。
+* 演示在 /tmp 副本上进行，正式 c3_scaling 目录未改动；manifest 与 SEAL 未重建。

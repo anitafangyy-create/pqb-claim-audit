@@ -1,0 +1,8 @@
+scenario,description,injected_condition,expected_equivalence,expected_integrity,expected_provenance,expected_premises,expected_summaries,expected_state,expected_rule,expected_reason_code,expected_verified_rate_A,expected_verified_rate_B,notes
+D0,"完整性、来源、前提齐备的参照材料","无","Pass","Pass","Verified","Verified","Consistent","Verified within scope","R08","all_dimensions_clean","","","计数按模型期望条件化（X=32），统计维度在各场景间固定"
+D1,"声明参数与记录矛盾","declared.trials_total 比记录多 2^40","Pass","Fail","Verified","Verified","Consistent","Inconsistent","R01","integrity_fail","","","等效性即使达成也保留在 basis 中，不改变状态"
+D2,"一个块重放另一个块的流","块 8 复用块 7 的 stream_digest","Pass","Fail","Verified","Verified","Consistent","Inconsistent","R01","integrity_fail","","","复制的块使总数由 32 变为 33，仍在接受域内"
+D3,"记录完整但来源缺失","删除 provenance.json","Pass","Pass","Missing","Verified","Consistent","Insufficient evidence","R03","provenance_missing","","","统计通过不得覆盖来源缺失"
+D4,"必需前提未验证","premises 中 device_clock_monotonic=unverified","Pass","Pass","Verified","Unverified","Consistent","Conditional","R05","premise_unverified","","","条件性不得升级为无条件结论"
+D5,"两份汇总记录互相矛盾","summary_b 的 hits_total 比 summary_a 多 7","Pass","Pass","Verified","Verified","Conflict","Inconsistent","R02","record_conflict","","","单份记录看起来合理不能消解冲突"
+D6,"无缺陷重复抽取的统计波动","无（两臂真实指数 40.0 / 40.4）","mixed","Pass","Verified","Verified","Consistent","按 g(q) 分布，不得出现 Inconsistent 或 Conditional","R08/R07","","0.822840547","0.314392421","理论值为精确二项；观测率以 95% 二项区间与理论比较"

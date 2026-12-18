@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this framework, these records or these scripts, cite the archived release and the paper it accompanies."
+title: "PQB claim audit: audit framework, run records and verification scripts"
+type: software
+authors:
+  - family-names: Fang
+    given-names: Yuanyuan
+    affiliation: "The Hong Kong University of Science and Technology (Guangzhou), Guangzhou, China"
+  - family-names: Zhang
+    given-names: Zhenyu
+    affiliation: "Foundinals Lab, Meta Strategy Limited, Hong Kong, China"
+version: 1.0.0
+date-released: 2026-12-18
+license: MIT
+keywords:
+  - post-quantum cryptography
+  - bitcoin
+  - security claims
+  - audit framework
+  - reproducibility
+abstract: >-
+  Rule set, claim matrices, measurement records and synthetic controls for an audit of the
+  post-quantum security claims made for PQB. Every classification reported in the companion
+  paper can be recomputed from the material shipped here. The audited project is not
+  redistributed; it is pinned by commit and fetched by script.
+preferred-citation:
+  type: article
+  title: "A Specification-Driven Framework for Auditing Post-Quantum Security Claims: Evidence and Limitations from a Bitcoin Case Study"
+  authors:
+    - family-names: Fang
+      given-names: Yuanyuan
+    - family-names: Zhang
+      given-names: Zhenyu
+  year: 2026
+  notes: "Manuscript under review; citation details to be completed on acceptance."

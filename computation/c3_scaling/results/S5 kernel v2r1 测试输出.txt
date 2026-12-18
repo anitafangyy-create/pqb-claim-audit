@@ -1,0 +1,35 @@
+S5 kernel R2.1 测试输出   2026-12-07T10:31:42Z   RTX 4080 SUPER / sm_89
+
+== 1. SHA-256 测试向量 ==
+msgA_sha256=630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd
+msgB_sha256=a5e09433489eef6ef8ff2d54856e25f1561973db948f52da10bf19bbb14a1ecf
+   hashlib 参考: 630dcd2966c4336691125448bbb25b4ff412a49c732db2c8abc1b8581bd710dd / a5e09433489eef6ef8ff2d54856e25f1561973db948f52da10bf19bbb14a1ecf
+
+== 2. 语义探针 k=8 n=65536 cap=4096（前 430 字节）==
+{"k":8,"m":12,"nbytes":1,"start":0,"n":65536,"hits_total":2992,"hits_saved":2992,"hits_dropped":0,"hashes_nominal":786432,"hashes_actual":770142,"hashes_saved":16290,"q_m":4.588091840961e-02,"lambda_model":3006.851869,"lambda_variant_level":3072.000000,"cap":4096,"waves":1,"kernel_elapsed_s":0.000429,"wall_elapsed_s":0.001004,"ghs_kernel_actual":1.795906,"target_hex":"fe","salt_hex":"5051424353354232383000000000000000000000000
+
+== 3. 计数一致性 + 与 v1 索引对照 ==
+v1 count 2992 | r1 hits_total 2992 | 索引一致: True
+nominal 786432 actual 770142 saved 16290
+Σ(11-v)= 16290 | actual+saved==nominal: True | saved==Σ: True
+hashlib 逐条复核 first_hit_variant 不一致: 0
+kernel_elapsed_s 0.000459 wall_elapsed_s 0.001048 ghs_kernel_actual 1.678776
+
+== 4. 截断（cap=8，单 wave / 4 wave）==
+单 wave cap=8 : total 2992 saved 8 dropped 2984
+4 wave cap=8 : total 2992 saved 8 dropped 2984 waves 4
+
+== 5. 参数检查（均应 exit=2）==
+wave=0        exit=2 : integer 0 out of range [1,18446744073709551615]
+nbytes=9(K-001) exit=2 : integer 9 out of range [1,8]
+m=300         exit=2 : integer 300 out of range [1,256]
+尾随字符      exit=2 : bad integer (non-digit char 'x'): 12x
+负数 -1       exit=2 : bad integer (non-digit char '-'): -1
+前导空白      exit=2 : bad integer (non-digit char ' '):  12
+
+== 6. 时钟字段语义（k=40 n=2^30）==
+kernel_elapsed_s 2.045  wall_elapsed_s 2.045  ghs_kernel 6.300  actual 12884901888
+
+== 7. 哈希 ==
+48aa53e28378db498eb781a760e4ed91e2583f0bb0062b14628561d7dce4e331  s5_budget_v2r1.cu
+135ae4fe8545df0dabe237fde2eb99bc1794b5af35bee8411031d65823b4eb11  s5_budget_v2r1

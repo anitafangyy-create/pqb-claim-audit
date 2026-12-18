@@ -1,0 +1,23 @@
+PRE-REGISTRATION — synthetic controls D0-D6 (E9/E10)
+
+frozen at: 2026-12-17T13:44:51+08:00
+
+Order of operations actually executed:
+  1. generate_data.py       -> D0-D6 materials (no evaluation performed)
+  2. theory_reference.py    -> model-only expectation (theory_reference.txt)
+  3. expected_outcomes.csv  -> written from the rules + model, NOT from an audit run
+  4. this file              -> digests frozen
+  5. run_controls.py        -> first execution of evaluate.py on D0-D6
+
+The judge (evaluate.py) does not read scenario labels; each scenario differs from D0
+by exactly one injected condition. D6 expectations are exact binomial acceptance
+probabilities from theory_reference.py.
+
+SHA-256:
+  9386bf5f74d61a18fc307e40fe6eff4990dc864fb414153ac572e20243186e68  synthetic_controls/expected_outcomes.csv
+  3043b74f4f6364f23ee616b30cdeeee442c14858ff5644c588201e6d1beb0704  synthetic_controls/generate_data.py
+  94d075129efb13d11ff4e4b332125b45d50787d0d4ba29949be23784f17bf516  synthetic_controls/evaluate.py
+  220b8042a844c628a103b470cbb83f121db1e274cff8d41f302f6e9c42cc5ed5  synthetic_controls/theory_reference.py
+  3b39224a2b6e01668c27e69af1575816bf7b6777649d4f5ab04fe8d3cd1438fc  synthetic_controls/stats_core.py
+  78cd26421980b51302707ce2486f97c11dc021dc24bf27c1d75c38015f1d2944  framework/decision_matrix.csv
+  1b367b4e6c7ff0bcbc87039878220738ecc6b22f2dd404b9906db6ab9237378d  framework/decide.py
