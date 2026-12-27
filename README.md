@@ -2,33 +2,33 @@
 
 ### PQB 主张审计：框架、记录与校验脚本
 
-> English first, 中文 follows, in every section. Tables are merged so the two languages sit
-> side by side. 每节先英文后中文，表格左右对照。
+> Each section gives English first and Chinese second. Tables align the two languages side by side.
+> 每节先英文后中文，表格左右对照。
 
 Archived release:
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25376253.svg)](https://doi.org/10.5281/zenodo.25376253)
 — 归档版本 v1.0.0 的 DOI 见左侧徽标，引用该 DOI 即指向本仓库的 v1.0.0 快照。
 
-Code and data behind a specification-driven audit of the post-quantum security claims made for
-**PQB** (post-quantum Bitcoin), and behind the audit framework that produced it.
+Code and data for a specification-driven audit of the post-quantum security claims made for
+**PQB** (post-quantum Bitcoin), together with the audit framework used in the study.
 
-这是对 **PQB**（后量子比特币）后量子安全声明所做规范驱动审计的代码与数据，以及完成该审计的
-框架本身。
+这是对 **PQB**（后量子比特币）后量子安全声明所做规范驱动审计的代码与数据，以及该审计使用的
+框架。
 
-Companion to *From Security Claims to Verifiable Evidence: A Specification-Driven Framework
-for Post-Quantum Security Assurance* (manuscript under review). The manuscript,
-the compiled PDFs and the submission package are **not** part of this repository.
+This repository accompanies *From Security Claims to Verifiable Evidence: A Specification-Driven
+Framework for Post-Quantum Security Assurance* (manuscript under review). The manuscript,
+compiled PDFs and submission package are **not** included in this repository.
 
-配套论文为 *From Security Claims to Verifiable Evidence: A Specification-Driven Framework
-for Post-Quantum Security Assurance*（审稿中）。**稿件正文、编译后的 PDF 与投稿包
+本仓库配套论文为 *From Security Claims to Verifiable Evidence: A Specification-Driven
+Framework for Post-Quantum Security Assurance*（审稿中）。**稿件正文、编译后的 PDF 与投稿包
 均不在本仓库内。**
 
-The point of the repository is narrow: every classification reported in the paper can be
-**recomputed from the shipped records** rather than trusted. If a number in the paper is wrong, a
-script here should disagree with it.
+The repository has a limited scope. Every classification reported in the paper can be
+**recomputed from the shipped records**, so an incorrect number in the paper should be exposed
+by a script here rather than accepted on trust.
 
-本仓库的定位很窄：论文报告的每一条分类都可以**从随附记录复算**，而不必依赖信任。如果论文里某个
-数字有误，这里的脚本应当与它相矛盾。
+本仓库范围有限：论文报告的每条分类都可以**从随附记录复算**；如果论文中的数字有误，这里的
+脚本应当能检出，而不必依赖信任。
 
 ## Quick start / 快速开始
 
@@ -75,38 +75,38 @@ No network access, no writes outside the package. Python 3.12 with numpy, scipy 
 | 288 = 6 · 12 · 4 pinning multiplicity; 2^47.198 in the specification's own accounting | 288 = 6·12·4 的销定重数；规范自身记账中的 2^47.198 | `computation/c3_scaling/` | `results/`, `deliverables/` |
 | D6 arms: 168/200 and 72/200 | D6 两臂：168/200 与 72/200 | `synthetic_controls/observed_outcomes_v2.csv`, regenerable with `run_controls_v2.py` | `comparison_report_v2.txt` |
 
-Each quantity is tagged with the tier at which it can be checked — `recomputed-raw`,
-`recomputed-param`, `recomputed-script`, `regenerated` or `archived-only` — because those are not
-equivalent claims and the paper does not treat them as equivalent.
+Each quantity carries the tier at which it can be checked — `recomputed-raw`,
+`recomputed-param`, `recomputed-script`, `regenerated` or `archived-only`. These tiers are not
+equivalent, and the paper treats them separately.
 
-每个量都标注了它可被核对的层级——`recomputed-raw`、`recomputed-param`、`recomputed-script`、
-`regenerated` 或 `archived-only`——因为这几种说法并不等价，论文也没有把它们当作等价。
+每个量都标注了可核对层级——`recomputed-raw`、`recomputed-param`、`recomputed-script`、
+`regenerated` 或 `archived-only`；这些层级并不等价，论文分别对待。
 
 ## Data protection / 数据保护
 
-The raw records are released with exactly two fields masked, `device_uuid` and `device_arch`,
-replaced by `REDACTED`. `measurement/REDACTION_LOG.md` records every substitution with before and
-after digests. No other byte was changed, and that claim is not left to be trusted either: the
-full check suite passes **23/23 on the masked copy**, which is what it would fail if anything else
+The raw records are released with two fields masked, `device_uuid` and `device_arch`, and
+replaced by `REDACTED`. `measurement/REDACTION_LOG.md` records every substitution with before
+and after digests. No other bytes were changed. The full check suite passes **23/23 on the
+masked copy**, which would fail if any other byte had been altered.
 had moved.
 
-原始记录在发布时只遮掉两个字段：`device_uuid` 与 `device_arch`，替换为 `REDACTED`。
-`measurement/REDACTION_LOG.md` 逐条记录每次替换及其前后摘要。其余字节未改；这句话也不靠信任——
-完整校验套件在**脱敏副本上 23/23 通过**，只要别处动过一个字节，它就会失败。
+原始记录在发布时只遮蔽两个字段：`device_uuid` 与 `device_arch`，替换为 `REDACTED`。
+`measurement/REDACTION_LOG.md` 逐条记录每次替换及其前后摘要。其余字节未改动。完整校验套件
+在**脱敏副本上 23/23 通过**；若其他位置有改动，该套件会失败。
 
-Infrastructure identifiers — a platform account, an SSH endpoint and address, two container IDs,
-one rented-instance endpoint — were replaced with placeholders before publication; the list is in
-`computation/REDACTION.md`. Code covered by the pre-registration hash set was **not** edited: a
-cosmetic path is not worth breaking a recorded digest.
+Infrastructure identifiers — a platform account, an SSH endpoint and address, two container IDs
+and one rented-instance endpoint — were replaced with placeholders before publication; the list
+is in `computation/REDACTION.md`. Code covered by the pre-registration hash set was **not**
+edited, since changing a path to improve its appearance would invalidate the recorded digest.
 
-基础设施标识——一个平台账号、一个 SSH 端点与地址、两个容器号、一个租用实例端点——在发布前已替换
-为占位符，清单见 `computation/REDACTION.md`。被预注册哈希集覆盖的代码**未**改动：为一条路径好看
-而破坏已记录的摘要，不值。
+基础设施标识——一个平台账号、一个 SSH 端点与地址、两个容器号和一家租用实例端点——在发布前已
+替换为占位符，清单见 `computation/REDACTION.md`。被预注册哈希集覆盖的代码**未**改动，因为
+仅为路径美观而修改会使已记录的摘要失效。
 
-## What this repository cannot show / 本仓库不能证明什么
+## What this repository does not establish / 本仓库不能证明什么
 
-Stated here for the same reason the paper states it in the body rather than in a closing
-paragraph. / 放在这里，理由与论文把限制写在正文而非结尾段落相同。
+The limitations below are stated in the body of the paper for the same reason they are repeated
+here. / 下列限制的理由与论文正文相同，在此重列以便查阅。
 
 - **No source for the audited binary.** The executable that produced the run records is archived
   as a build digest only; the audit cannot rebuild it. <br>**被审计二进制没有源码。** 产生运行记录的可执行文件只以构建摘要留档，审计无法重建它。
@@ -114,15 +114,15 @@ paragraph. / 放在这里，理由与论文把限制写在正文而非结尾段�
   specification intends cannot be checked from inside the run. <br>**输入唯一性未定。** 被测输入总体是否就是规范意图的那一个，无法从运行内部判定。
 - **Records are not re-executed.** The package recomputes quantities from stored records; it does
   not re-run a scan, and it has no device. <br>**记录不重跑。** 本包只从存档记录复算，不重跑扫描，也没有设备。
-- **One coder.** Dimension assignment is researcher judgement. A protocol for a second,
-  independent coding of a subset exists and is frozen, but no second coder has completed it, so
-  no inter-rater figure is reported anywhere. <br>**单一编码者。** 维度赋值属研究者判断。子集的第二人独立编码方案已存在并冻结，但尚无第二人完成，因此全文不报告任何信度系数。
+- **Single coder.** Evidence-dimension assignment is a researcher judgement. A protocol for a
+  second, independent coding of a subset exists and is frozen, but no second coder has completed
+  it, so no inter-rater statistic is reported. <br>**单一编码者。** 证据维度赋值属研究者判断。子集的第二人独立编码方案已存在并冻结，但尚无第二人完成，因此不报告任何信度系数。
 - **Designed defects only.** The synthetic controls show that the rules detect the failure modes
-  they were built to contain. They say nothing about unknown ones. <br>**只覆盖设计性缺陷。** 合成对照证明规则能检出为其构造的失效模式，对未知缺陷不作任何断言。
-- **Document-level transfer.** The FIPS 205 case exercises three of the four states and supports
-  transferability at the level of documents, not of implementations. <br>**仅文件层迁移。** FIPS 205 案例只行使四种状态中的三种，支持的是文件层面的可迁移性，不是实现层面。
-- **One construction.** The case study is a single system, audited by the authors of the framework.
-  <br>**单一构造。** 案例研究只有一个系统，且由框架作者自审。
+  built into them; they make no claim about unknown failure modes. <br>**只覆盖设计性缺陷。** 合成对照证明规则能检出为其构造的失效模式，对未知缺陷不作任何断言。
+- **Transferability at document level only.** The FIPS 205 case exercises three of the four
+  states and supports transferability across documents, not across implementations. <br>**仅文件层迁移。** FIPS 205 案例只行使四种状态中的三种，支持文件层面的可迁移性，不支持实现层面。
+- **Single construction.** The case study covers one system and was audited by the authors of the
+  framework. <br>**单一构造。** 案例研究只有一个系统，且由框架作者自审。
 
 ## Environment / 环境
 

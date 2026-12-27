@@ -1,8 +1,8 @@
 # Pin for the audited artefact
 
 The system under audit is **not redistributed in this repository**. It is a third-party
-project with its own licence and its own history, and vendoring a copy would make this
-repository's claim — "the record is what it is" — harder rather than easier to check.
+project with its own licence and history. Copying it into this repository would make the
+audit record harder to verify, not easier.
 
 What is pinned instead:
 
@@ -21,9 +21,9 @@ What is pinned instead:
 bash audited-artifact/fetch.sh [target-directory]     # default: ./audited-artifact/pqb
 ```
 
-The script fetches that single commit (shallow), checks out `FETCH_HEAD`, then verifies
-`git rev-parse HEAD^{tree}` against the tree hash above and fails loudly if it differs.
-A tag or branch that has moved is therefore not silently accepted.
+The script performs a shallow fetch of that single commit, checks out `FETCH_HEAD`, and verifies
+`git rev-parse HEAD^{tree}` against the tree hash above, exiting on a mismatch. A tag or branch
+that has moved is therefore rejected rather than silently accepted.
 
 ## What the audit reads from it
 
@@ -40,13 +40,13 @@ Only the specification and the artefacts that carry the claims:
 
 - **The source of the historical build.** The binary that produced the run records in
   `measurement/` is archived as a build digest; its source is not in the upstream history.
-  This is audited, not repaired: it appears in the claim matrix as an insufficient and an
-  inconsistent claim, and in the paper as a limitation.
+  This is reported in the claim matrix as one insufficient and one inconsistent claim, and in
+  the paper as a limitation; it has not been repaired.
 - **A rebuildable toolchain.** Prebuilt binaries are shipped upstream; building them from
   source is out of scope here, and nothing in this repository depends on running them.
 
 ## Why not a submodule
 
-A submodule records a commit but hides the tree; the audit needs the tree to be checkable
-against a hash that appears in the released record. An explicit pin plus a verifying fetch
-script keeps the check visible in one file.
+A submodule records a commit but hides the tree; the audit needs the tree to be checked
+against a hash recorded in the release. An explicit pin and a verifying fetch script keep the
+check visible in one file.

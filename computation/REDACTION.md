@@ -13,14 +13,13 @@ Before publication, the following were replaced with placeholders:
 Nothing else was altered in those files: the accelerator model, the software stack, the capacity
 figures, the gate-scan counts and the cross-machine hashes are as recorded.
 
-## What was deliberately *not* redacted
+## What was left unchanged
 
 - Workspace paths such as `/root/autodl-tmp/...` in scripts. They identify a platform, not a
-  person, and those scripts are covered by `c3_scaling/results/s5_code_hashes.json` — editing
-  them would break the pre-registration hash chain that the paper relies on. A cosmetic path
-  change is not worth invalidating a recorded digest.
+  person, and those scripts are covered by `c3_scaling/results/s5_code_hashes.json`. Editing
+  them would break the pre-registration hash chain that the paper relies on.
 - Platform names (AutoDL, SCNet). The paper acknowledges the compute provider; hiding it would
-  make the record less checkable, not safer.
+  reduce the checkability of the record.
 
 Also replaced, for the same reason and in the same pass:
 
@@ -30,6 +29,6 @@ Also replaced, for the same reason and in the same pass:
 | container identifier carrying the account name | `<container-id>` | `c3_scaling/v3_budget_audit/build_device_pack_v2r4.py` |
 
 Both files are outside the code-hash set recorded in `s5_code_hashes.json`, so these edits do not
-touch the pre-registration chain. `s5_prereg_v3_draft.json` and its builder are left untouched:
+affect the pre-registration chain. `s5_prereg_v3_draft.json` and its builder were left untouched:
 the builder's digest is recorded inside the draft, and the draft's digest is recorded in two
-result notes, so an edit there would break a chain to hide a container type name.
+result notes, so editing either file would break the chain.
