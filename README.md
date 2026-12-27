@@ -103,27 +103,6 @@ edited, since changing a path to improve its appearance would invalidate the rec
 替换为占位符，清单见 `computation/REDACTION.md`。被预注册哈希集覆盖的代码**未**改动，因为
 仅为路径美观而修改会使已记录的摘要失效。
 
-## What this repository does not establish / 本仓库不能证明什么
-
-The limitations below are stated in the body of the paper for the same reason they are repeated
-here. / 下列限制的理由与论文正文相同，在此重列以便查阅。
-
-- **No source for the audited binary.** The executable that produced the run records is archived
-  as a build digest only; the audit cannot rebuild it. <br>**被审计二进制没有源码。** 产生运行记录的可执行文件只以构建摘要留档，审计无法重建它。
-- **Input uniqueness is not settled.** Whether the measured input population is the one the
-  specification intends cannot be checked from inside the run. <br>**输入唯一性未定。** 被测输入总体是否就是规范意图的那一个，无法从运行内部判定。
-- **Records are not re-executed.** The package recomputes quantities from stored records; it does
-  not re-run a scan, and it has no device. <br>**记录不重跑。** 本包只从存档记录复算，不重跑扫描，也没有设备。
-- **Single coder.** Evidence-dimension assignment is a researcher judgement. A protocol for a
-  second, independent coding of a subset exists and is frozen, but no second coder has completed
-  it, so no inter-rater statistic is reported. <br>**单一编码者。** 证据维度赋值属研究者判断。子集的第二人独立编码方案已存在并冻结，但尚无第二人完成，因此不报告任何信度系数。
-- **Designed defects only.** The synthetic controls show that the rules detect the failure modes
-  built into them; they make no claim about unknown failure modes. <br>**只覆盖设计性缺陷。** 合成对照证明规则能检出为其构造的失效模式，对未知缺陷不作任何断言。
-- **Transferability at document level only.** The FIPS 205 case exercises three of the four
-  states and supports transferability across documents, not across implementations. <br>**仅文件层迁移。** FIPS 205 案例只行使四种状态中的三种，支持文件层面的可迁移性，不支持实现层面。
-- **Single construction.** The case study covers one system and was audited by the authors of the
-  framework. <br>**单一构造。** 案例研究只有一个系统，且由框架作者自审。
-
 ## Environment / 环境
 
 Python 3.12.1; numpy 2.4.4, scipy 1.17.1, matplotlib 3.10.8 at the time of release. The
