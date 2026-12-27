@@ -2,33 +2,18 @@
 
 ### PQB 主张审计：框架、记录与校验脚本
 
-> Each section gives English first and Chinese second. Tables align the two languages side by side.
-> 每节先英文后中文，表格左右对照。
-
 Archived release:
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25376253.svg)](https://doi.org/10.5281/zenodo.25376253)
 — 归档版本 v1.0.0 的 DOI 见左侧徽标，引用该 DOI 即指向本仓库的 v1.0.0 快照。
 
 Code and data for a specification-driven audit of the post-quantum security claims made for
-**PQB** (post-quantum Bitcoin), together with the audit framework used in the study.
+**PQB** (post-quantum Bitcoin). The repository contains the audit framework, fixed-budget run
+records, verification and recomputation scripts, synthetic controls, a document-level
+transfer case (FIPS 205), and supporting computation artifacts.
 
-这是对 **PQB**（后量子比特币）后量子安全声明所做规范驱动审计的代码与数据，以及该审计使用的
-框架。
-
-This repository accompanies *From Security Claims to Verifiable Evidence: A Specification-Driven
-Framework for Post-Quantum Security Assurance* (manuscript under review). The manuscript,
-compiled PDFs and submission package are **not** included in this repository.
-
-本仓库配套论文为 *From Security Claims to Verifiable Evidence: A Specification-Driven
-Framework for Post-Quantum Security Assurance*（审稿中）。**稿件正文、编译后的 PDF 与投稿包
-均不在本仓库内。**
-
-The repository has a limited scope. Every classification reported in the paper can be
-**recomputed from the shipped records**, so an incorrect number in the paper should be exposed
-by a script here rather than accepted on trust.
-
-本仓库范围有限：论文报告的每条分类都可以**从随附记录复算**；如果论文中的数字有误，这里的
-脚本应当能检出，而不必依赖信任。
+这是对 **PQB**（后量子比特币）后量子安全声明所做规范驱动审计的代码与数据。仓库包含审计
+框架、定预算运行记录、校验与复算脚本、合成对照、文件层迁移案例（FIPS 205）以及支撑
+计算材料。
 
 ## Quick start / 快速开始
 
@@ -41,12 +26,12 @@ bash verify_all.sh
 
 `verify_all.sh` 跑四套互相独立的校验，每套打一行结论：
 
-| suite / 套件 | establishes / 它确立什么 | expected / 预期 |
+| suite / 套件 | purpose / 作用 | expected / 预期 |
 |---|---|---|
-| `measurement/04_checks/run_all_checks.sh` | every reported quantity recomputed from the raw run records<br>论文报告的每个量都从原始运行记录重算 | `23/23 checks passed` |
-| `framework/check_consistency_v3.py` | the rule table is total, deterministic and agrees with its own enumeration<br>规则表完备、确定，且与自身穷举结果一致 | `216/216`, `ALL CHECKS PASSED` |
-| `transferability/verify_case.py` | the second case's 13 claims classified by the same engine, unmodified<br>第二案例 13 条主张由同一引擎、未经修改地分类 | `13 claims, all states reproduced` |
-| `synthetic_controls/evaluate_v2.py` | a control scenario re-classified from its material<br>一个对照场景从其材料重新分类 | a state JSON on stdout |
+| `measurement/04_checks/run_all_checks.sh` | recompute recorded quantities from the raw run records<br>从原始运行记录重算各项记录数值 | `23/23 checks passed` |
+| `framework/check_consistency_v3.py` | check that the rule table is total, deterministic and agrees with its own enumeration<br>检查规则表完备、确定，且与自身穷举结果一致 | `216/216`, `ALL CHECKS PASSED` |
+| `transferability/verify_case.py` | classify the second case's 13 claims with the same engine, unmodified<br>用同一引擎、未经修改地分类第二案例的 13 条主张 | `13 claims, all states reproduced` |
+| `synthetic_controls/evaluate_v2.py` | classify a control scenario from its material<br>从材料重新分类一个对照场景 | a state JSON on stdout |
 
 No network access, no writes outside the package. Python 3.12 with numpy, scipy and matplotlib.
 
@@ -57,30 +42,30 @@ No network access, no writes outside the package. Python 3.12 with numpy, scipy 
 | path / 路径 | contents | 内容 |
 |---|---|---|
 | `framework/` | five-dimension evidence schema, priority-ordered rule table, the 18-claim matrix for the Bitcoin case, and the exhaustive consistency check (108 populated tuples, each evaluated once with the essential-gap flag set and once cleared = 216). Revisions 1 and 2 are kept beside revision 3 as the rule-revision trail.<br>五维证据结构、按优先级排序的规则表、比特币案例的 18 条主张矩阵，以及穷举一致性核对（108 个已填元组，每个在 essential-gap 标志置位与清位下各判一次，共 216）。修订 1、2 与修订 3 并列保留，作为规则修订轨迹。 | `check_consistency_v3.py`, `decide_v2.py` |
-| `measurement/` | the fixed-budget run records: hit files, terminal checkpoints, per-segment logs, interruption and recovery traces with their sampling series; the archive's own result JSON; the pre-registered recomputation script.<br>定预算运行记录：命中文件、终止检查点、分段日志、中断与恢复轨迹及其采样序列；归档自带的结果 JSON；预注册的复算脚本。 | `04_checks/run_all_checks.sh` |
+| `measurement/` | the fixed-budget run records: hit files, terminal checkpoints, per-segment logs, interruption and recovery traces with their sampling series; the archived result JSON; the pre-registered recomputation script.<br>定预算运行记录：命中文件、终止检查点、分段日志、中断与恢复轨迹及其采样序列；归档结果 JSON；预注册的复算脚本。 | `04_checks/run_all_checks.sh` |
 | `synthetic_controls/` | designed-failure programme with seven control scenarios (D0–D6): a normal-material baseline, five single-dimension interventions, and one repeated-sampling scenario with two arms of 200 repetitions each. Pre-registration digests and frozen expected outcomes are included.<br>设计性失效实验，七个对照场景（D0–D6）：正常材料基线、五个单维干预、一个重复采样场景（两臂各 200 次）。附预注册摘要与冻结的预期结果。 | `evaluate_v2.py <run_dir>` |
 | `transferability/` | second case, at document level: 13 claims extracted from FIPS 205 and classified by the same rules, with a source register.<br>文件层第二案例：从 FIPS 205 抽取 13 条主张，用同一套规则分类，附来源登记表。 | `verify_case.py` |
-| `computation/` | specification-level arithmetic and probe experiments behind the case study: pin-multiplicity and budget accounting, sampler-bias and sensitivity analyses, a DER-constrained reference implementation, a secp256k1 multiplicity audit, attack-inspired recoverability probes, and one recorded remote baseline.<br>案例研究背后的规范层算术与探针实验：销定重数与预算记账、采样偏差与敏感性分析、DER 约束的参考实现、secp256k1 重数审计、受攻击启发的可恢复性探针，以及一次留档的远程基线。 | see `computation/README.md` |
+| `computation/` | specification-level arithmetic and probe experiments supporting the Bitcoin case: pin-multiplicity and budget accounting, sampler-bias and sensitivity analyses, a DER-constrained reference implementation, a secp256k1 multiplicity audit, attack-inspired recoverability probes, and one recorded remote baseline.<br>支撑比特币案例的规范层算术与探针实验：pinning 重数与预算记账、采样偏差与敏感性分析、DER 约束的参考实现、secp256k1 重数审计、受攻击启发的可恢复性探针，以及一次留档的远程基线。 | see `computation/README.md` |
 | `audited-artifact/` | a pin (commit, tree and file hashes) for the audited repository, plus a script that fetches exactly that revision. The audited project is **not** redistributed here.<br>审计对象的 pin（提交、tree 与文件哈希），以及精确拉取该版本的脚本。被审计项目**不**在本仓库再分发。 | `fetch.sh` |
 
 ## Reproducing specific numbers / 复现具体数值
 
-| paper quantity | 论文中的量 | script / 脚本 | where the value appears / 值出现在 |
-|---|---|---|---|
-| 216 rule evaluations, coverage per rule | 216 次规则判定，逐规则覆盖数 | `framework/check_consistency_v3.py` | stdout, sections `[1]`–`[6]` |
-| X = 29 hits against E[X] = 32.0; Σv = 176; 11X − Σv = 143; accepted over [27, 45] | X = 29 次命中、期望 32.0；Σv = 176；11X − Σv = 143；接受域 [27, 45] | `measurement/03_scripts/verify_from_raw.py` | `measurement/04_checks/INDEX.csv` |
-| L̂ = 40.142, 98% interval [39.534, 40.834] over (39, 41) | L̂ = 40.142，98% 区间 [39.534, 40.834]，判据域 (39, 41) | `measurement/03_scripts/recompute_tost_20261216.py` | same |
-| size 0.00780465, peak power at the true rate | 检验规模 0.00780465，真实率处的峰值功效 | `measurement/03_scripts/recompute_tost_20261216.py` | same |
-| five power values at the nominal and shifted rates | 名义率与偏移率下的五个功效值 | `measurement/03_scripts/verify_from_raw.py` (tier `recomputed-script`) | same |
-| 288 = 6 · 12 · 4 pinning multiplicity; 2^47.198 in the specification's own accounting | 288 = 6·12·4 的销定重数；规范自身记账中的 2^47.198 | `computation/c3_scaling/` | `results/`, `deliverables/` |
-| D6 arms: 168/200 and 72/200 | D6 两臂：168/200 与 72/200 | `synthetic_controls/observed_outcomes_v2.csv`, regenerable with `run_controls_v2.py` | `comparison_report_v2.txt` |
+| metric / 指标 | script / 脚本 | output location / 输出位置 |
+|---|---|---|
+| 216 rule evaluations, coverage per rule<br>216 次规则判定与逐规则覆盖数 | `framework/check_consistency_v3.py` | `stdout`, sections `[1]`–`[6]` |
+| X = 29 hits against E[X] = 32.0; Σv = 176; 11X − Σv = 143; accepted over [27, 45]<br>X = 29 次命中、期望 32.0；Σv = 176；11X − Σv = 143；接受域 [27, 45] | `measurement/03_scripts/verify_from_raw.py` | `measurement/04_checks/INDEX.csv` |
+| L̂ = 40.142, 98% interval [39.534, 40.834] over (39, 41)<br>L̂ = 40.142，98% 区间 [39.534, 40.834]，判据域 (39, 41) | `measurement/03_scripts/recompute_tost_20261216.py` | same |
+| size 0.00780465, peak power at the true rate<br>检验规模 0.00780465，真实率处的峰值功效 | `measurement/03_scripts/recompute_tost_20261216.py` | same |
+| five power values at the nominal and shifted rates<br>名义率与偏移率下的五个功效值 | `measurement/03_scripts/verify_from_raw.py` (tier `recomputed-script`) | same |
+| 288 = 6 · 12 · 4 pinning multiplicity; 2^47.198 in the specification's own accounting<br>288 = 6·12·4 的 pinning 重数；规范自身记账中的 2^47.198 | `computation/c3_scaling/` | `results/`, `deliverables/` |
+| D6 arms: 168/200 and 72/200<br>D6 两臂：168/200 与 72/200 | `synthetic_controls/observed_outcomes_v2.csv`, regenerable with `run_controls_v2.py` | `comparison_report_v2.txt` |
 
-Each quantity carries the tier at which it can be checked — `recomputed-raw`,
+Each metric carries the tier at which it can be checked — `recomputed-raw`,
 `recomputed-param`, `recomputed-script`, `regenerated` or `archived-only`. These tiers are not
-equivalent, and the paper treats them separately.
+equivalent and should be reported separately.
 
-每个量都标注了可核对层级——`recomputed-raw`、`recomputed-param`、`recomputed-script`、
-`regenerated` 或 `archived-only`；这些层级并不等价，论文分别对待。
+每个指标都标注了可核对层级——`recomputed-raw`、`recomputed-param`、`recomputed-script`、
+`regenerated` 或 `archived-only`；这些层级并不等价，应分别报告。
 
 ## Data protection / 数据保护
 
@@ -88,7 +73,6 @@ The raw records are released with two fields masked, `device_uuid` and `device_a
 replaced by `REDACTED`. `measurement/REDACTION_LOG.md` records every substitution with before
 and after digests. No other bytes were changed. The full check suite passes **23/23 on the
 masked copy**, which would fail if any other byte had been altered.
-had moved.
 
 原始记录在发布时只遮蔽两个字段：`device_uuid` 与 `device_arch`，替换为 `REDACTED`。
 `measurement/REDACTION_LOG.md` 逐条记录每次替换及其前后摘要。其余字节未改动。完整校验套件
